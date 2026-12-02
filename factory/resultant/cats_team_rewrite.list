@@ -1,4 +1,4 @@
-# Cats-Team AdRules @ 2026-12-01 13:41:45
+# Cats-Team AdRules @ 2026-12-02 09:54:32
 # source: https://raw.githubusercontent.com/Cats-Team/AdRules/main/adblock.txt
 ^https:\/\/[0-9a-f]{10}\.[0-9a-f]{10}\.com\/[a-f0-9]+\/\d+\?version_name=\w&domain= reject
 ^https:\/\/[a-z0-9]+\.[a-z0-9]+\.[a-z]{2,3}:\d{1,6}\/[a-z]{1,3}\/\d+\?is_not= reject
@@ -69,6 +69,7 @@
 ^https?:\/\/([\w-]+\.)*0575bbs\.com\/updateimeags/ reject
 ^https?:\/\/([\w-]+\.)*0579\.cn\/SHow/Showplacenew\.aspx reject
 ^https?:\/\/([\w-]+\.)*059f25bd5b\.com reject
+^https?:\/\/([\w-]+\.)*05f73acfe5\.com reject
 ^https?:\/\/([\w-]+\.)*05pg9z\.com reject
 ^https?:\/\/([\w-]+\.)*063rpyn37z\.com reject
 ^https?:\/\/([\w-]+\.)*063tutu\.com reject
@@ -470,6 +471,7 @@
 ^https?:\/\/([\w-]+\.)*18f1e4c682\.2d3e4fb107\.com reject
 ^https?:\/\/([\w-]+\.)*18ioh53d3f\.com reject
 ^https?:\/\/([\w-]+\.)*18mo21a2ji\.com reject
+^https?:\/\/([\w-]+\.)*18qxbwki6vm63kmg6frf\.rest reject
 ^https?:\/\/([\w-]+\.)*18wosx\.ru reject
 ^https?:\/\/([\w-]+\.)*19035924\.automated\.almosafer\.com reject
 ^https?:\/\/([\w-]+\.)*19035924\.email\.almosafer\.com reject
@@ -1480,6 +1482,7 @@
 ^https?:\/\/([\w-]+\.)*4xr7sy3gu\.com reject
 ^https?:\/\/([\w-]+\.)*4y13js\.work reject
 ^https?:\/\/([\w-]+\.)*4yduy53ik\.com reject
+^https?:\/\/([\w-]+\.)*4yvmqfrxyl4whuzi87g24z91lbwbqmcn5\.rest reject
 ^https?:\/\/([\w-]+\.)*4z48fqo12n\.com reject
 ^https?:\/\/([\w-]+\.)*4zm6p17ppr\.com reject
 ^https?:\/\/([\w-]+\.)*500xxxx\.com\/go\.js reject
@@ -1697,6 +1700,7 @@
 ^https?:\/\/([\w-]+\.)*5f1qyi04vz\.com reject
 ^https?:\/\/([\w-]+\.)*5f6dmzflgqso\.com reject
 ^https?:\/\/([\w-]+\.)*5fm\.985fm\.ca reject
+^https?:\/\/([\w-]+\.)*5fth4fidc4\.com reject
 ^https?:\/\/([\w-]+\.)*5fz\.cc\/t/aimg/tao reject
 ^https?:\/\/([\w-]+\.)*5gg17gm\.com reject
 ^https?:\/\/([\w-]+\.)*5ggj5cp\.com reject
@@ -1749,6 +1753,7 @@
 ^https?:\/\/([\w-]+\.)*5p5bb4fuczk\.i7zfctrrht2lvop\.cyou reject
 ^https?:\/\/([\w-]+\.)*5p8kv\.kk38h95rfcm7479cnp92u\.cfd reject
 ^https?:\/\/([\w-]+\.)*5pjf2yh\.443zcl1474vye5k843z\.cfd reject
+^https?:\/\/([\w-]+\.)*5pziu06m3k\.com reject
 ^https?:\/\/([\w-]+\.)*5qnyx6k5w\.com reject
 ^https?:\/\/([\w-]+\.)*5qpogztzt\.com reject
 ^https?:\/\/([\w-]+\.)*5qr\.mkpk53re94zfkeql2cy42mb\.cfd reject
@@ -2142,6 +2147,7 @@
 ^https?:\/\/([\w-]+\.)*7gra\.us\/path-tracker-js/ reject
 ^https?:\/\/([\w-]+\.)*7hc5zpcv6\.com reject
 ^https?:\/\/([\w-]+\.)*7hdl8dlfjm4g\.www\.cybernetman\.com reject
+^https?:\/\/([\w-]+\.)*7hls4nizt\.com reject
 ^https?:\/\/([\w-]+\.)*7ho8oc3svg\.com reject
 ^https?:\/\/([\w-]+\.)*7i9u8t9ppe\.jkx1w6el24tb2fbccq2tz8ltehc4j8\.cfd reject
 ^https?:\/\/([\w-]+\.)*7iix291mu9lj\.2q465zvr5x75bjbm6yrm1i8l2gcp\.cyou reject
@@ -4110,6 +4116,7 @@
 ^https?:\/\/([\w-]+\.)*a2\.xinhuanet\.com reject
 ^https?:\/\/([\w-]+\.)*a2pfs5k90i\.com reject
 ^https?:\/\/([\w-]+\.)*a2put\.chinaz\.com reject
+^https?:\/\/([\w-]+\.)*a2qdbb2eoa\.com reject
 ^https?:\/\/([\w-]+\.)*a2tw6yoodsag\.com reject
 ^https?:\/\/([\w-]+\.)*a2z\.com\/sping\? reject
 ^https?:\/\/([\w-]+\.)*a30003\.actonservice\.com reject
@@ -7014,6 +7021,7 @@
 ^https?:\/\/([\w-]+\.)*abpjs23\.com reject
 ^https?:\/\/([\w-]+\.)*abpsasragza\.in reject
 ^https?:\/\/([\w-]+\.)*abpwqf\.lolaflora\.com\.mx reject
+^https?:\/\/([\w-]+\.)*abqghnrv\.com reject
 ^https?:\/\/([\w-]+\.)*abracon\.actonservice\.com reject
 ^https?:\/\/([\w-]+\.)*abram\.xin reject
 ^https?:\/\/([\w-]+\.)*abrasiveslayerrequires\.com reject
@@ -7185,6 +7193,7 @@
 ^https?:\/\/([\w-]+\.)*ackzany\.com reject
 ^https?:\/\/([\w-]+\.)*aclokcbpoa\.in reject
 ^https?:\/\/([\w-]+\.)*aclordi\.actonservice\.com reject
+^https?:\/\/([\w-]+\.)*acoasmvariermunguba\.cyou reject
 ^https?:\/\/([\w-]+\.)*acode\.b2b\.cn\/JS/ reject
 ^https?:\/\/([\w-]+\.)*acodes\.b2b\.cn reject
 ^https?:\/\/([\w-]+\.)*acollector\.wb\.ru reject
@@ -8798,6 +8807,7 @@
 ^https?:\/\/([\w-]+\.)*airtel\.in\/analytics/pixel\? reject
 ^https?:\/\/([\w-]+\.)*airtsroyalty\.cyou reject
 ^https?:\/\/([\w-]+\.)*airyfalcon\.info reject
+^https?:\/\/([\w-]+\.)*airygarden\.com reject
 ^https?:\/\/([\w-]+\.)*airyorchid\.com reject
 ^https?:\/\/([\w-]+\.)*airzwdxnrgkte\.online reject
 ^https?:\/\/([\w-]+\.)*aiscsaxgwwdtj\.online reject
@@ -8865,6 +8875,7 @@
 ^https?:\/\/([\w-]+\.)*ajfkwwpo\.xyz reject
 ^https?:\/\/([\w-]+\.)*ajfnee\.com reject
 ^https?:\/\/([\w-]+\.)*ajgkdt\.eazy\.de reject
+^https?:\/\/([\w-]+\.)*ajgqizdtuox\.in reject
 ^https?:\/\/([\w-]+\.)*ajhwwlye\.com reject
 ^https?:\/\/([\w-]+\.)*ajigzt\.lampenwelt\.de reject
 ^https?:\/\/([\w-]+\.)*ajjgakza\.in reject
@@ -8943,6 +8954,7 @@
 ^https?:\/\/([\w-]+\.)*akv2-br-cdn\.kwai\.net\.iberostar\.com reject
 ^https?:\/\/([\w-]+\.)*akvnwoxruo\.in reject
 ^https?:\/\/([\w-]+\.)*akwam\.[\w-]+\/files/terra\.js reject
+^https?:\/\/([\w-]+\.)*akxwbleppxafw\.space reject
 ^https?:\/\/([\w-]+\.)*akycldymoyxpd\.online reject
 ^https?:\/\/([\w-]+\.)*akydzkrrklryu\.space reject
 ^https?:\/\/([\w-]+\.)*akzdrh\.catofashions\.com reject
@@ -8974,6 +8986,7 @@
 ^https?:\/\/([\w-]+\.)*alaundgloam\.cfd reject
 ^https?:\/\/([\w-]+\.)*albanychicago\.advancedtech\.com reject
 ^https?:\/\/([\w-]+\.)*albertosective\.click reject
+^https?:\/\/([\w-]+\.)*albinovisory\.com reject
 ^https?:\/\/([\w-]+\.)*albss\.com reject
 ^https?:\/\/([\w-]+\.)*alby\.net\/tracking-service/ reject
 ^https?:\/\/([\w-]+\.)*alchemmauls\.com reject
@@ -12902,6 +12915,7 @@
 ^https?:\/\/([\w-]+\.)*ba-content\.de\/cds/log/ reject
 ^https?:\/\/([\w-]+\.)*ba5la9ccq\.com reject
 ^https?:\/\/([\w-]+\.)*baahnj\.bezokularow\.pl reject
+^https?:\/\/([\w-]+\.)*baaingripes\.cfd reject
 ^https?:\/\/([\w-]+\.)*baalizekoussogrommet\.cfd reject
 ^https?:\/\/([\w-]+\.)*baalshousal\.com reject
 ^https?:\/\/([\w-]+\.)*bab026ad05\.6c7000c257\.com reject
@@ -13527,6 +13541,7 @@
 ^https?:\/\/([\w-]+\.)*bedsockfebrile\.cyou reject
 ^https?:\/\/([\w-]+\.)*bedwlzqwkxpzfc\.com reject
 ^https?:\/\/([\w-]+\.)*bee\.tc\.easebar\.com reject
+^https?:\/\/([\w-]+\.)*beefinbagoong\.qpon reject
 ^https?:\/\/([\w-]+\.)*beeg\.com\/gtg/ reject
 ^https?:\/\/([\w-]+\.)*beehiiv\.com\/nectar_analytics reject
 ^https?:\/\/([\w-]+\.)*beehiiv\.com\/page_view reject
@@ -13584,6 +13599,7 @@
 ^https?:\/\/([\w-]+\.)*bellesa\.co\/api/rest/v[\w-]+/campaigns\? reject
 ^https?:\/\/([\w-]+\.)*bellesdemeures\.com\/Content/dist/js/libs/thor\.js reject
 ^https?:\/\/([\w-]+\.)*bellnewyork\.org reject
+^https?:\/\/([\w-]+\.)*bellontymbalsilvae\.cfd reject
 ^https?:\/\/([\w-]+\.)*bellowgifting\.com reject
 ^https?:\/\/([\w-]+\.)*bellows83\.top reject
 ^https?:\/\/([\w-]+\.)*bellsgirdles\.com reject
@@ -14036,6 +14052,7 @@
 ^https?:\/\/([\w-]+\.)*bitscn\.com\/js/a2 reject
 ^https?:\/\/([\w-]+\.)*bitsfagald\.com reject
 ^https?:\/\/([\w-]+\.)*bitstarz\.com reject
+^https?:\/\/([\w-]+\.)*bittiersuspect\.com reject
 ^https?:\/\/([\w-]+\.)*bitwarden\.com\/plsbl/ reject
 ^https?:\/\/([\w-]+\.)*biuisz9ss\.com reject
 ^https?:\/\/([\w-]+\.)*bivekmpbxurgn\.online reject
@@ -14610,6 +14627,7 @@
 ^https?:\/\/([\w-]+\.)*bouncermillier\.com reject
 ^https?:\/\/([\w-]+\.)*bouncex\.net reject
 ^https?:\/\/([\w-]+\.)*bouncyarrow\.me reject
+^https?:\/\/([\w-]+\.)*bouncycircle\.biz reject
 ^https?:\/\/([\w-]+\.)*bouncymango\.com reject
 ^https?:\/\/([\w-]+\.)*bouncyproperty\.com reject
 ^https?:\/\/([\w-]+\.)*bouncyridge\.com reject
@@ -15394,6 +15412,7 @@
 ^https?:\/\/([\w-]+\.)*bututpoopsie\.com reject
 ^https?:\/\/([\w-]+\.)*butwhereverhabit\.com reject
 ^https?:\/\/([\w-]+\.)*butyrhopers\.com reject
+^https?:\/\/([\w-]+\.)*buxineprocess\.cyou reject
 ^https?:\/\/([\w-]+\.)*buy-banner\.com reject
 ^https?:\/\/([\w-]+\.)*buy\.sina\.com\.tw\/js/sina_popup\.php reject
 ^https?:\/\/([\w-]+\.)*buyer\.dspx\.tv reject
@@ -15819,6 +15838,7 @@
 ^https?:\/\/([\w-]+\.)*camailwhickerruddles\.cyou reject
 ^https?:\/\/([\w-]+\.)*camansiborane\.cyou reject
 ^https?:\/\/([\w-]+\.)*camarongabertduftry\.cyou reject
+^https?:\/\/([\w-]+\.)*camascorvus\.cyou reject
 ^https?:\/\/([\w-]+\.)*cambevasonnies\.cyou reject
 ^https?:\/\/([\w-]+\.)*camel\.headfarming\.com reject
 ^https?:\/\/([\w-]+\.)*camellia49\.top reject
@@ -16388,7 +16408,6 @@
 ^https?:\/\/([\w-]+\.)*cdn\.galacg\.me\/img/[\w-]+\.gif reject
 ^https?:\/\/([\w-]+\.)*cdn\.galacg\.me\/img/[\w-]+\.jpg reject
 ^https?:\/\/([\w-]+\.)*cdn\.geiol\.com reject
-^https?:\/\/([\w-]+\.)*cdn\.gff\.network reject
 ^https?:\/\/([\w-]+\.)*cdn\.gff\.network\/rum\.js reject
 ^https?:\/\/([\w-]+\.)*cdn\.gkccz\.com reject
 ^https?:\/\/([\w-]+\.)*cdn\.gv925\.com reject
@@ -16461,6 +16480,8 @@
 ^https?:\/\/([\w-]+\.)*cdn\.responsiq\.com reject
 ^https?:\/\/([\w-]+\.)*cdn\.reverso\.net\/rumjs/ reject
 ^https?:\/\/([\w-]+\.)*cdn\.rfitc\.com reject
+^https?:\/\/([\w-]+\.)*cdn\.rvohealth\.com\/cohesion/ reject
+^https?:\/\/([\w-]+\.)*cdn\.rvohealth\.com\/preamp/api/v1/decisions reject
 ^https?:\/\/([\w-]+\.)*cdn\.seonintelligence\.com reject
 ^https?:\/\/([\w-]+\.)*cdn\.signalfx\.com\/o11y-gdi-rum/ reject
 ^https?:\/\/([\w-]+\.)*cdn\.skypack\.dev\/uuid reject
@@ -16635,6 +16656,7 @@
 ^https?:\/\/([\w-]+\.)*ceros\.com\/a\?data reject
 ^https?:\/\/([\w-]+\.)*cerrivvskghhs\.space reject
 ^https?:\/\/([\w-]+\.)*cert\.tryggehandel\.net\/ping reject
+^https?:\/\/([\w-]+\.)*certainacorn\.com reject
 ^https?:\/\/([\w-]+\.)*certainband\.com reject
 ^https?:\/\/([\w-]+\.)*certaincactus\.com reject
 ^https?:\/\/([\w-]+\.)*certainlyyum\.com reject
@@ -16843,6 +16865,7 @@
 ^https?:\/\/([\w-]+\.)*chazzenmoffle\.com reject
 ^https?:\/\/([\w-]+\.)*chdbits\.co\/pic/[\w-]+-[\w-]+\.gif reject
 ^https?:\/\/([\w-]+\.)*chdezxp\.com reject
+^https?:\/\/([\w-]+\.)*cheahmruzo\.in reject
 ^https?:\/\/([\w-]+\.)*cheaplyregainthrift\.com reject
 ^https?:\/\/([\w-]+\.)*cheapromaunt\.com reject
 ^https?:\/\/([\w-]+\.)*cheaptickets\.com\/tagging-client reject
@@ -16909,6 +16932,7 @@
 ^https?:\/\/([\w-]+\.)*chevalierusa\.actonservice\.com reject
 ^https?:\/\/([\w-]+\.)*cheveehantle\.cyou reject
 ^https?:\/\/([\w-]+\.)*cheviedenfaces\.com reject
+^https?:\/\/([\w-]+\.)*cheweraniline\.cfd reject
 ^https?:\/\/([\w-]+\.)*chewerchauvin\.com reject
 ^https?:\/\/([\w-]+\.)*chewingundub\.rest reject
 ^https?:\/\/([\w-]+\.)*chewsever\.com reject
@@ -16962,6 +16986,7 @@
 ^https?:\/\/([\w-]+\.)*chinacloudsites\.cn\/api/promotion\? reject
 ^https?:\/\/([\w-]+\.)*chinaconcrete\.cn\/ggImg/ reject
 ^https?:\/\/([\w-]+\.)*chinafpd\.net\/js/2012-10/ reject
+^https?:\/\/([\w-]+\.)*chinagadgetsreviews\.com\/wp-content/themes/cgr-cups/assets/ads\.js reject
 ^https?:\/\/([\w-]+\.)*chinairn\.com\/Template/[\w-]+/upload/ad reject
 ^https?:\/\/([\w-]+\.)*chinairn\.com\/images3/[\w-]+ads reject
 ^https?:\/\/([\w-]+\.)*chinalawedu\.com\/js/weixin/weixin\.js reject
@@ -17063,6 +17088,7 @@
 ^https?:\/\/([\w-]+\.)*chron\.com\/413gkwMT/init\.js reject
 ^https?:\/\/([\w-]+\.)*chronicle\.medal\.tv reject
 ^https?:\/\/([\w-]+\.)*chrooo\.soccerandrugby\.com reject
+^https?:\/\/([\w-]+\.)*chscqpfbipjnu\.space reject
 ^https?:\/\/([\w-]+\.)*chsrkred\.com reject
 ^https?:\/\/([\w-]+\.)*chstqexkitsce\.com reject
 ^https?:\/\/([\w-]+\.)*chuantu\.xyz\/t6/714/1580707721x3703728804\.jpg reject
@@ -17097,6 +17123,7 @@
 ^https?:\/\/([\w-]+\.)*chymicfinewed\.cyou reject
 ^https?:\/\/([\w-]+\.)*chzukqyxheldq\.website reject
 ^https?:\/\/([\w-]+\.)*ci42\.rgp\.com reject
+^https?:\/\/([\w-]+\.)*ci6e45w3ufnmuhjyxigh\.cfd reject
 ^https?:\/\/([\w-]+\.)*ci\.intuit\.ca reject
 ^https?:\/\/([\w-]+\.)*ci\.intuit\.co\.uk reject
 ^https?:\/\/([\w-]+\.)*ci\.intuit\.com reject
@@ -17285,6 +17312,7 @@
 ^https?:\/\/([\w-]+\.)*clarity\.ms reject
 ^https?:\/\/([\w-]+\.)*clarium\.global\.ssl\.fastly\.net reject
 ^https?:\/\/([\w-]+\.)*claroia570\.com reject
+^https?:\/\/([\w-]+\.)*clarreknurry\.cyou reject
 ^https?:\/\/([\w-]+\.)*claruscommerce\.actonservice\.com reject
 ^https?:\/\/([\w-]+\.)*claspedstabber\.com reject
 ^https?:\/\/([\w-]+\.)*classdojo\.com\/logs/ reject
@@ -18846,6 +18874,7 @@
 ^https?:\/\/([\w-]+\.)*coombrecuse\.com reject
 ^https?:\/\/([\w-]+\.)*coomydroil\.com reject
 ^https?:\/\/([\w-]+\.)*coop\.vmware\.com reject
+^https?:\/\/([\w-]+\.)*coopeefugles\.com reject
 ^https?:\/\/([\w-]+\.)*cooperative-reveal\.com reject
 ^https?:\/\/([\w-]+\.)*cooperativepop\.com reject
 ^https?:\/\/([\w-]+\.)*coordinatedbedroom\.com reject
@@ -18882,6 +18911,7 @@
 ^https?:\/\/([\w-]+\.)*core\.netyra\.info reject
 ^https?:\/\/([\w-]+\.)*coreadness\.com reject
 ^https?:\/\/([\w-]+\.)*coreads\.cambridge\.org reject
+^https?:\/\/([\w-]+\.)*coreoozy\.click reject
 ^https?:\/\/([\w-]+\.)*corgibeachday\.com reject
 ^https?:\/\/([\w-]+\.)*corinnewhiffy\.com reject
 ^https?:\/\/([\w-]+\.)*corkingmauling\.cyou reject
@@ -19399,11 +19429,13 @@
 ^https?:\/\/([\w-]+\.)*cruntn\.receno\.com reject
 ^https?:\/\/([\w-]+\.)*crusdezalgozq\.space reject
 ^https?:\/\/([\w-]+\.)*crusepipidwhittaw\.cfd reject
+^https?:\/\/([\w-]+\.)*crusetsacker\.com reject
 ^https?:\/\/([\w-]+\.)*crusher28\.com reject
 ^https?:\/\/([\w-]+\.)*crusher38\.top reject
 ^https?:\/\/([\w-]+\.)*cruzietv\.com reject
 ^https?:\/\/([\w-]+\.)*crvayw\.kagunosato\.com reject
 ^https?:\/\/([\w-]+\.)*crwdcntrl\.net reject
+^https?:\/\/([\w-]+\.)*crwdranche\.cyou reject
 ^https?:\/\/([\w-]+\.)*crxcr2\.com reject
 ^https?:\/\/([\w-]+\.)*crxcra\.com reject
 ^https?:\/\/([\w-]+\.)*crxeakhm\.com reject
@@ -19591,6 +19623,7 @@
 ^https?:\/\/([\w-]+\.)*cubeglobal\.net reject
 ^https?:\/\/([\w-]+\.)*cubepins\.com reject
 ^https?:\/\/([\w-]+\.)*cubicalstoner\.cyou reject
+^https?:\/\/([\w-]+\.)*cucacaproic\.cfd reject
 ^https?:\/\/([\w-]+\.)*cucaido\.abphotos\.link reject
 ^https?:\/\/([\w-]+\.)*cuckooretire\.com reject
 ^https?:\/\/([\w-]+\.)*cuddlecoveragehiss\.com reject
@@ -19958,6 +19991,7 @@
 ^https?:\/\/([\w-]+\.)*czhmndqeikjse\.site reject
 ^https?:\/\/([\w-]+\.)*czilladx\.com reject
 ^https?:\/\/([\w-]+\.)*czjzyfnfrjukk\.online reject
+^https?:\/\/([\w-]+\.)*czmxjqgkoagvv\.online reject
 ^https?:\/\/([\w-]+\.)*cznfum\.lumas\.com reject
 ^https?:\/\/([\w-]+\.)*cznluk\.urbangymwear\.co\.uk reject
 ^https?:\/\/([\w-]+\.)*czobtijuhx\.in reject
@@ -20657,6 +20691,7 @@
 ^https?:\/\/([\w-]+\.)*darlhwdfuwobs\.online reject
 ^https?:\/\/([\w-]+\.)*darnobedienceupscale\.com reject
 ^https?:\/\/([\w-]+\.)*dart\.onjoyri\.de reject
+^https?:\/\/([\w-]+\.)*dartleschili\.rest reject
 ^https?:\/\/([\w-]+\.)*dash\.getsitecontrol\.com reject
 ^https?:\/\/([\w-]+\.)*dash\.kryon\.one reject
 ^https?:\/\/([\w-]+\.)*dashboard\.evonixtech\.com reject
@@ -21269,6 +21304,7 @@
 ^https?:\/\/([\w-]+\.)*dayujs\.top reject
 ^https?:\/\/([\w-]+\.)*dazdmx\.cobra\.fr reject
 ^https?:\/\/([\w-]+\.)*dazedengage\.com reject
+^https?:\/\/([\w-]+\.)*dazzlingbass\.com reject
 ^https?:\/\/([\w-]+\.)*dazzlingbook\.com reject
 ^https?:\/\/([\w-]+\.)*db11yy\.com reject
 ^https?:\/\/([\w-]+\.)*db7q4jg5rkhk8\.cloudfront\.net reject
@@ -21564,6 +21600,7 @@
 ^https?:\/\/([\w-]+\.)*deckenexodium\.com reject
 ^https?:\/\/([\w-]+\.)*decklibrary\.com reject
 ^https?:\/\/([\w-]+\.)*decknetwork\.net reject
+^https?:\/\/([\w-]+\.)*declivetiebackarouser\.cyou reject
 ^https?:\/\/([\w-]+\.)*declzpiio\.com reject
 ^https?:\/\/([\w-]+\.)*decoratedmulesanta\.com reject
 ^https?:\/\/([\w-]+\.)*decoycreation\.com reject
@@ -21740,6 +21777,7 @@
 ^https?:\/\/([\w-]+\.)*demandmedia\.com\/wm\.js reject
 ^https?:\/\/([\w-]+\.)*demaxiya\.com\/v4/dd/ reject
 ^https?:\/\/([\w-]+\.)*demdex\.net reject
+^https?:\/\/([\w-]+\.)*demidogblibesurtout\.cyou reject
 ^https?:\/\/([\w-]+\.)*demiseskill\.com reject
 ^https?:\/\/([\w-]+\.)*demo-mktg\.vodafone\.com reject
 ^https?:\/\/([\w-]+\.)*demo\.emaillpb\.adobe\.com reject
@@ -22438,6 +22476,7 @@
 ^https?:\/\/([\w-]+\.)*dipletemenos\.rest reject
 ^https?:\/\/([\w-]+\.)*diploiswhet\.com reject
 ^https?:\/\/([\w-]+\.)*diplomahawaii\.com reject
+^https?:\/\/([\w-]+\.)*dircomism\.click reject
 ^https?:\/\/([\w-]+\.)*dirdumaigre\.com reject
 ^https?:\/\/([\w-]+\.)*direct-collect\.dy-api\.com reject
 ^https?:\/\/([\w-]+\.)*direct-collect\.dy-api\.eu reject
@@ -22593,6 +22632,7 @@
 ^https?:\/\/([\w-]+\.)*diyibanzhu[\w-]+\.com\/js/html reject
 ^https?:\/\/([\w-]+\.)*diyifanwen\.com\/siteimages/jiqiren reject
 ^https?:\/\/([\w-]+\.)*diypxh\.tillys\.com reject
+^https?:\/\/([\w-]+\.)*dizgizoxg\.in reject
 ^https?:\/\/([\w-]+\.)*diznhebu\.com reject
 ^https?:\/\/([\w-]+\.)*dizziness47\.com reject
 ^https?:\/\/([\w-]+\.)*dizzyshow\.com reject
@@ -23024,6 +23064,7 @@
 ^https?:\/\/([\w-]+\.)*doriahedgingetymons\.cyou reject
 ^https?:\/\/([\w-]+\.)*dorkexspffjmk\.online reject
 ^https?:\/\/([\w-]+\.)*dormiebevue\.com reject
+^https?:\/\/([\w-]+\.)*dormstythes\.com reject
 ^https?:\/\/([\w-]+\.)*dormtherapy\.com\/jAYekY18/init\.js reject
 ^https?:\/\/([\w-]+\.)*dornrusky\.com reject
 ^https?:\/\/([\w-]+\.)*dorterwites\.com reject
@@ -23198,6 +23239,7 @@
 ^https?:\/\/([\w-]+\.)*drawknife37\.top reject
 ^https?:\/\/([\w-]+\.)*drawoffcutheal\.cfd reject
 ^https?:\/\/([\w-]+\.)*dreameddsnames\.cfd reject
+^https?:\/\/([\w-]+\.)*dreamertrompil\.com reject
 ^https?:\/\/([\w-]+\.)*dreamlikefostergala\.com reject
 ^https?:\/\/([\w-]+\.)*dreamlikeverse\.com reject
 ^https?:\/\/([\w-]+\.)*dreamsdome\.com reject
@@ -23393,6 +23435,7 @@
 ^https?:\/\/([\w-]+\.)*dsvpti\.com reject
 ^https?:\/\/([\w-]+\.)*dsvxci\.com reject
 ^https?:\/\/([\w-]+\.)*dswcce\.com reject
+^https?:\/\/([\w-]+\.)*dswfpwyeoabme\.website reject
 ^https?:\/\/([\w-]+\.)*dswqab\.com reject
 ^https?:\/\/([\w-]+\.)*dswrur\.com reject
 ^https?:\/\/([\w-]+\.)*dswvzs\.com reject
@@ -24493,6 +24536,7 @@
 ^https?:\/\/([\w-]+\.)*ehk\.trenhdg\.com reject
 ^https?:\/\/([\w-]+\.)*ehncfgawzaafw\.website reject
 ^https?:\/\/([\w-]+\.)*ehpjcjbqoplgmm\.com reject
+^https?:\/\/([\w-]+\.)*ehpqrrixnijpt\.website reject
 ^https?:\/\/([\w-]+\.)*ehrlgb\.izlato\.sk reject
 ^https?:\/\/([\w-]+\.)*ehrydnmdoe\.com reject
 ^https?:\/\/([\w-]+\.)*ehsf5afviv\.com reject
@@ -24572,6 +24616,7 @@
 ^https?:\/\/([\w-]+\.)*ekamsply\.com reject
 ^https?:\/\/([\w-]+\.)*ekbndmhjnoxin\.space reject
 ^https?:\/\/([\w-]+\.)*ekdky\.cn reject
+^https?:\/\/([\w-]+\.)*ekfprymuqagfe\.space reject
 ^https?:\/\/([\w-]+\.)*ekfsaqijlvpqm\.site reject
 ^https?:\/\/([\w-]+\.)*ekfwof\.finnishdesignshop\.fi reject
 ^https?:\/\/([\w-]+\.)*ekhay\.com reject
@@ -25506,6 +25551,7 @@
 ^https?:\/\/([\w-]+\.)*entrepreneurs46\.com reject
 ^https?:\/\/([\w-]+\.)*entryhit\.wp\.pl reject
 ^https?:\/\/([\w-]+\.)*entsnotesq\.fun reject
+^https?:\/\/([\w-]+\.)*enugvpntagmgx\.online reject
 ^https?:\/\/([\w-]+\.)*envayecyder\.com reject
 ^https?:\/\/([\w-]+\.)*enverkxou\.com reject
 ^https?:\/\/([\w-]+\.)*envious-attention\.com reject
@@ -25623,6 +25669,7 @@
 ^https?:\/\/([\w-]+\.)*eqlhb8m42q\.com reject
 ^https?:\/\/([\w-]+\.)*eqlidke\.cn reject
 ^https?:\/\/([\w-]+\.)*eqmchbiqeezwa\.site reject
+^https?:\/\/([\w-]+\.)*eqnotxuqkusml\.online reject
 ^https?:\/\/([\w-]+\.)*eqojdtfdfbtie\.site reject
 ^https?:\/\/([\w-]+\.)*eqqi\.cn reject
 ^https?:\/\/([\w-]+\.)*eqqpwtxhbatra\.site reject
@@ -25641,6 +25688,7 @@
 ^https?:\/\/([\w-]+\.)*equirekeither\.xyz reject
 ^https?:\/\/([\w-]+\.)*equirodi\.[\w-]+\/addstat\.php reject
 ^https?:\/\/([\w-]+\.)*equity\.e2g\.com reject
+^https?:\/\/([\w-]+\.)*equityshinnerseisers\.cfd reject
 ^https?:\/\/([\w-]+\.)*eqvioe\.polihome\.gr reject
 ^https?:\/\/([\w-]+\.)*eqvljuzjtmgcat\.com reject
 ^https?:\/\/([\w-]+\.)*eqy\.link reject
@@ -25795,6 +25843,7 @@
 ^https?:\/\/([\w-]+\.)*eternalmangas\.com\/api/analytics/ reject
 ^https?:\/\/([\w-]+\.)*eternalmangas\.com\/api/track-visit reject
 ^https?:\/\/([\w-]+\.)*etest8\.com\/js/158/infojs/ reject
+^https?:\/\/([\w-]+\.)*etexrynkbcrdb\.space reject
 ^https?:\/\/([\w-]+\.)*etf88\.com\/swf/ reject
 ^https?:\/\/([\w-]+\.)*etff5y04k\.com reject
 ^https?:\/\/([\w-]+\.)*etfppplygtwu\.com reject
@@ -25919,6 +25968,7 @@
 ^https?:\/\/([\w-]+\.)*eumarketing\.sedgwick\.com reject
 ^https?:\/\/([\w-]+\.)*eumeainfo\.motorolasolutions\.com reject
 ^https?:\/\/([\w-]+\.)*eunow4u\.com reject
+^https?:\/\/([\w-]+\.)*eupem1522ylbx6m\.rest reject
 ^https?:\/\/([\w-]+\.)*eupioneturndun\.click reject
 ^https?:\/\/([\w-]+\.)*euploidpalayanailuro\.cfd reject
 ^https?:\/\/([\w-]+\.)*euqsfp\.belluna\.jp reject
@@ -26157,6 +26207,7 @@
 ^https?:\/\/([\w-]+\.)*everyonepiano\.cn\/Public/[\w-]+0x reject
 ^https?:\/\/([\w-]+\.)*everywatch\.com\/ingest/ reject
 ^https?:\/\/([\w-]+\.)*evhvza\.sodimac\.com\.br reject
+^https?:\/\/([\w-]+\.)*evibremjmmsaa\.space reject
 ^https?:\/\/([\w-]+\.)*evicdfiftovcs\.space reject
 ^https?:\/\/([\w-]+\.)*evidence20\.com reject
 ^https?:\/\/([\w-]+\.)*evidhjksdtgyxrh\.xyz reject
@@ -26205,6 +26256,7 @@
 ^https?:\/\/([\w-]+\.)*ewgmavozrcktr\.online reject
 ^https?:\/\/([\w-]+\.)*ewgvcjjyxgogc\.site reject
 ^https?:\/\/([\w-]+\.)*ewgvnexedf\.com reject
+^https?:\/\/([\w-]+\.)*ewldkrlxlwity\.website reject
 ^https?:\/\/([\w-]+\.)*eworfe\.babyartikel\.de reject
 ^https?:\/\/([\w-]+\.)*ewoteswwcsswv\.website reject
 ^https?:\/\/([\w-]+\.)*ewpjmfuuctyoj\.site reject
@@ -26607,6 +26659,7 @@
 ^https?:\/\/([\w-]+\.)*facultativethus\.com reject
 ^https?:\/\/([\w-]+\.)*fadechildren\.com reject
 ^https?:\/\/([\w-]+\.)*fadedsnow\.com reject
+^https?:\/\/([\w-]+\.)*fadornnkyvseq\.website reject
 ^https?:\/\/([\w-]+\.)*fadrvppkhuhdhs\.com reject
 ^https?:\/\/([\w-]+\.)*fads315\.com reject
 ^https?:\/\/([\w-]+\.)*fae868edc8\.com reject
@@ -26705,6 +26758,7 @@
 ^https?:\/\/([\w-]+\.)*fansedge\.com\/api/track reject
 ^https?:\/\/([\w-]+\.)*fansshare\.com\/t\.gif reject
 ^https?:\/\/([\w-]+\.)*fansunlax\.com reject
+^https?:\/\/([\w-]+\.)*fantbtlsconces\.cyou reject
 ^https?:\/\/([\w-]+\.)*fantuan\.name reject
 ^https?:\/\/([\w-]+\.)*fanza\.cc reject
 ^https?:\/\/([\w-]+\.)*fanzhuang\.net\.cn reject
@@ -26892,6 +26946,7 @@
 ^https?:\/\/([\w-]+\.)*fe7xxmtg3\.com reject
 ^https?:\/\/([\w-]+\.)*fe\.imdada\.cn\/meridian/unify\.min\.js reject
 ^https?:\/\/([\w-]+\.)*fea-cfd\.simutechgroup\.com reject
+^https?:\/\/([\w-]+\.)*fearful-courage\.pro reject
 ^https?:\/\/([\w-]+\.)*fearfulfish\.com reject
 ^https?:\/\/([\w-]+\.)*fearfulmint\.com reject
 ^https?:\/\/([\w-]+\.)*fearlessfaucet\.com reject
@@ -27094,6 +27149,7 @@
 ^https?:\/\/([\w-]+\.)*fhhttvryri\.com reject
 ^https?:\/\/([\w-]+\.)*fhitagd\.cn reject
 ^https?:\/\/([\w-]+\.)*fhiwyq\.axiory\.com reject
+^https?:\/\/([\w-]+\.)*fhkdfjqxhuzzd\.space reject
 ^https?:\/\/([\w-]+\.)*fhnahnad\.com reject
 ^https?:\/\/([\w-]+\.)*fhngty\.vetsecurite\.com reject
 ^https?:\/\/([\w-]+\.)*fhovoldaw\.com reject
@@ -27112,6 +27168,7 @@
 ^https?:\/\/([\w-]+\.)*fiarwvwtdltmu\.site reject
 ^https?:\/\/([\w-]+\.)*fiatayqomjdnp\.online reject
 ^https?:\/\/([\w-]+\.)*fiawmk\.empik\.com reject
+^https?:\/\/([\w-]+\.)*fibberlunacybodier\.cyou reject
 ^https?:\/\/([\w-]+\.)*fibcipouxvpsr\.space reject
 ^https?:\/\/([\w-]+\.)*fiber\.zayo\.com reject
 ^https?:\/\/([\w-]+\.)*fibroidgizzen\.com reject
@@ -27346,6 +27403,7 @@
 ^https?:\/\/([\w-]+\.)*fjighz\.armaniexchange\.com reject
 ^https?:\/\/([\w-]+\.)*fjisu\.[\w-]+\/js/huimi\.js reject
 ^https?:\/\/([\w-]+\.)*fjjmnh\.com reject
+^https?:\/\/([\w-]+\.)*fjjtnckbleewv\.site reject
 ^https?:\/\/([\w-]+\.)*fjkjaj\.peterhahn\.nl reject
 ^https?:\/\/([\w-]+\.)*fjlcversoivxy\.site reject
 ^https?:\/\/([\w-]+\.)*fjlqqc\.com\/common/api/v1\.0/slot-code/ reject
@@ -27453,6 +27511,7 @@
 ^https?:\/\/([\w-]+\.)*flocdn\.com\^[\w-]+\/dpl/ reject
 ^https?:\/\/([\w-]+\.)*flocktory\.com\^[\w-]+\/tracks/ reject
 ^https?:\/\/([\w-]+\.)*flog\.pressplay\.cc reject
+^https?:\/\/([\w-]+\.)*flonczmftrbpi\.website reject
 ^https?:\/\/([\w-]+\.)*floodedpixel\.com reject
 ^https?:\/\/([\w-]+\.)*floodprincipal\.com reject
 ^https?:\/\/([\w-]+\.)*flooranddecor\.com\/v1HqbVho/init\.js reject
@@ -27501,6 +27560,7 @@
 ^https?:\/\/([\w-]+\.)*flvto\.biz\/get-rtb-url reject
 ^https?:\/\/([\w-]+\.)*flxlxulkfblwx\.space reject
 ^https?:\/\/([\w-]+\.)*flxscuwvp\.com reject
+^https?:\/\/([\w-]+\.)*fly0g99vw\.com reject
 ^https?:\/\/([\w-]+\.)*fly\.caljetelite\.com reject
 ^https?:\/\/([\w-]+\.)*flya\.me\/eventtrack reject
 ^https?:\/\/([\w-]+\.)*flyingsquirellsmooch\.com reject
@@ -27544,6 +27604,7 @@
 ^https?:\/\/([\w-]+\.)*fnfhjka\.xyz reject
 ^https?:\/\/([\w-]+\.)*fngcgbl\.icu reject
 ^https?:\/\/([\w-]+\.)*fngwdl\.allheart\.com reject
+^https?:\/\/([\w-]+\.)*fngwgeoydoyvu\.space reject
 ^https?:\/\/([\w-]+\.)*fnjyke44je42x892o7wy2lgxg8\.cfd reject
 ^https?:\/\/([\w-]+\.)*fnlahamwmqvzj\.space reject
 ^https?:\/\/([\w-]+\.)*fnlvhy\.wowma\.jp reject
@@ -27786,6 +27847,7 @@
 ^https?:\/\/([\w-]+\.)*fourthcheesy\.com reject
 ^https?:\/\/([\w-]+\.)*fourthdistributeexpecting\.com reject
 ^https?:\/\/([\w-]+\.)*fourtimessmelly\.com reject
+^https?:\/\/([\w-]+\.)*fovrnbrrmdenc\.online reject
 ^https?:\/\/([\w-]+\.)*foxdfpbmignjdq\.com reject
 ^https?:\/\/([\w-]+\.)*foxlagoon\.com reject
 ^https?:\/\/([\w-]+\.)*foxpush\.io reject
@@ -27904,6 +27966,7 @@
 ^https?:\/\/([\w-]+\.)*fpvrgm\.blackforestdecor\.com reject
 ^https?:\/\/([\w-]+\.)*fpwfkkjyyfncr\.online reject
 ^https?:\/\/([\w-]+\.)*fpxewa\.ilmeteo\.it reject
+^https?:\/\/([\w-]+\.)*fpxfetsvacrxe\.online reject
 ^https?:\/\/([\w-]+\.)*fpyf8\.com reject
 ^https?:\/\/([\w-]+\.)*fpz4gr87mq\.com reject
 ^https?:\/\/([\w-]+\.)*fq9vy0muyqi3\.www\.madrigalmaps\.com reject
@@ -28066,6 +28129,7 @@
 ^https?:\/\/([\w-]+\.)*frightenedpotato\.com reject
 ^https?:\/\/([\w-]+\.)*frighteningrelative\.com reject
 ^https?:\/\/([\w-]+\.)*frigid-speech\.com reject
+^https?:\/\/([\w-]+\.)*fringewroth\.rest reject
 ^https?:\/\/([\w-]+\.)*friseurash\.com reject
 ^https?:\/\/([\w-]+\.)*friskerweed\.cfd reject
 ^https?:\/\/([\w-]+\.)*frizzsince\.com reject
@@ -28766,6 +28830,7 @@
 ^https?:\/\/([\w-]+\.)*gay-hotvideo\.net reject
 ^https?:\/\/([\w-]+\.)*gay4porn\.com\/ai/ reject
 ^https?:\/\/([\w-]+\.)*gay\.bingo\/agent\.php reject
+^https?:\/\/([\w-]+\.)*gayforfans\.com\/ac\.js reject
 ^https?:\/\/([\w-]+\.)*gayporntube\.com\/spots\.php\? reject
 ^https?:\/\/([\w-]+\.)*gaystream\.pw\/pushtop\.js reject
 ^https?:\/\/([\w-]+\.)*gaywaymetamer\.com reject
@@ -29315,6 +29380,7 @@
 ^https?:\/\/([\w-]+\.)*ghettotibiale\.cfd reject
 ^https?:\/\/([\w-]+\.)*ghghgf\.51dongshi\.com reject
 ^https?:\/\/([\w-]+\.)*ghghgf\.xuexiwa\.com reject
+^https?:\/\/([\w-]+\.)*ghhtmtvrmwhkj\.site reject
 ^https?:\/\/([\w-]+\.)*ghifrc\.baldai1\.lt reject
 ^https?:\/\/([\w-]+\.)*ghjie\.com\/JS/youcegg\.js reject
 ^https?:\/\/([\w-]+\.)*ghjie\.com\/images/2012/images/bg reject
@@ -29372,6 +29438,7 @@
 ^https?:\/\/([\w-]+\.)*giftedlemon\.com reject
 ^https?:\/\/([\w-]+\.)*giftornado\.com\/counter\.php reject
 ^https?:\/\/([\w-]+\.)*giftplanning\.westmont\.edu reject
+^https?:\/\/([\w-]+\.)*gifwefhnbvxvc\.space reject
 ^https?:\/\/([\w-]+\.)*gigafile\.nu\/add_count_fab_jx\.php reject
 ^https?:\/\/([\w-]+\.)*gigasbeparchsaucers\.cfd reject
 ^https?:\/\/([\w-]+\.)*gigglegrowlworrisome\.com reject
@@ -29471,6 +29538,7 @@
 ^https?:\/\/([\w-]+\.)*glacier48\.top reject
 ^https?:\/\/([\w-]+\.)*gladglen\.com reject
 ^https?:\/\/([\w-]+\.)*gladysway\.com reject
+^https?:\/\/([\w-]+\.)*glairedsubfile\.com reject
 ^https?:\/\/([\w-]+\.)*glam\.com\/cece/agof/ reject
 ^https?:\/\/([\w-]+\.)*glam\.com\/ctagsimgcmd\.act\? reject
 ^https?:\/\/([\w-]+\.)*glam\.com\/jsadimp\.gif\? reject
@@ -30903,6 +30971,7 @@
 ^https?:\/\/([\w-]+\.)*guardian-app\.hotdoc\.com\.au reject
 ^https?:\/\/([\w-]+\.)*guardiancu\.actonservice\.com reject
 ^https?:\/\/([\w-]+\.)*guaribasiltstret\.cyou reject
+^https?:\/\/([\w-]+\.)*guayabiprowler\.rest reject
 ^https?:\/\/([\w-]+\.)*guayabomarshes\.cfd reject
 ^https?:\/\/([\w-]+\.)*guayabotampoon\.rest reject
 ^https?:\/\/([\w-]+\.)*guazimanhua\.com\/assets/ad/ reject
@@ -30933,6 +31002,7 @@
 ^https?:\/\/([\w-]+\.)*guifun\.com\/psptool/ad/ reject
 ^https?:\/\/([\w-]+\.)*guigegoriest\.click reject
 ^https?:\/\/([\w-]+\.)*guildalpha\.com reject
+^https?:\/\/([\w-]+\.)*guilderrallied\.cfd reject
 ^https?:\/\/([\w-]+\.)*guiliangtechnology\.com reject
 ^https?:\/\/([\w-]+\.)*guilin-ly\.com\^\/.*\.gif.* reject
 ^https?:\/\/([\w-]+\.)*guiltlessbasketball\.com reject
@@ -31141,6 +31211,7 @@
 ^https?:\/\/([\w-]+\.)*gzqvd\.cn reject
 ^https?:\/\/([\w-]+\.)*gzsjym\.xyz reject
 ^https?:\/\/([\w-]+\.)*gzsy12348\.com reject
+^https?:\/\/([\w-]+\.)*gzugscxnxtmtw\.website reject
 ^https?:\/\/([\w-]+\.)*gzx2d0jvwm\.com reject
 ^https?:\/\/([\w-]+\.)*gzzkjdam\.cn reject
 ^https?:\/\/([\w-]+\.)*gzzza\.com\/html/ reject
@@ -31287,12 +31358,14 @@
 ^https?:\/\/([\w-]+\.)*hamiticquinspasms\.cyou reject
 ^https?:\/\/([\w-]+\.)*hammerhearing\.com reject
 ^https?:\/\/([\w-]+\.)*hammingpannam\.rest reject
+^https?:\/\/([\w-]+\.)*hammybashaw\.com reject
 ^https?:\/\/([\w-]+\.)*hamsterspot\.com reject
 ^https?:\/\/([\w-]+\.)*hanadev\.branch\.rocks reject
 ^https?:\/\/([\w-]+\.)*hanastage\.branch\.rocks reject
 ^https?:\/\/([\w-]+\.)*hanatest\.branch\.rocks reject
 ^https?:\/\/([\w-]+\.)*hancockhealth\.hancockregional\.org reject
 ^https?:\/\/([\w-]+\.)*handerfix\.com reject
+^https?:\/\/([\w-]+\.)*handierriley\.click reject
 ^https?:\/\/([\w-]+\.)*handierslacksstria\.cfd reject
 ^https?:\/\/([\w-]+\.)*handjob\.tw\/ad/ reject
 ^https?:\/\/([\w-]+\.)*handler\.amarujala\.com\/user/event reject
@@ -31439,6 +31512,7 @@
 ^https?:\/\/([\w-]+\.)*hatarako\.net\/api/recommend/analyze_logger reject
 ^https?:\/\/([\w-]+\.)*hatchway14\.com reject
 ^https?:\/\/([\w-]+\.)*hatefulrequest\.com reject
+^https?:\/\/([\w-]+\.)*hatejewismrewraps\.cfd reject
 ^https?:\/\/([\w-]+\.)*hatena\.ne\.jp\/api/log\? reject
 ^https?:\/\/([\w-]+\.)*hats-47b\.com reject
 ^https?:\/\/([\w-]+\.)*hattedfunaria\.com reject
@@ -31899,9 +31973,11 @@
 ^https?:\/\/([\w-]+\.)*hhba03230kdh\.com reject
 ^https?:\/\/([\w-]+\.)*hhbxcs\.tylko\.com reject
 ^https?:\/\/([\w-]+\.)*hhbypdoecp\.com reject
+^https?:\/\/([\w-]+\.)*hhdkpazgtsruc\.website reject
 ^https?:\/\/([\w-]+\.)*hhdmh\.net\/bd/36mh\.js reject
 ^https?:\/\/([\w-]+\.)*hhdmh\.net\/js/g1\.js reject
 ^https?:\/\/([\w-]+\.)*hhff111222\.com reject
+^https?:\/\/([\w-]+\.)*hhgavvleilgs\.com reject
 ^https?:\/\/([\w-]+\.)*hhghxxsaabbnc\.space reject
 ^https?:\/\/([\w-]+\.)*hhglobal\.actonservice\.com reject
 ^https?:\/\/([\w-]+\.)*hhit\.xyz reject
@@ -31912,6 +31988,7 @@
 ^https?:\/\/([\w-]+\.)*hhqcqdaausfjw\.online reject
 ^https?:\/\/([\w-]+\.)*hhqiglbfabbdf\.space reject
 ^https?:\/\/([\w-]+\.)*hht8m6w8mnug\.quine\.sh reject
+^https?:\/\/([\w-]+\.)*hhtisottbvxsx\.site reject
 ^https?:\/\/([\w-]+\.)*hhtizkpobmaoo\.website reject
 ^https?:\/\/([\w-]+\.)*hhttm\.top reject
 ^https?:\/\/([\w-]+\.)*hhttnorbobjds\.website reject
@@ -32774,6 +32851,7 @@
 ^https?:\/\/([\w-]+\.)*huqraedu\.com reject
 ^https?:\/\/([\w-]+\.)*hur\.cn\/AhurD/[\w-]+\.gif reject
 ^https?:\/\/([\w-]+\.)*hurkarubypaths\.com reject
+^https?:\/\/([\w-]+\.)*hurklefiddly\.com reject
 ^https?:\/\/([\w-]+\.)*hurliesgaucie\.cfd reject
 ^https?:\/\/([\w-]+\.)*hurrahsshuts\.com reject
 ^https?:\/\/([\w-]+\.)*hurricane\.tinybird\.co reject
@@ -32851,6 +32929,7 @@
 ^https?:\/\/([\w-]+\.)*hwyytk\.verabradley\.com reject
 ^https?:\/\/([\w-]+\.)*hwyyuy\.ringcentral\.com reject
 ^https?:\/\/([\w-]+\.)*hxbgxi\.seikousa\.com reject
+^https?:\/\/([\w-]+\.)*hxblqlkaszrwj\.site reject
 ^https?:\/\/([\w-]+\.)*hxbt\.alading123\.com reject
 ^https?:\/\/([\w-]+\.)*hxdaevqueqpnv\.site reject
 ^https?:\/\/([\w-]+\.)*hxdswx\.com reject
@@ -33118,6 +33197,7 @@
 ^https?:\/\/([\w-]+\.)*ibf\.tw\/js/jquery\.blockUI\.js reject
 ^https?:\/\/([\w-]+\.)*ibgrkuyddcrz\.com reject
 ^https?:\/\/([\w-]+\.)*ibjsaz5v4\.com reject
+^https?:\/\/([\w-]+\.)*ibkgugqrgwzbv\.website reject
 ^https?:\/\/([\w-]+\.)*ibkups\.rci\.com reject
 ^https?:\/\/([\w-]+\.)*ibm\.com\/analytics/build/bluemix-analytics\.min\.js reject
 ^https?:\/\/([\w-]+\.)*ibmcloud\.com\/collector/ reject
@@ -33244,6 +33324,7 @@
 ^https?:\/\/([\w-]+\.)*idlqzb\.puntoscolombia\.com reject
 ^https?:\/\/([\w-]+\.)*idmsa\.apple\.com\/appleauth/jslog reject
 ^https?:\/\/([\w-]+\.)*idndlc\.kango-oshigoto\.jp reject
+^https?:\/\/([\w-]+\.)*idoteadirerfourier\.cfd reject
 ^https?:\/\/([\w-]+\.)*idprsgmfclzyc\.website reject
 ^https?:\/\/([\w-]+\.)*idqifqhacykoz\.site reject
 ^https?:\/\/([\w-]+\.)*idqwqm\.kkday\.com reject
@@ -34214,6 +34295,7 @@
 ^https?:\/\/([\w-]+\.)*imgwdyey\.com reject
 ^https?:\/\/([\w-]+\.)*imhentai\.xxx\/js/expp\.js reject
 ^https?:\/\/([\w-]+\.)*imhentai\.xxx\/js/slider_ reject
+^https?:\/\/([\w-]+\.)*imhtueyxgdrlq\.website reject
 ^https?:\/\/([\w-]+\.)*imhwzc\.blibli\.com reject
 ^https?:\/\/([\w-]+\.)*imidesestreat\.com reject
 ^https?:\/\/([\w-]+\.)*imidobegone\.com reject
@@ -35232,6 +35314,7 @@
 ^https?:\/\/([\w-]+\.)*ininav\.com\/sites/default/files/js/js reject
 ^https?:\/\/([\w-]+\.)*iniquegearbox\.com reject
 ^https?:\/\/([\w-]+\.)*init\.voz\.party\/info_hex\.js reject
+^https?:\/\/([\w-]+\.)*iniwzwrtjzhtu\.site reject
 ^https?:\/\/([\w-]+\.)*injectoften\.com reject
 ^https?:\/\/([\w-]+\.)*injsbwqug6\.com reject
 ^https?:\/\/([\w-]+\.)*injuredripplegentleman\.com reject
@@ -35661,6 +35744,7 @@
 ^https?:\/\/([\w-]+\.)*ipeen\.com\.tw\/js/frame/ad-actions\.js reject
 ^https?:\/\/([\w-]+\.)*ipeen\.com\.tw\/photo/ad/ reject
 ^https?:\/\/([\w-]+\.)*ipfpktgtnkrdp\.website reject
+^https?:\/\/([\w-]+\.)*ipgawimeursbd\.online reject
 ^https?:\/\/([\w-]+\.)*ipgsgtptgatf\.xyz reject
 ^https?:\/\/([\w-]+\.)*iphoneaddict\.fr\/wp-content/[\w-]+/counter\.php reject
 ^https?:\/\/([\w-]+\.)*iphonelife\.com\/_app/immutable/chunks/TrackingParamsFormInputs\. reject
@@ -35906,6 +35990,7 @@
 ^https?:\/\/([\w-]+\.)*itjsb\.com\/itjsbwx\.jpg reject
 ^https?:\/\/([\w-]+\.)*itkdb58mo\.com reject
 ^https?:\/\/([\w-]+\.)*itkdlu\.equideow\.com reject
+^https?:\/\/([\w-]+\.)*itluexxaxyovf\.space reject
 ^https?:\/\/([\w-]+\.)*itm1yqknq\.com reject
 ^https?:\/\/([\w-]+\.)*itmsc\.cn\^\/.*ad0.* reject
 ^https?:\/\/([\w-]+\.)*itmwpb\.com\/wp-content/plugins/advertise/modules/stats/assets/track\.js reject
@@ -36287,8 +36372,10 @@
 ^https?:\/\/([\w-]+\.)*jcvlsdzgfzqbi\.online reject
 ^https?:\/\/([\w-]+\.)*jcwlunubwpnne\.site reject
 ^https?:\/\/([\w-]+\.)*jcwtml\.icu reject
+^https?:\/\/([\w-]+\.)*jcxhnvgfsnxry\.website reject
 ^https?:\/\/([\w-]+\.)*jcyjatacjo\.in reject
 ^https?:\/\/([\w-]+\.)*jcyy3wifq\.com reject
+^https?:\/\/([\w-]+\.)*jcyzlyknjdmuz\.website reject
 ^https?:\/\/([\w-]+\.)*jd-bbs\.com\^[\w-]+\/gif/ reject
 ^https?:\/\/([\w-]+\.)*jd100\.com\/cwmpc/ reject
 ^https?:\/\/([\w-]+\.)*jd2ujc\.cn reject
@@ -36356,6 +36443,7 @@
 ^https?:\/\/([\w-]+\.)*je3zdrcua\.com reject
 ^https?:\/\/([\w-]+\.)*je4ft3gn8vxudum\.icu reject
 ^https?:\/\/([\w-]+\.)*jealousbonus\.com reject
+^https?:\/\/([\w-]+\.)*jebelgismoholloes\.cyou reject
 ^https?:\/\/([\w-]+\.)*jeccmq\.wehkamp\.nl reject
 ^https?:\/\/([\w-]+\.)*jeedmact\.sc\.com reject
 ^https?:\/\/([\w-]+\.)*jeemacaboy\.com reject
@@ -36365,6 +36453,7 @@
 ^https?:\/\/([\w-]+\.)*jeiosljpivujj\.site reject
 ^https?:\/\/([\w-]+\.)*jej\.r1n3b9g39344iw2u\.cyou reject
 ^https?:\/\/([\w-]+\.)*jellarcedhots\.cfd reject
+^https?:\/\/([\w-]+\.)*jellingconfute\.com reject
 ^https?:\/\/([\w-]+\.)*jellyfinstream\.com reject
 ^https?:\/\/([\w-]+\.)*jelndb\.truereligion\.com reject
 ^https?:\/\/([\w-]+\.)*jelr1\.dili\.fr reject
@@ -36445,6 +36534,7 @@
 ^https?:\/\/([\w-]+\.)*jhhv22erzs\.com reject
 ^https?:\/\/([\w-]+\.)*jhjoprqevanwu\.website reject
 ^https?:\/\/([\w-]+\.)*jhkggrr\.icu reject
+^https?:\/\/([\w-]+\.)*jhkrexvvfd\.com reject
 ^https?:\/\/([\w-]+\.)*jhlazsot\.icu reject
 ^https?:\/\/([\w-]+\.)*jhloeccwchpee\.space reject
 ^https?:\/\/([\w-]+\.)*jhm3\.ifgexecutive\.com reject
@@ -36709,6 +36799,7 @@
 ^https?:\/\/([\w-]+\.)*jocelynrace\.com reject
 ^https?:\/\/([\w-]+\.)*jocelyntururi\.rest reject
 ^https?:\/\/([\w-]+\.)*jochenanabata\.guru reject
+^https?:\/\/([\w-]+\.)*jockerspraich\.com reject
 ^https?:\/\/([\w-]+\.)*jockey\.com\/event/ reject
 ^https?:\/\/([\w-]+\.)*jockey\.com\/scripts/omt-base\.js reject
 ^https?:\/\/([\w-]+\.)*joda\.corriereadriatico\.it reject
@@ -36841,6 +36932,7 @@
 ^https?:\/\/([\w-]+\.)*jp1357\.com\/addon/ reject
 ^https?:\/\/([\w-]+\.)*jp2468\.com\/addon/ reject
 ^https?:\/\/([\w-]+\.)*jp2468\.com\/api/vip/vipshow\.php reject
+^https?:\/\/([\w-]+\.)*jp4x5b6xtlvlypc7ik7ercr63q\.rest reject
 ^https?:\/\/([\w-]+\.)*jp532fdo5\.com reject
 ^https?:\/\/([\w-]+\.)*jp\.ppgamingproxy\.lol reject
 ^https?:\/\/([\w-]+\.)*jpaatr\.astellas\.jp reject
@@ -37657,6 +37749,7 @@
 ^https?:\/\/([\w-]+\.)*keenporch\.org reject
 ^https?:\/\/([\w-]+\.)*keenquill\.com reject
 ^https?:\/\/([\w-]+\.)*keep2share\.cc\/images/i/ reject
+^https?:\/\/([\w-]+\.)*keexrusuoscao\.site reject
 ^https?:\/\/([\w-]+\.)*kefeng56\.com reject
 ^https?:\/\/([\w-]+\.)*kefssashery\.cyou reject
 ^https?:\/\/([\w-]+\.)*kegfulcreagh\.cfd reject
@@ -37713,6 +37806,7 @@
 ^https?:\/\/([\w-]+\.)*kestlerfinancial\.actonservice\.com reject
 ^https?:\/\/([\w-]+\.)*kettakihome\.com reject
 ^https?:\/\/([\w-]+\.)*kettledroopingcontinuation\.com reject
+^https?:\/\/([\w-]+\.)*kevancoerce\.rest reject
 ^https?:\/\/([\w-]+\.)*kexhka\.com reject
 ^https?:\/\/([\w-]+\.)*key2\.actonservice\.com reject
 ^https?:\/\/([\w-]+\.)*key8\.com\/cache/www/banner_ reject
@@ -37887,6 +37981,7 @@
 ^https?:\/\/([\w-]+\.)*kiwi\.mdldb\.net reject
 ^https?:\/\/([\w-]+\.)*kiwihk\.net reject
 ^https?:\/\/([\w-]+\.)*kiwisizing\.com\/api/log reject
+^https?:\/\/([\w-]+\.)*kixllxpkxntlm\.online reject
 ^https?:\/\/([\w-]+\.)*kiyala\.uno reject
 ^https?:\/\/([\w-]+\.)*kj4gddo30\.com reject
 ^https?:\/\/([\w-]+\.)*kjanfwss\.xyz reject
@@ -37934,6 +38029,7 @@
 ^https?:\/\/([\w-]+\.)*kkscyggskwhqq\.space reject
 ^https?:\/\/([\w-]+\.)*kksuce\.hankoya\.com reject
 ^https?:\/\/([\w-]+\.)*kktgjvallqoap\.site reject
+^https?:\/\/([\w-]+\.)*kkuqtpkrjoxgg\.website reject
 ^https?:\/\/([\w-]+\.)*kkwmewarhuuov\.online reject
 ^https?:\/\/([\w-]+\.)*kkyferlxdlabg\.com reject
 ^https?:\/\/([\w-]+\.)*kkylx\.xyz reject
@@ -38081,6 +38177,7 @@
 ^https?:\/\/([\w-]+\.)*knzqjr\.pult\.ru reject
 ^https?:\/\/([\w-]+\.)*ko2v\.eiya\.net reject
 ^https?:\/\/([\w-]+\.)*ko5cniwbmh\.com reject
+^https?:\/\/([\w-]+\.)*koalaaspen\.com reject
 ^https?:\/\/([\w-]+\.)*koaladesert\.me reject
 ^https?:\/\/([\w-]+\.)*koalaglade\.com reject
 ^https?:\/\/([\w-]+\.)*kobetu\.grand1corp\.com reject
@@ -38167,6 +38264,7 @@
 ^https?:\/\/([\w-]+\.)*kpjhskjidjiwy\.space reject
 ^https?:\/\/([\w-]+\.)*kppt\.cc\/zb_system/script/common\.js reject
 ^https?:\/\/([\w-]+\.)*kppt\.cc\/zhifu\.jpg reject
+^https?:\/\/([\w-]+\.)*kpqfgpdtgtynt\.site reject
 ^https?:\/\/([\w-]+\.)*kprvlbto\.com reject
 ^https?:\/\/([\w-]+\.)*kprzkcxmy\.com reject
 ^https?:\/\/([\w-]+\.)*kpsabnm\.xyz reject
@@ -38440,6 +38538,7 @@
 ^https?:\/\/([\w-]+\.)*kytesconge\.com reject
 ^https?:\/\/([\w-]+\.)*kyvcxosignfaq\.website reject
 ^https?:\/\/([\w-]+\.)*kyvpze\.vidaxl\.co\.uk reject
+^https?:\/\/([\w-]+\.)*kyvzbdxdqtjoy\.site reject
 ^https?:\/\/([\w-]+\.)*kyxw9itc\.xyz reject
 ^https?:\/\/([\w-]+\.)*kyxw9itv\.club reject
 ^https?:\/\/([\w-]+\.)*kyzx\.xyZ reject
@@ -38491,6 +38590,7 @@
 ^https?:\/\/([\w-]+\.)*l6h17ybxe\.com reject
 ^https?:\/\/([\w-]+\.)*l7bcsnwc7nzr3uo\.icu reject
 ^https?:\/\/([\w-]+\.)*l80ays\.com reject
+^https?:\/\/([\w-]+\.)*l855he4291rkrngfp63ul\.cfd reject
 ^https?:\/\/([\w-]+\.)*l8opsdgim\.com reject
 ^https?:\/\/([\w-]+\.)*l8rbwdji18\.com reject
 ^https?:\/\/([\w-]+\.)*l936\.expressnews\.com reject
@@ -38880,6 +38980,7 @@
 ^https?:\/\/([\w-]+\.)*lbprjdi\.cn reject
 ^https?:\/\/([\w-]+\.)*lbpusudllcoes\.site reject
 ^https?:\/\/([\w-]+\.)*lbr3rnhge\.com reject
+^https?:\/\/([\w-]+\.)*lbtoinnayhivl\.space reject
 ^https?:\/\/([\w-]+\.)*lbu6cadqq5\.com reject
 ^https?:\/\/([\w-]+\.)*lbv5\.mperf\.com reject
 ^https?:\/\/([\w-]+\.)*lbvgvxlldtoyq\.space reject
@@ -38929,7 +39030,9 @@
 ^https?:\/\/([\w-]+\.)*ld7v2xm6ti\.com reject
 ^https?:\/\/([\w-]+\.)*ldb\.cc\/js/top\.js reject
 ^https?:\/\/([\w-]+\.)*ldbcpitschnvz\.space reject
+^https?:\/\/([\w-]+\.)*ldbjbcfwghpw\.com reject
 ^https?:\/\/([\w-]+\.)*ldckmk\.divarese\.com\.tr reject
+^https?:\/\/([\w-]+\.)*lddmprquoeyic\.website reject
 ^https?:\/\/([\w-]+\.)*lddrxtxmpugjf\.space reject
 ^https?:\/\/([\w-]+\.)*lddvxfmswnnxny\.com reject
 ^https?:\/\/([\w-]+\.)*ldeynhbwubazc\.space reject
@@ -39359,6 +39462,7 @@
 ^https?:\/\/([\w-]+\.)*lightenslush\.com reject
 ^https?:\/\/([\w-]+\.)*lighterthinnerstronger\.fiber-line\.com reject
 ^https?:\/\/([\w-]+\.)*lighthearted-awareness\.com reject
+^https?:\/\/([\w-]+\.)*lightheartedcampaign\.pro reject
 ^https?:\/\/([\w-]+\.)*lightindividual\.com reject
 ^https?:\/\/([\w-]+\.)*lightlypowerfulgourmet\.com reject
 ^https?:\/\/([\w-]+\.)*lightningcast\.net reject
@@ -39400,6 +39504,7 @@
 ^https?:\/\/([\w-]+\.)*limpingnet\.com reject
 ^https?:\/\/([\w-]+\.)*lincoln-financial\.lfd\.com reject
 ^https?:\/\/([\w-]+\.)*lincolnfinancialgroup\.lfg\.com reject
+^https?:\/\/([\w-]+\.)*lindseyplcarcer\.cyou reject
 ^https?:\/\/([\w-]+\.)*line-scdn\.net\^[\w-]+\/line_tag/ reject
 ^https?:\/\/([\w-]+\.)*line1-log\.biligame\.net reject
 ^https?:\/\/([\w-]+\.)*lineare\.net reject
@@ -40406,6 +40511,7 @@
 ^https?:\/\/([\w-]+\.)*livelib\.ru\/service/visitlist/ reject
 ^https?:\/\/([\w-]+\.)*livelumber\.com reject
 ^https?:\/\/([\w-]+\.)*livelycanoe\.com reject
+^https?:\/\/([\w-]+\.)*livelydonut\.biz reject
 ^https?:\/\/([\w-]+\.)*livelylaugh\.com reject
 ^https?:\/\/([\w-]+\.)*livelyreward\.com reject
 ^https?:\/\/([\w-]+\.)*livelyvideo\.tv\/lb/logger reject
@@ -40432,6 +40538,7 @@
 ^https?:\/\/([\w-]+\.)*lixiangmo\.com reject
 ^https?:\/\/([\w-]+\.)*lixiaodongcy\.com reject
 ^https?:\/\/([\w-]+\.)*lixir\.wargers\.org reject
+^https?:\/\/([\w-]+\.)*lixsogzgsehmu\.website reject
 ^https?:\/\/([\w-]+\.)*liyylzvvoebjh\.site reject
 ^https?:\/\/([\w-]+\.)*lizard\.donald\.cat reject
 ^https?:\/\/([\w-]+\.)*lizardslaugh\.com reject
@@ -41128,6 +41235,7 @@
 ^https?:\/\/([\w-]+\.)*lpuqhego\.com reject
 ^https?:\/\/([\w-]+\.)*lpuqtu\.propertyfinder\.bh reject
 ^https?:\/\/([\w-]+\.)*lpwfojaerpeqe\.online reject
+^https?:\/\/([\w-]+\.)*lpxieleqyrahbd\.com reject
 ^https?:\/\/([\w-]+\.)*lpxmall\.com reject
 ^https?:\/\/([\w-]+\.)*lpxyrjholunvdk\.com reject
 ^https?:\/\/([\w-]+\.)*lpygsq\.dorita\.se reject
@@ -41215,6 +41323,7 @@
 ^https?:\/\/([\w-]+\.)*lt3f9p5ox2\.com reject
 ^https?:\/\/([\w-]+\.)*ltam2\.secureforms\.mcafee\.com reject
 ^https?:\/\/([\w-]+\.)*ltbbjzwmdavdny\.com reject
+^https?:\/\/([\w-]+\.)*ltbicbgexnbwk\.site reject
 ^https?:\/\/([\w-]+\.)*ltbockl9zivumiikjm3nq4r7geuqcvk\.cfd reject
 ^https?:\/\/([\w-]+\.)*ltcmak\.alodokter\.com reject
 ^https?:\/\/([\w-]+\.)*ltcnetwork\.mhainc\.com reject
@@ -41281,7 +41390,6 @@
 ^https?:\/\/([\w-]+\.)*luluvdo\.com\/js/jdadbl\.js reject
 ^https?:\/\/([\w-]+\.)*lumbarssweepup\.com reject
 ^https?:\/\/([\w-]+\.)*lumberamount\.com reject
-^https?:\/\/([\w-]+\.)*lumen-feed\.ridge-river-cdn-92\.workers\.dev reject
 ^https?:\/\/([\w-]+\.)*lumenera\.actonservice\.com reject
 ^https?:\/\/([\w-]+\.)*luminate\.com\/track/ reject
 ^https?:\/\/([\w-]+\.)*luminati\.io reject
@@ -41300,6 +41408,7 @@
 ^https?:\/\/([\w-]+\.)*lunchroomlock\.com reject
 ^https?:\/\/([\w-]+\.)*lunhua5\.com\/images/more\.gif reject
 ^https?:\/\/([\w-]+\.)*lunqzh6czeyzr12v619l7\.rest reject
+^https?:\/\/([\w-]+\.)*luoakoasm\.com reject
 ^https?:\/\/([\w-]+\.)*luogod\.xyz reject
 ^https?:\/\/([\w-]+\.)*luogu\.me\/static/anti_block\.json reject
 ^https?:\/\/([\w-]+\.)*luohxs\.com\/[\w-]+/[\w-]+\.kkvvxn reject
@@ -41377,6 +41486,7 @@
 ^https?:\/\/([\w-]+\.)*lwkvkd\.maison-objet\.com reject
 ^https?:\/\/([\w-]+\.)*lwlqblkcucbrjy\.com reject
 ^https?:\/\/([\w-]+\.)*lwlqsgr\.cn reject
+^https?:\/\/([\w-]+\.)*lwlrhwnbylwfs\.space reject
 ^https?:\/\/([\w-]+\.)*lwlwlw\.com\/ggzx/ reject
 ^https?:\/\/([\w-]+\.)*lwlwlw\.com\/js/FVgg\.js reject
 ^https?:\/\/([\w-]+\.)*lwmnyf\.modivo\.hu reject
@@ -43561,6 +43671,7 @@
 ^https?:\/\/([\w-]+\.)*marmotwillow\.org reject
 ^https?:\/\/([\w-]+\.)*marmotwind\.com reject
 ^https?:\/\/([\w-]+\.)*marphezis\.com reject
+^https?:\/\/([\w-]+\.)*marramrurupleis\.cyou reject
 ^https?:\/\/([\w-]+\.)*marrergraves\.com reject
 ^https?:\/\/([\w-]+\.)*marriedbelief\.com reject
 ^https?:\/\/([\w-]+\.)*marriedmailbox\.com reject
@@ -43725,6 +43836,7 @@
 ^https?:\/\/([\w-]+\.)*mbn-1\.com reject
 ^https?:\/\/([\w-]+\.)*mbn6duism5\.com reject
 ^https?:\/\/([\w-]+\.)*mbna\.bruker\.com reject
+^https?:\/\/([\w-]+\.)*mbnogpwkpqekc\.space reject
 ^https?:\/\/([\w-]+\.)*mbns\.bruker\.com reject
 ^https?:\/\/([\w-]+\.)*mbopt\.bruker\.com reject
 ^https?:\/\/([\w-]+\.)*mbox12\.offermatica\.com reject
@@ -45903,6 +46015,7 @@
 ^https?:\/\/([\w-]+\.)*mholland\.net\.anwalt\.de reject
 ^https?:\/\/([\w-]+\.)*mhplbexcfywbi\.website reject
 ^https?:\/\/([\w-]+\.)*mhrkxi\.thetrybe\.com\.au reject
+^https?:\/\/([\w-]+\.)*mhrlnvclknkiu\.site reject
 ^https?:\/\/([\w-]+\.)*mhslbgk\.cn reject
 ^https?:\/\/([\w-]+\.)*mhtr\.be\/public/tr/tracker\.min\.js reject
 ^https?:\/\/([\w-]+\.)*mhuavwvdvdkbg\.website reject
@@ -46050,6 +46163,7 @@
 ^https?:\/\/([\w-]+\.)*minibilling\.com reject
 ^https?:\/\/([\w-]+\.)*minikenfiercen\.com reject
 ^https?:\/\/([\w-]+\.)*minimumbaku\.com reject
+^https?:\/\/([\w-]+\.)*minionssuccor\.com reject
 ^https?:\/\/([\w-]+\.)*minixiazai\.com\/others/all_soft\.js reject
 ^https?:\/\/([\w-]+\.)*minixiazai\.com\/statics/js/soft/index\.js reject
 ^https?:\/\/([\w-]+\.)*miniye\.xjts\.cn reject
@@ -46295,6 +46409,7 @@
 ^https?:\/\/([\w-]+\.)*mlog\.aipai\.com reject
 ^https?:\/\/([\w-]+\.)*mlqzau\.koffer\.com reject
 ^https?:\/\/([\w-]+\.)*mlstx\.cn reject
+^https?:\/\/([\w-]+\.)*mltfmxbrwjhxy\.online reject
 ^https?:\/\/([\w-]+\.)*mluszz\.eyelashgarage\.jp reject
 ^https?:\/\/([\w-]+\.)*mlweb\.dmlab\.hu reject
 ^https?:\/\/([\w-]+\.)*mly5hvbae\.com reject
@@ -46323,6 +46438,7 @@
 ^https?:\/\/([\w-]+\.)*mmcegkfrue\.xyz reject
 ^https?:\/\/([\w-]+\.)*mmctsvc\.com reject
 ^https?:\/\/([\w-]+\.)*mmead\.xyz reject
+^https?:\/\/([\w-]+\.)*mmelmnkgylhop\.space reject
 ^https?:\/\/([\w-]+\.)*mmevt\.icu reject
 ^https?:\/\/([\w-]+\.)*mmfcezwqaz\.com reject
 ^https?:\/\/([\w-]+\.)*mmfmfputtadfl\.space reject
@@ -46702,6 +46818,7 @@
 ^https?:\/\/([\w-]+\.)*mphj\.com\^[\w-]+Runtime\/Js/ reject
 ^https?:\/\/([\w-]+\.)*mpjtif\.viabovag\.nl reject
 ^https?:\/\/([\w-]+\.)*mploejuiashsatea\.com reject
+^https?:\/\/([\w-]+\.)*mpnarmzgtlcbp\.space reject
 ^https?:\/\/([\w-]+\.)*mpnrs\.com reject
 ^https?:\/\/([\w-]+\.)*mpocmuaqwgzy\.in reject
 ^https?:\/\/([\w-]+\.)*mprkxf\.teebooks\.com reject
@@ -46939,6 +47056,7 @@
 ^https?:\/\/([\w-]+\.)*mulitauptoretitters\.cyou reject
 ^https?:\/\/([\w-]+\.)*multicoloredprofessor\.pro reject
 ^https?:\/\/([\w-]+\.)*multimedia\.netplusentremont\.ch reject
+^https?:\/\/([\w-]+\.)*multinomial25\.com reject
 ^https?:\/\/([\w-]+\.)*multiple46\.top reject
 ^https?:\/\/([\w-]+\.)*multiplication29\.top reject
 ^https?:\/\/([\w-]+\.)*multiplicator98\.com reject
@@ -46997,9 +47115,11 @@
 ^https?:\/\/([\w-]+\.)*mutedpoetry\.com reject
 ^https?:\/\/([\w-]+\.)*muteknife\.com reject
 ^https?:\/\/([\w-]+\.)*mutemailbox\.com reject
+^https?:\/\/([\w-]+\.)*mutinesswitchycerrero\.cyou reject
 ^https?:\/\/([\w-]+\.)*mutualhappy\.com reject
 ^https?:\/\/([\w-]+\.)*mutvez6qg329vmoqk\.cfd reject
 ^https?:\/\/([\w-]+\.)*muvyvedkmfkcm\.website reject
+^https?:\/\/([\w-]+\.)*muwvt4gtf6c6cgt\.cfd reject
 ^https?:\/\/([\w-]+\.)*muwyib\.lettuce\.co\.jp reject
 ^https?:\/\/([\w-]+\.)*muxaxclatoqb\.in reject
 ^https?:\/\/([\w-]+\.)*muxc8wxhv\.com reject
@@ -47485,6 +47605,7 @@
 ^https?:\/\/([\w-]+\.)*naver\.com\/mcollector/ reject
 ^https?:\/\/([\w-]+\.)*naver\.net\/wcslog\.js reject
 ^https?:\/\/([\w-]+\.)*navfja\.answear\.hu reject
+^https?:\/\/([\w-]+\.)*navi\.rvohealth\.com\/rum\? reject
 ^https?:\/\/([\w-]+\.)*navigation-timing\.meinestadt\.de reject
 ^https?:\/\/([\w-]+\.)*navigator-analytics\.tweakwise\.com reject
 ^https?:\/\/([\w-]+\.)*navismithapis-cdn\.com\/js/tracking\.js reject
@@ -47513,6 +47634,7 @@
 ^https?:\/\/([\w-]+\.)*nbgsintl\.com reject
 ^https?:\/\/([\w-]+\.)*nbhedrelpl\.com reject
 ^https?:\/\/([\w-]+\.)*nbhkgjqonsnqw\.online reject
+^https?:\/\/([\w-]+\.)*nbhofxmfeokrv\.site reject
 ^https?:\/\/([\w-]+\.)*nbhwsdfzmjsr\.com reject
 ^https?:\/\/([\w-]+\.)*nbizzi\.store\.ferrari\.com reject
 ^https?:\/\/([\w-]+\.)*nbnfhmtjoxmad\.space reject
@@ -47580,6 +47702,7 @@
 ^https?:\/\/([\w-]+\.)*ndtv\.in\/estatic/hindi-fcm\.js reject
 ^https?:\/\/([\w-]+\.)*ndugmwzpfbeir\.online reject
 ^https?:\/\/([\w-]+\.)*neaaom\.ytn\.co\.kr reject
+^https?:\/\/([\w-]+\.)*neandallthemis\.org reject
 ^https?:\/\/([\w-]+\.)*nearinasmuch\.com reject
 ^https?:\/\/([\w-]+\.)*nearlyfooeyminus\.com reject
 ^https?:\/\/([\w-]+\.)*nearlywaifs\.com reject
@@ -47745,6 +47868,7 @@
 ^https?:\/\/([\w-]+\.)*neulion\.vo\.llnwd\.net\^[\w-]+\/track\.js reject
 ^https?:\/\/([\w-]+\.)*neupak-tarang\.go-static\.info reject
 ^https?:\/\/([\w-]+\.)*neural\.myth\.dev reject
+^https?:\/\/([\w-]+\.)*neurismredpoll\.rest reject
 ^https?:\/\/([\w-]+\.)*neurismstoping\.com reject
 ^https?:\/\/([\w-]+\.)*neurologist19\.com reject
 ^https?:\/\/([\w-]+\.)*neuronal\.infunnel\.inconcert\.cloud\/public/tracking/frame\.html reject
@@ -48110,6 +48234,7 @@
 ^https?:\/\/([\w-]+\.)*nitentmousing\.cfd reject
 ^https?:\/\/([\w-]+\.)*nithisp\.cn reject
 ^https?:\/\/([\w-]+\.)*nitriangyrates\.com reject
+^https?:\/\/([\w-]+\.)*nitrilplatoon\.com reject
 ^https?:\/\/([\w-]+\.)*nitrogencloudelevationsystems\.com reject
 ^https?:\/\/([\w-]+\.)*nitropay\.com reject
 ^https?:\/\/([\w-]+\.)*nitrous-analytics\.s3\.amazonaws\.com reject
@@ -48242,6 +48367,7 @@
 ^https?:\/\/([\w-]+\.)*nmu3\.destinia\.be reject
 ^https?:\/\/([\w-]+\.)*nmvniwslrprun\.space reject
 ^https?:\/\/([\w-]+\.)*nmyhrbizuxzmo\.website reject
+^https?:\/\/([\w-]+\.)*nmyzjgckpficy\.site reject
 ^https?:\/\/([\w-]+\.)*nn125\.com reject
 ^https?:\/\/([\w-]+\.)*nn1cw\.2kf8i5nfucl5fyw6rgw7o6\.cyou reject
 ^https?:\/\/([\w-]+\.)*nn5265\.go-static\.info reject
@@ -48519,6 +48645,7 @@
 ^https?:\/\/([\w-]+\.)*nrt8xeojq1ez2189jyl3\.cfd reject
 ^https?:\/\/([\w-]+\.)*nrtubi\.sobrico\.com reject
 ^https?:\/\/([\w-]+\.)*nrtuzecmrdhmb\.space reject
+^https?:\/\/([\w-]+\.)*nrulamogmoh\.in reject
 ^https?:\/\/([\w-]+\.)*nrymq21z3xz\.qe18u1qxviwlwyp9i\.cfd reject
 ^https?:\/\/([\w-]+\.)*nryohldubpu\.in reject
 ^https?:\/\/([\w-]+\.)*nryqr\.cn reject
@@ -48591,6 +48718,7 @@
 ^https?:\/\/([\w-]+\.)*nstool\.netease\.com\/info\.js reject
 ^https?:\/\/([\w-]+\.)*nsul\.cn reject
 ^https?:\/\/([\w-]+\.)*nswtojdi\.icu reject
+^https?:\/\/([\w-]+\.)*nswyyllpdhmda\.site reject
 ^https?:\/\/([\w-]+\.)*nsxrfh\.icu reject
 ^https?:\/\/([\w-]+\.)*nszmsmmzibuwe\.space reject
 ^https?:\/\/([\w-]+\.)*ntbbixmv\.com reject
@@ -48751,6 +48879,7 @@
 ^https?:\/\/([\w-]+\.)*nxiebvnbyd\.com reject
 ^https?:\/\/([\w-]+\.)*nxing\.cn\/uploads/uploads/[\w-]+-size1220x reject
 ^https?:\/\/([\w-]+\.)*nxjuvt\.icu reject
+^https?:\/\/([\w-]+\.)*nxjyerqmqpsgy\.website reject
 ^https?:\/\/([\w-]+\.)*nxkyiwh\.com reject
 ^https?:\/\/([\w-]+\.)*nxnjw\.com reject
 ^https?:\/\/([\w-]+\.)*nxnotxlsztppn\.site reject
@@ -48858,6 +48987,7 @@
 ^https?:\/\/([\w-]+\.)*o40d17vln\.com reject
 ^https?:\/\/([\w-]+\.)*o522zsxbgf\.com reject
 ^https?:\/\/([\w-]+\.)*o5fp5cqgfg2m6u7ooeqevhok\.4v9oc84lv4p8lpt\.cfd reject
+^https?:\/\/([\w-]+\.)*o5wmnigm3u5jr9o93\.cfd reject
 ^https?:\/\/([\w-]+\.)*o5y2zd1lq8\.com reject
 ^https?:\/\/([\w-]+\.)*o68c\.sfr\.fr reject
 ^https?:\/\/([\w-]+\.)*o68u4mc85u7wribbcu9f3kwgpyj\.cfd reject
@@ -49226,6 +49356,7 @@
 ^https?:\/\/([\w-]+\.)*oicjxcuwrbfra\.space reject
 ^https?:\/\/([\w-]+\.)*oicmda\.ugyismegveszel\.hu reject
 ^https?:\/\/([\w-]+\.)*oidiaacrodus\.click reject
+^https?:\/\/([\w-]+\.)*oidkldxchgtii\.site reject
 ^https?:\/\/([\w-]+\.)*oiewpw\.com reject
 ^https?:\/\/([\w-]+\.)*oifyeldk\.top reject
 ^https?:\/\/([\w-]+\.)*oig\.goasrv\.com reject
@@ -49294,6 +49425,7 @@
 ^https?:\/\/([\w-]+\.)*ojvxtz\.junonline\.jp reject
 ^https?:\/\/([\w-]+\.)*ojwblyznkhapl\.site reject
 ^https?:\/\/([\w-]+\.)*ojyktbviwfbqx\.site reject
+^https?:\/\/([\w-]+\.)*ojyozgssbtnkt\.site reject
 ^https?:\/\/([\w-]+\.)*ok-11-cai\.cc reject
 ^https?:\/\/([\w-]+\.)*ok\.ru\/dk\?cmd=videoStatNew reject
 ^https?:\/\/([\w-]+\.)*okaysurethat\.com reject
@@ -49307,6 +49439,7 @@
 ^https?:\/\/([\w-]+\.)*okforwardt\.fun reject
 ^https?:\/\/([\w-]+\.)*okgwvamwlosem\.site reject
 ^https?:\/\/([\w-]+\.)*okhwxl\.rnainc\.jp reject
+^https?:\/\/([\w-]+\.)*okkezcbcjnkel\.website reject
 ^https?:\/\/([\w-]+\.)*okkkk\.com reject
 ^https?:\/\/([\w-]+\.)*oklink\.com\/jsstat/ reject
 ^https?:\/\/([\w-]+\.)*okllifdk\.in reject
@@ -49346,8 +49479,10 @@
 ^https?:\/\/([\w-]+\.)*oldgladly\.com reject
 ^https?:\/\/([\w-]+\.)*oldnessdernly\.qpon reject
 ^https?:\/\/([\w-]+\.)*oldportcoffee\.com reject
+^https?:\/\/([\w-]+\.)*oldpuntel\.com reject
 ^https?:\/\/([\w-]+\.)*oldulgk\.cn reject
 ^https?:\/\/([\w-]+\.)*olegcassini\.com\.tr\/0/sendEventV2 reject
+^https?:\/\/([\w-]+\.)*oleinstrays\.rest reject
 ^https?:\/\/([\w-]+\.)*olelive\.com\/v1/pub/index/anchor/check/pc/e\? reject
 ^https?:\/\/([\w-]+\.)*olhqou\.realsimple\.com reject
 ^https?:\/\/([\w-]+\.)*olimp\.bet\/analytics/ reject
@@ -49801,6 +49936,7 @@
 ^https?:\/\/([\w-]+\.)*oofamidst\.com reject
 ^https?:\/\/([\w-]+\.)*oofpalate\.com reject
 ^https?:\/\/([\w-]+\.)*oofvm8y7\.4xglxv36wklzgz81o19g1k5t5h65\.cfd reject
+^https?:\/\/([\w-]+\.)*ooglealepers\.com reject
 ^https?:\/\/([\w-]+\.)*oogneenu\.net reject
 ^https?:\/\/([\w-]+\.)*ooksq\.top reject
 ^https?:\/\/([\w-]+\.)*oolongmatlow\.com reject
@@ -50173,6 +50309,7 @@
 ^https?:\/\/([\w-]+\.)*osur\.dell\.com reject
 ^https?:\/\/([\w-]+\.)*osuwzo\.oyunfor\.com reject
 ^https?:\/\/([\w-]+\.)*osvdtm\.theshopyohjiyamamoto\.jp reject
+^https?:\/\/([\w-]+\.)*oswatzkzeowt\.in reject
 ^https?:\/\/([\w-]+\.)*oswincvpxrs\.com reject
 ^https?:\/\/([\w-]+\.)*ot\.obi-baumarkt\.ch reject
 ^https?:\/\/([\w-]+\.)*ot\.obi-brico\.ch reject
@@ -50334,6 +50471,7 @@
 ^https?:\/\/([\w-]+\.)*ouverteseeings\.com reject
 ^https?:\/\/([\w-]+\.)*ouvjnb\.westernbikeworks\.com reject
 ^https?:\/\/([\w-]+\.)*ouvrierchases\.click reject
+^https?:\/\/([\w-]+\.)*ouxwunbncunyap\.com reject
 ^https?:\/\/([\w-]+\.)*ouyaoxiazai\.com\/static/img/cqthree\.gif reject
 ^https?:\/\/([\w-]+\.)*ouyhh\.xyz reject
 ^https?:\/\/([\w-]+\.)*ov3zaa6w0\.com reject
@@ -50475,6 +50613,7 @@
 ^https?:\/\/([\w-]+\.)*ozoj\.com reject
 ^https?:\/\/([\w-]+\.)*ozon\.ru\/tracker/ reject
 ^https?:\/\/([\w-]+\.)*ozonizeardish\.cfd reject
+^https?:\/\/([\w-]+\.)*ozpdlnlotsejl\.website reject
 ^https?:\/\/([\w-]+\.)*ozrnsf3ta\.com reject
 ^https?:\/\/([\w-]+\.)*ozsvnlo\.com reject
 ^https?:\/\/([\w-]+\.)*ozvlyz\.justmusic\.de reject
@@ -51390,6 +51529,7 @@
 ^https?:\/\/([\w-]+\.)*pfftbare\.com reject
 ^https?:\/\/([\w-]+\.)*pfh01c50p\.com reject
 ^https?:\/\/([\w-]+\.)*pfhj89w\.com reject
+^https?:\/\/([\w-]+\.)*pfhwuomokrcce\.space reject
 ^https?:\/\/([\w-]+\.)*pfiparts\.com reject
 ^https?:\/\/([\w-]+\.)*pfjzzl\.com reject
 ^https?:\/\/([\w-]+\.)*pfk94y5ke\.com reject
@@ -51403,6 +51543,7 @@
 ^https?:\/\/([\w-]+\.)*pfstwurybcqnv\.space reject
 ^https?:\/\/([\w-]+\.)*pftdmmc\.xyz reject
 ^https?:\/\/([\w-]+\.)*pftk\.temu\.com reject
+^https?:\/\/([\w-]+\.)*pfuichorti\.cyou reject
 ^https?:\/\/([\w-]+\.)*pfuyhr\.schutz\.com\.br reject
 ^https?:\/\/([\w-]+\.)*pg-ad-b1\.nosdn\.127\.net reject
 ^https?:\/\/([\w-]+\.)*pg\.ignimgs\.com\/pogoadkit\.js reject
@@ -51438,6 +51579,7 @@
 ^https?:\/\/([\w-]+\.)*ph\.i-learn\.go-static\.info reject
 ^https?:\/\/([\w-]+\.)*phadia\.thermo\.com reject
 ^https?:\/\/([\w-]+\.)*phadia\.thermofisher\.com reject
+^https?:\/\/([\w-]+\.)*phagwytaso\.in reject
 ^https?:\/\/([\w-]+\.)*phampheane\.com reject
 ^https?:\/\/([\w-]+\.)*phaseflotter\.cfd reject
 ^https?:\/\/([\w-]+\.)*phasqwoicmiwv\.site reject
@@ -51538,6 +51680,7 @@
 ^https?:\/\/([\w-]+\.)*pianba\.tv\/api/web_htmls\.js reject
 ^https?:\/\/([\w-]+\.)*pianbar\.net\/JS/bootfloat\.js reject
 ^https?:\/\/([\w-]+\.)*pianbar\.net\/JS/hottj\.js reject
+^https?:\/\/([\w-]+\.)*pianicnecked\.click reject
 ^https?:\/\/([\w-]+\.)*piano\.io\/api/v3/customform/log/impression reject
 ^https?:\/\/([\w-]+\.)*piano\.io\/tracker/ reject
 ^https?:\/\/([\w-]+\.)*pianola76\.com reject
@@ -52119,6 +52262,7 @@
 ^https?:\/\/([\w-]+\.)*playerhit\.co reject
 ^https?:\/\/([\w-]+\.)*playerhq\.co reject
 ^https?:\/\/([\w-]+\.)*playerseo\.club reject
+^https?:\/\/([\w-]+\.)*playfulglove\.com reject
 ^https?:\/\/([\w-]+\.)*playfulharbor\.info reject
 ^https?:\/\/([\w-]+\.)*playfulriver\.com reject
 ^https?:\/\/([\w-]+\.)*playhere\.win reject
@@ -52229,6 +52373,7 @@
 ^https?:\/\/([\w-]+\.)*pmi\.flowplayer\.com reject
 ^https?:\/\/([\w-]+\.)*pmi\.nxu1qz1kfov756\.cfd reject
 ^https?:\/\/([\w-]+\.)*pmjijepiguaxb\.space reject
+^https?:\/\/([\w-]+\.)*pmmvjk2bo8un1o96n4twki\.rest reject
 ^https?:\/\/([\w-]+\.)*pmnbh\.dedcool\.com reject
 ^https?:\/\/([\w-]+\.)*pmo\.ee\/stats/ reject
 ^https?:\/\/([\w-]+\.)*pmpantdgzvttbk\.com reject
@@ -52236,6 +52381,7 @@
 ^https?:\/\/([\w-]+\.)*pmqhelkean\.com reject
 ^https?:\/\/([\w-]+\.)*pmt0g2rugw\.com reject
 ^https?:\/\/([\w-]+\.)*pmvlwjy\.cn reject
+^https?:\/\/([\w-]+\.)*pmxakeiswmylk\.space reject
 ^https?:\/\/([\w-]+\.)*pmxalz\.xyz reject
 ^https?:\/\/([\w-]+\.)*pmzdnfhaqtqgg\.website reject
 ^https?:\/\/([\w-]+\.)*pn9f3utrxu\.com reject
@@ -52414,6 +52560,7 @@
 ^https?:\/\/([\w-]+\.)*popmonetizer\.net reject
 ^https?:\/\/([\w-]+\.)*popodoran\.go-static\.info reject
 ^https?:\/\/([\w-]+\.)*poppamacks\.rest reject
+^https?:\/\/([\w-]+\.)*poppkookne\.com reject
 ^https?:\/\/([\w-]+\.)*popplantation\.com reject
 ^https?:\/\/([\w-]+\.)*poppyrimpace\.com reject
 ^https?:\/\/([\w-]+\.)*poprtb\.com reject
@@ -52754,6 +52901,7 @@
 ^https?:\/\/([\w-]+\.)*pricklydebt\.com reject
 ^https?:\/\/([\w-]+\.)*pricklypollution\.com reject
 ^https?:\/\/([\w-]+\.)*prideproms\.com reject
+^https?:\/\/([\w-]+\.)*prideschecks\.click reject
 ^https?:\/\/([\w-]+\.)*pridingspaes\.com reject
 ^https?:\/\/([\w-]+\.)*prieglaiket\.click reject
 ^https?:\/\/([\w-]+\.)*priggedemim\.com reject
@@ -52997,6 +53145,7 @@
 ^https?:\/\/([\w-]+\.)*propeller73\.com reject
 ^https?:\/\/([\w-]+\.)*propellerads\.com reject
 ^https?:\/\/([\w-]+\.)*propellerclick\.com reject
+^https?:\/\/([\w-]+\.)*propenesizz\.cfd reject
 ^https?:\/\/([\w-]+\.)*proper\.io reject
 ^https?:\/\/([\w-]+\.)*properm\.ru\/top/counter_new\.php\? reject
 ^https?:\/\/([\w-]+\.)*properties\.insiterealestate\.com reject
@@ -53541,6 +53690,7 @@
 ^https?:\/\/([\w-]+\.)*pzd\.rakuten\.co\.jp reject
 ^https?:\/\/([\w-]+\.)*pzeaknozkg\.in reject
 ^https?:\/\/([\w-]+\.)*pzeqrifnmbatb\.space reject
+^https?:\/\/([\w-]+\.)*pzhmiofpasims\.site reject
 ^https?:\/\/([\w-]+\.)*pzimff\.com reject
 ^https?:\/\/([\w-]+\.)*pzjgxlbejmhrli\.com reject
 ^https?:\/\/([\w-]+\.)*pzjizsyf\.icu reject
@@ -53905,9 +54055,11 @@
 ^https?:\/\/([\w-]+\.)*qjjnhhvkmssxj\.site reject
 ^https?:\/\/([\w-]+\.)*qjmjwodwmervd\.website reject
 ^https?:\/\/([\w-]+\.)*qjmsmj\.invia\.cz reject
+^https?:\/\/([\w-]+\.)*qjncxgwhbtecj\.website reject
 ^https?:\/\/([\w-]+\.)*qjqdkli0ag\.com reject
 ^https?:\/\/([\w-]+\.)*qjqkymegl\.com reject
 ^https?:\/\/([\w-]+\.)*qjsp48\.xyz reject
+^https?:\/\/([\w-]+\.)*qjumtldkwmila\.site reject
 ^https?:\/\/([\w-]+\.)*qjurou\.laredoute\.com reject
 ^https?:\/\/([\w-]+\.)*qjvfnijsfmtnc\.website reject
 ^https?:\/\/([\w-]+\.)*qjwpy\.com reject
@@ -54377,6 +54529,7 @@
 ^https?:\/\/([\w-]+\.)*qvmucs\.abluestore\.com reject
 ^https?:\/\/([\w-]+\.)*qvnpxc\.technopark\.ru reject
 ^https?:\/\/([\w-]+\.)*qvohvnhwxb\.com reject
+^https?:\/\/([\w-]+\.)*qvpublish\.com\/imp\. reject
 ^https?:\/\/([\w-]+\.)*qvqtga\.barenecessities\.com reject
 ^https?:\/\/([\w-]+\.)*qvrwjxanhbqwd\.site reject
 ^https?:\/\/([\w-]+\.)*qvscbfsycupgc\.website reject
@@ -54458,6 +54611,7 @@
 ^https?:\/\/([\w-]+\.)*qypvnb\.24mx\.it reject
 ^https?:\/\/([\w-]+\.)*qysknb\.fukuishimbun\.co\.jp reject
 ^https?:\/\/([\w-]+\.)*qysnzg\.bien-zenker\.de reject
+^https?:\/\/([\w-]+\.)*qytiwnmuhelcg\.space reject
 ^https?:\/\/([\w-]+\.)*qyun\.vip\/pic/[\w-]+\.gif reject
 ^https?:\/\/([\w-]+\.)*qyuzwd\.maskworld\.com reject
 ^https?:\/\/([\w-]+\.)*qyvnic\.footshop\.cz reject
@@ -54988,6 +55142,7 @@
 ^https?:\/\/([\w-]+\.)*reauthenticator\.com reject
 ^https?:\/\/([\w-]+\.)*reaveorganum\.com reject
 ^https?:\/\/([\w-]+\.)*reaveryreplan\.com reject
+^https?:\/\/([\w-]+\.)*reavowvrilled\.cyou reject
 ^https?:\/\/([\w-]+\.)*reawaitinsoleapodan\.cyou reject
 ^https?:\/\/([\w-]+\.)*rebaitsgomuti\.rest reject
 ^https?:\/\/([\w-]+\.)*rebecsunbarb\.com reject
@@ -55127,6 +55282,7 @@
 ^https?:\/\/([\w-]+\.)*reelgood\.com\/v3\.0/checkip reject
 ^https?:\/\/([\w-]+\.)*reengelinn\.cfd reject
 ^https?:\/\/([\w-]+\.)*reeokx\.reima\.com reject
+^https?:\/\/([\w-]+\.)*reerectnastily\.rest reject
 ^https?:\/\/([\w-]+\.)*reevoo\.com\/track_url/ reject
 ^https?:\/\/([\w-]+\.)*reeyzk\.momq\.co\.kr reject
 ^https?:\/\/([\w-]+\.)*ref\.dealerinspire\.com reject
@@ -55754,6 +55910,7 @@
 ^https?:\/\/([\w-]+\.)*rhetoricalactivity\.com reject
 ^https?:\/\/([\w-]+\.)*rhetoricalloss\.com reject
 ^https?:\/\/([\w-]+\.)*rhetoricalveil\.com reject
+^https?:\/\/([\w-]+\.)*rhghidtkgvphxw\.com reject
 ^https?:\/\/([\w-]+\.)*rhh\.ljetptclpeqx5xbcpkv6xme5j7v9p\.cyou reject
 ^https?:\/\/([\w-]+\.)*rhhncfdhyaldm\.online reject
 ^https?:\/\/([\w-]+\.)*rhilxpozhkzrz\.site reject
@@ -55917,6 +56074,7 @@
 ^https?:\/\/([\w-]+\.)*rkdms\.com reject
 ^https?:\/\/([\w-]+\.)*rkdwowxfkoujn\.online reject
 ^https?:\/\/([\w-]+\.)*rkdyj4usf\.com reject
+^https?:\/\/([\w-]+\.)*rkeucxidknijn\.site reject
 ^https?:\/\/([\w-]+\.)*rkgwzfwjgk\.com reject
 ^https?:\/\/([\w-]+\.)*rkgyuieapubhp\.site reject
 ^https?:\/\/([\w-]+\.)*rkgzpyhholgnl\.online reject
@@ -56128,6 +56286,7 @@
 ^https?:\/\/([\w-]+\.)*rou\.video\/js/exo\.js reject
 ^https?:\/\/([\w-]+\.)*roubouhyarm\.rest reject
 ^https?:\/\/([\w-]+\.)*roughremove\.com reject
+^https?:\/\/([\w-]+\.)*rougingsilkman\.com reject
 ^https?:\/\/([\w-]+\.)*roulette\.abzorbagames\.com reject
 ^https?:\/\/([\w-]+\.)*roundoddeven\.com reject
 ^https?:\/\/([\w-]+\.)*roundsshinkindaraf\.cyou reject
@@ -56202,6 +56361,7 @@
 ^https?:\/\/([\w-]+\.)*rqkmir\.ferragamo\.com reject
 ^https?:\/\/([\w-]+\.)*rqkmnr\.ifemme\.co\.kr reject
 ^https?:\/\/([\w-]+\.)*rqlimwprbnyah\.website reject
+^https?:\/\/([\w-]+\.)*rqpxdrkmwqjdl\.space reject
 ^https?:\/\/([\w-]+\.)*rqqimwqpigpqa\.site reject
 ^https?:\/\/([\w-]+\.)*rqr\.cc\/mm\. reject
 ^https?:\/\/([\w-]+\.)*rqrscydbsjldb\.website reject
@@ -56265,6 +56425,7 @@
 ^https?:\/\/([\w-]+\.)*rsuevw\.unicef\.or\.jp reject
 ^https?:\/\/([\w-]+\.)*rsv\.dankore\.jp reject
 ^https?:\/\/([\w-]+\.)*rsv\.pairorder\.jp reject
+^https?:\/\/([\w-]+\.)*rsvldnjmqivmx\.site reject
 ^https?:\/\/([\w-]+\.)*rsvp\.heatexperience\.com reject
 ^https?:\/\/([\w-]+\.)*rsvp\.markettraders\.com reject
 ^https?:\/\/([\w-]+\.)*rsvqlz\.cn reject
@@ -56412,6 +56573,7 @@
 ^https?:\/\/([\w-]+\.)*rtgmgl7z4\.yoi5bxipuoucw549w7iuvq5qjv\.cfd reject
 ^https?:\/\/([\w-]+\.)*rtgvwr\.com reject
 ^https?:\/\/([\w-]+\.)*rthijnsymshxxi\.com reject
+^https?:\/\/([\w-]+\.)*rtidznwmfttze\.online reject
 ^https?:\/\/([\w-]+\.)*rtip4abjv3\.com reject
 ^https?:\/\/([\w-]+\.)*rtjmln\.xyz reject
 ^https?:\/\/([\w-]+\.)*rtjrbkhqqdcrw\.site reject
@@ -56663,6 +56825,7 @@
 ^https?:\/\/([\w-]+\.)*rystadenergy\.actonservice\.com reject
 ^https?:\/\/([\w-]+\.)*ryvapi\.fragrancenet\.com reject
 ^https?:\/\/([\w-]+\.)*ryvmfussmajcp\.site reject
+^https?:\/\/([\w-]+\.)*rywepzqyadaog\.space reject
 ^https?:\/\/([\w-]+\.)*rywnvzd\.cn reject
 ^https?:\/\/([\w-]+\.)*ryytqnbvuclhd\.com reject
 ^https?:\/\/([\w-]+\.)*rz0f7uxv9\.com reject
@@ -58065,6 +58228,7 @@
 ^https?:\/\/([\w-]+\.)*scupio\.com\/js/ad\.js reject
 ^https?:\/\/([\w-]+\.)*scupio\.net\/kanglei/ reject
 ^https?:\/\/([\w-]+\.)*scurra\.space reject
+^https?:\/\/([\w-]+\.)*scutagestriperantonia\.cyou reject
 ^https?:\/\/([\w-]+\.)*scutalriotersungrown\.qpon reject
 ^https?:\/\/([\w-]+\.)*scutteraccostiserite\.cfd reject
 ^https?:\/\/([\w-]+\.)*scuvcc\.sportmax\.com reject
@@ -59121,6 +59285,7 @@
 ^https?:\/\/([\w-]+\.)*seuelectronica\.ajuntament\.goasrv\.com reject
 ^https?:\/\/([\w-]+\.)*sevendeer\.com reject
 ^https?:\/\/([\w-]+\.)*sevenhalves\.com reject
+^https?:\/\/([\w-]+\.)*seventydeckman\.cfd reject
 ^https?:\/\/([\w-]+\.)*severe-capital\.com reject
 ^https?:\/\/([\w-]+\.)*severn\.viessmann\.co\.uk reject
 ^https?:\/\/([\w-]+\.)*sewboldlyavow\.com reject
@@ -59658,6 +59823,7 @@
 ^https?:\/\/([\w-]+\.)*shutterstock\.com\/blog/wp-content/themes/sstk/assets/js/analytics\.min\.js reject
 ^https?:\/\/([\w-]+\.)*shutterstock\.com\/blog/wp-content/themes/sstk/assets/js/parsely-tracking\.min\.js reject
 ^https?:\/\/([\w-]+\.)*shuyu2001\.cn reject
+^https?:\/\/([\w-]+\.)*shwggiymzleme\.website reject
 ^https?:\/\/([\w-]+\.)*shwmhfjuwomnx\.site reject
 ^https?:\/\/([\w-]+\.)*shxubwa\.xyz reject
 ^https?:\/\/([\w-]+\.)*shydastidu\.com reject
@@ -59853,6 +60019,7 @@
 ^https?:\/\/([\w-]+\.)*siriusxmstore\.com\/api/collect reject
 ^https?:\/\/([\w-]+\.)*sirkisubsidyunbulky\.cyou reject
 ^https?:\/\/([\w-]+\.)*sirsplajp\.com reject
+^https?:\/\/([\w-]+\.)*sirupsdugdug\.com reject
 ^https?:\/\/([\w-]+\.)*sis8\.premieremoisson\.com reject
 ^https?:\/\/([\w-]+\.)*sisdtb\.climatempo\.com\.br reject
 ^https?:\/\/([\w-]+\.)*sisfonfcxsqgm\.online reject
@@ -59892,6 +60059,7 @@
 ^https?:\/\/([\w-]+\.)*sitefinity\.com\/collect/ reject
 ^https?:\/\/([\w-]+\.)*sitefleck\.com reject
 ^https?:\/\/([\w-]+\.)*siteintercept\.allegiancetech\.com reject
+^https?:\/\/([\w-]+\.)*siteintercept\.qualtrics\.com\/WRSiteInterceptEngine/Targeting\.php reject
 ^https?:\/\/([\w-]+\.)*sitel\.actonservice\.com reject
 ^https?:\/\/([\w-]+\.)*sitemaji\.com reject
 ^https?:\/\/([\w-]+\.)*sitemaji\.com\/nownews\.php\? reject
@@ -59963,6 +60131,7 @@
 ^https?:\/\/([\w-]+\.)*skbczwjwwceeo\.website reject
 ^https?:\/\/([\w-]+\.)*skbkubknjdecc\.online reject
 ^https?:\/\/([\w-]+\.)*skbnfa\.filorga\.com reject
+^https?:\/\/([\w-]+\.)*skcqgdirifohj\.space reject
 ^https?:\/\/([\w-]+\.)*skcrtxr\.com reject
 ^https?:\/\/([\w-]+\.)*skdkvwchzjkfk\.site reject
 ^https?:\/\/([\w-]+\.)*skeansunframe\.com reject
@@ -63217,6 +63386,7 @@
 ^https?:\/\/([\w-]+\.)*smlapllabrpny\.website reject
 ^https?:\/\/([\w-]+\.)*smljmp\.com reject
 ^https?:\/\/([\w-]+\.)*smn\.dankore\.jp reject
+^https?:\/\/([\w-]+\.)*smnkocltetguk\.online reject
 ^https?:\/\/([\w-]+\.)*smobile\.wotif\.com reject
 ^https?:\/\/([\w-]+\.)*smockeddesmoid\.qpon reject
 ^https?:\/\/([\w-]+\.)*smodus\.nike\.com reject
@@ -63552,6 +63722,8 @@
 ^https?:\/\/([\w-]+\.)*solidcams\.com\/api/metrics reject
 ^https?:\/\/([\w-]+\.)*solidhill\.pro reject
 ^https?:\/\/([\w-]+\.)*solidkettle\.com reject
+^https?:\/\/([\w-]+\.)*solidmeadow\.biz reject
+^https?:\/\/([\w-]+\.)*solidmeadow\.org reject
 ^https?:\/\/([\w-]+\.)*solidscape\.actonservice\.com reject
 ^https?:\/\/([\w-]+\.)*solidsub\.com reject
 ^https?:\/\/([\w-]+\.)*solispartner\.com reject
@@ -63959,6 +64131,7 @@
 ^https?:\/\/([\w-]+\.)*sotunet\.com reject
 ^https?:\/\/([\w-]+\.)*soubej\.larebajavirtual\.com reject
 ^https?:\/\/([\w-]+\.)*soucarcleachthrown\.cyou reject
+^https?:\/\/([\w-]+\.)*soudgevegetal\.cfd reject
 ^https?:\/\/([\w-]+\.)*soufun\.com\/click/ reject
 ^https?:\/\/([\w-]+\.)*soufun\.com\/stats/ reject
 ^https?:\/\/([\w-]+\.)*soufunimg\.com\/common_m/m_public/js/wa reject
@@ -64088,6 +64261,7 @@
 ^https?:\/\/([\w-]+\.)*spatula91\.com reject
 ^https?:\/\/([\w-]+\.)*spatula93\.top reject
 ^https?:\/\/([\w-]+\.)*spatulasodding\.com reject
+^https?:\/\/([\w-]+\.)*spayardursid\.com reject
 ^https?:\/\/([\w-]+\.)*spaziogames\.it\/ajax/player_impression\.ashx\? reject
 ^https?:\/\/([\w-]+\.)*spbgc\.com reject
 ^https?:\/\/([\w-]+\.)*spc\.personalcreations\.com reject
@@ -67344,6 +67518,7 @@
 ^https?:\/\/([\w-]+\.)*sweet-time\.go-static\.info reject
 ^https?:\/\/([\w-]+\.)*sweetlion\.me reject
 ^https?:\/\/([\w-]+\.)*sweetlion\.pro reject
+^https?:\/\/([\w-]+\.)*sweetmetal\.biz reject
 ^https?:\/\/([\w-]+\.)*sweetradish\.biz reject
 ^https?:\/\/([\w-]+\.)*sweetslope\.com reject
 ^https?:\/\/([\w-]+\.)*sweetwater\.com\/p2TBVNJZ/init\.js reject
@@ -67492,6 +67667,7 @@
 ^https?:\/\/([\w-]+\.)*symposium44\.com reject
 ^https?:\/\/([\w-]+\.)*symptom39\.com reject
 ^https?:\/\/([\w-]+\.)*synacast\.com reject
+^https?:\/\/([\w-]+\.)*synacmyscatomaunsmote\.cyou reject
 ^https?:\/\/([\w-]+\.)*synangesinky\.com reject
 ^https?:\/\/([\w-]+\.)*synapse-da\.actonservice\.com reject
 ^https?:\/\/([\w-]+\.)*synapse22\.net reject
@@ -67543,6 +67719,7 @@
 ^https?:\/\/([\w-]+\.)*sytuzk\.nissanvimontlaval\.com reject
 ^https?:\/\/([\w-]+\.)*syvvsv\.artex\.com\.br reject
 ^https?:\/\/([\w-]+\.)*syvxbvuaibmaf\.site reject
+^https?:\/\/([\w-]+\.)*sywnisgunibpp\.space reject
 ^https?:\/\/([\w-]+\.)*syycwa\.barcelo\.com reject
 ^https?:\/\/([\w-]+\.)*syzjxz2018\.cn reject
 ^https?:\/\/([\w-]+\.)*syzygalvervepeculia\.cyou reject
@@ -67561,6 +67738,7 @@
 ^https?:\/\/([\w-]+\.)*szhongzi\.com\/js/ reject
 ^https?:\/\/([\w-]+\.)*szhszxfw\.cn reject
 ^https?:\/\/([\w-]+\.)*szhtkldy4\.com reject
+^https?:\/\/([\w-]+\.)*szicohcnf\.com reject
 ^https?:\/\/([\w-]+\.)*szipkp\.com reject
 ^https?:\/\/([\w-]+\.)*szjbo9a13\.com reject
 ^https?:\/\/([\w-]+\.)*szjjzs\.com\/js/cs[\w-]+\.js reject
@@ -68111,6 +68289,7 @@
 ^https?:\/\/([\w-]+\.)*tabretwicht\.com reject
 ^https?:\/\/([\w-]+\.)*tachyonstarost\.cfd reject
 ^https?:\/\/([\w-]+\.)*tackerhelosis\.com reject
+^https?:\/\/([\w-]+\.)*tackifyexhorttinne\.cfd reject
 ^https?:\/\/([\w-]+\.)*tackledmurut\.cfd reject
 ^https?:\/\/([\w-]+\.)*tackytrains\.com reject
 ^https?:\/\/([\w-]+\.)*tacojournal\.com reject
@@ -68675,6 +68854,7 @@
 ^https?:\/\/([\w-]+\.)*tchaitruemanspoffle\.cyou reject
 ^https?:\/\/([\w-]+\.)*tchaxv\.large\.nl reject
 ^https?:\/\/([\w-]+\.)*tchkcc\.cn reject
+^https?:\/\/([\w-]+\.)*tchzqrkaemkwp\.online reject
 ^https?:\/\/([\w-]+\.)*tcjuxomrldlyw\.site reject
 ^https?:\/\/([\w-]+\.)*tck\.fr\.transavia\.com reject
 ^https?:\/\/([\w-]+\.)*tck\.photobox\.com reject
@@ -68923,6 +69103,7 @@
 ^https?:\/\/([\w-]+\.)*templates_pc\/default/scripts/chapter_bottom\.js reject
 ^https?:\/\/([\w-]+\.)*temporaincreep\.cyou reject
 ^https?:\/\/([\w-]+\.)*temptedpitta\.cfd reject
+^https?:\/\/([\w-]+\.)*tempting-blue\.pro reject
 ^https?:\/\/([\w-]+\.)*temptingwonder\.pro reject
 ^https?:\/\/([\w-]+\.)*tempttalk\.com reject
 ^https?:\/\/([\w-]+\.)*temptteam\.com reject
@@ -69385,6 +69566,7 @@
 ^https?:\/\/([\w-]+\.)*thriftbooks\.com\/scripts/sp\.js reject
 ^https?:\/\/([\w-]+\.)*thrillasoft\.com reject
 ^https?:\/\/([\w-]+\.)*thripsyeguita\.cfd reject
+^https?:\/\/([\w-]+\.)*thristethoxyl\.cfd reject
 ^https?:\/\/([\w-]+\.)*thrive\.metagenics\.com reject
 ^https?:\/\/([\w-]+\.)*thrivingmarketplace\.com reject
 ^https?:\/\/([\w-]+\.)*throbexhaust\.com reject
@@ -69828,6 +70010,7 @@
 ^https?:\/\/([\w-]+\.)*tkfragmhqegjy\.site reject
 ^https?:\/\/([\w-]+\.)*tkgaws\.seokplant\.com reject
 ^https?:\/\/([\w-]+\.)*tkjcqb\.forrent\.com reject
+^https?:\/\/([\w-]+\.)*tklhchzggzqhe\.website reject
 ^https?:\/\/([\w-]+\.)*tklivechat\.com\/widgets/ reject
 ^https?:\/\/([\w-]+\.)*tkll12110nb\.com reject
 ^https?:\/\/([\w-]+\.)*tkll12111nb\.com reject
@@ -70128,6 +70311,7 @@
 ^https?:\/\/([\w-]+\.)*topiccaroler\.com reject
 ^https?:\/\/([\w-]+\.)*topix\.net\/t6track/ reject
 ^https?:\/\/([\w-]+\.)*topkickgarlion\.cyou reject
+^https?:\/\/([\w-]+\.)*topkicksinamay\.cfd reject
 ^https?:\/\/([\w-]+\.)*topmba\.mobi\/ad/ reject
 ^https?:\/\/([\w-]+\.)*topmosthoatzin\.qpon reject
 ^https?:\/\/([\w-]+\.)*topnews-24\.com reject
@@ -70168,6 +70352,7 @@
 ^https?:\/\/([\w-]+\.)*tortoisepage\.com reject
 ^https?:\/\/([\w-]+\.)*toruftuiov\.com reject
 ^https?:\/\/([\w-]+\.)*torusbanners\.com reject
+^https?:\/\/([\w-]+\.)*toryfysnab\.com reject
 ^https?:\/\/([\w-]+\.)*tossingvivid\.com reject
 ^https?:\/\/([\w-]+\.)*tostonpament\.com reject
 ^https?:\/\/([\w-]+\.)*totaladblock\.com reject
@@ -70231,6 +70416,7 @@
 ^https?:\/\/([\w-]+\.)*toyotaperformance\.goaserv\.com reject
 ^https?:\/\/([\w-]+\.)*toysbasics\.com reject
 ^https?:\/\/([\w-]+\.)*toytakeover\.com reject
+^https?:\/\/([\w-]+\.)*tozrjtrurrpwr\.space reject
 ^https?:\/\/([\w-]+\.)*tp-em\.cc reject
 ^https?:\/\/([\w-]+\.)*tp38iguht9eylfq4yk3iepkcu2pi6l\.cfd reject
 ^https?:\/\/([\w-]+\.)*tp4d21qek\.com reject
@@ -73298,6 +73484,7 @@
 ^https?:\/\/([\w-]+\.)*trstx\.org reject
 ^https?:\/\/([\w-]+\.)*trstx\.org\/overroll/ reject
 ^https?:\/\/([\w-]+\.)*tru\.am reject
+^https?:\/\/([\w-]+\.)*truckerguises\.click reject
 ^https?:\/\/([\w-]+\.)*trucklowest\.com reject
 ^https?:\/\/([\w-]+\.)*truckstomatoes\.com reject
 ^https?:\/\/([\w-]+\.)*truculentrate\.com reject
@@ -73455,6 +73642,7 @@
 ^https?:\/\/([\w-]+\.)*tt\.ulsterbank\.ie reject
 ^https?:\/\/([\w-]+\.)*ttarget\.eastwestbank\.com reject
 ^https?:\/\/([\w-]+\.)*ttbm\.com reject
+^https?:\/\/([\w-]+\.)*ttcdguwbcbsoq\.space reject
 ^https?:\/\/([\w-]+\.)*ttcu-union\.actonservice\.com reject
 ^https?:\/\/([\w-]+\.)*ttdrwznrvngka\.site reject
 ^https?:\/\/([\w-]+\.)*ttedwm\.com reject
@@ -73524,6 +73712,7 @@
 ^https?:\/\/([\w-]+\.)*tuinbouwcommunicatie-static\.reviveservers\.com reject
 ^https?:\/\/([\w-]+\.)*tukrd\.com reject
 ^https?:\/\/([\w-]+\.)*tulaentasia\.cfd reject
+^https?:\/\/([\w-]+\.)*tularerohilla\.com reject
 ^https?:\/\/([\w-]+\.)*tulipaspen\.com reject
 ^https?:\/\/([\w-]+\.)*tulsiveep\.click reject
 ^https?:\/\/([\w-]+\.)*tulsjfvn\.com reject
@@ -73578,6 +73767,7 @@
 ^https?:\/\/([\w-]+\.)*turtleaspen\.com reject
 ^https?:\/\/([\w-]+\.)*turvqdca\.com reject
 ^https?:\/\/([\w-]+\.)*tusehzdefdblz\.space reject
+^https?:\/\/([\w-]+\.)*tusherbrooks\.rest reject
 ^https?:\/\/([\w-]+\.)*tushwjp\.icu reject
 ^https?:\/\/([\w-]+\.)*tusla-candidate\.goasrv\.com reject
 ^https?:\/\/([\w-]+\.)*tutbc1\.www\.tapmyback\.com reject
@@ -73607,6 +73797,7 @@
 ^https?:\/\/([\w-]+\.)*tuwan\.com\/myad/ reject
 ^https?:\/\/([\w-]+\.)*tuwaqtjcood\.com reject
 ^https?:\/\/([\w-]+\.)*tuwgqqcfszwfp\.site reject
+^https?:\/\/([\w-]+\.)*tuwluyglaac\.com reject
 ^https?:\/\/([\w-]+\.)*tuxcpf6pq\.com reject
 ^https?:\/\/([\w-]+\.)*tuyiyi\.com\/tuyiyi/m\.js reject
 ^https?:\/\/([\w-]+\.)*tuyyex\.icu reject
@@ -73655,6 +73846,7 @@
 ^https?:\/\/([\w-]+\.)*tvuaeb\.taqi\.com\.br reject
 ^https?:\/\/([\w-]+\.)*tvwofyvaksbuy\.online reject
 ^https?:\/\/([\w-]+\.)*tvxvhx\.icu reject
+^https?:\/\/([\w-]+\.)*tvxyimouhpqvw\.online reject
 ^https?:\/\/([\w-]+\.)*tvyan\.com\/images/jscss/tv- reject
 ^https?:\/\/([\w-]+\.)*tw-726620180914\.\/.*\.run\.app.* reject
 ^https?:\/\/([\w-]+\.)*tw-go\.experian\.com reject
@@ -73762,6 +73954,7 @@
 ^https?:\/\/([\w-]+\.)*txt\.shopbanquet\.com reject
 ^https?:\/\/([\w-]+\.)*txt\.showings\.com reject
 ^https?:\/\/([\w-]+\.)*txt\.styr\.com reject
+^https?:\/\/([\w-]+\.)*txtdmuyjyhoiu\.space reject
 ^https?:\/\/([\w-]+\.)*txtvrp\.icu reject
 ^https?:\/\/([\w-]+\.)*txtyuzhaiwu\.com\/astyle/wap\.js reject
 ^https?:\/\/([\w-]+\.)*txutayo\.com reject
@@ -74032,6 +74225,7 @@
 ^https?:\/\/([\w-]+\.)*ucuypyhcns\.com reject
 ^https?:\/\/([\w-]+\.)*ucvacancies\.go-static\.info reject
 ^https?:\/\/([\w-]+\.)*ucweb\.com\/collect/ reject
+^https?:\/\/([\w-]+\.)*uczvcwcifwsti\.site reject
 ^https?:\/\/([\w-]+\.)*ud783c02\.com reject
 ^https?:\/\/([\w-]+\.)*ud\.galaxus\.ch reject
 ^https?:\/\/([\w-]+\.)*ud\.galaxus\.de reject
@@ -74179,6 +74373,7 @@
 ^https?:\/\/([\w-]+\.)*uhssubduedbruiser\.cyou reject
 ^https?:\/\/([\w-]+\.)*uhuamdzywzxsc\.online reject
 ^https?:\/\/([\w-]+\.)*uhvimfaemjhzk\.site reject
+^https?:\/\/([\w-]+\.)*uhvvtvyksefck\.website reject
 ^https?:\/\/([\w-]+\.)*uhwnrfu\.cn reject
 ^https?:\/\/([\w-]+\.)*uhwy4vbi5gfizb8ci464j4y29rhm\.cfd reject
 ^https?:\/\/([\w-]+\.)*uhyhdrh\.cn reject
@@ -74199,6 +74394,7 @@
 ^https?:\/\/([\w-]+\.)*uifkmubjsznpb\.site reject
 ^https?:\/\/([\w-]+\.)*uifyeldt\.top reject
 ^https?:\/\/([\w-]+\.)*uigwgn\.france-abonnements\.fr reject
+^https?:\/\/([\w-]+\.)*uigxkzaflmbmw\.online reject
 ^https?:\/\/([\w-]+\.)*uii\.io reject
 ^https?:\/\/([\w-]+\.)*uijciz\.gunze\.jp reject
 ^https?:\/\/([\w-]+\.)*uilogging\.tcdevops\.com reject
@@ -74297,6 +74493,7 @@
 ^https?:\/\/([\w-]+\.)*ulogin\.ru\/js/stats\.js reject
 ^https?:\/\/([\w-]+\.)*ulogin\.ru\/stats\.html reject
 ^https?:\/\/([\w-]+\.)*ulojlvmejkaem\.xyz reject
+^https?:\/\/([\w-]+\.)*ulonqnjbdldyy\.online reject
 ^https?:\/\/([\w-]+\.)*ulpanimarcos\.com reject
 ^https?:\/\/([\w-]+\.)*ulpsd9qmja\.com reject
 ^https?:\/\/([\w-]+\.)*ultimate-guitar\.com\/components/ab/event\? reject
@@ -74827,6 +75024,7 @@
 ^https?:\/\/([\w-]+\.)*used-association\.com reject
 ^https?:\/\/([\w-]+\.)*useful-appearance\.com reject
 ^https?:\/\/([\w-]+\.)*useful-claim\.com reject
+^https?:\/\/([\w-]+\.)*usefulblock\.com reject
 ^https?:\/\/([\w-]+\.)*usefulcontentsites\.com reject
 ^https?:\/\/([\w-]+\.)*usefulotter\.com reject
 ^https?:\/\/([\w-]+\.)*usefulspeak\.com reject
@@ -75351,6 +75549,7 @@
 ^https?:\/\/([\w-]+\.)*uuiaoq\.top reject
 ^https?:\/\/([\w-]+\.)*uuidksinc\.net reject
 ^https?:\/\/([\w-]+\.)*uujhveglpo\.xyz reject
+^https?:\/\/([\w-]+\.)*uuklveqmvgfsx\.space reject
 ^https?:\/\/([\w-]+\.)*uultxrcyrqjon\.com reject
 ^https?:\/\/([\w-]+\.)*uumpciisuya\.com reject
 ^https?:\/\/([\w-]+\.)*uunczm\.lescon\.com\.tr reject
@@ -75535,6 +75734,7 @@
 ^https?:\/\/([\w-]+\.)*vaccarycalvous\.cfd reject
 ^https?:\/\/([\w-]+\.)*vacuumintendedinhale\.com reject
 ^https?:\/\/([\w-]+\.)*vadgysytvtull\.site reject
+^https?:\/\/([\w-]+\.)*vaexdbkvpgpob\.site reject
 ^https?:\/\/([\w-]+\.)*vafvafnotif\.com reject
 ^https?:\/\/([\w-]+\.)*vagaryeburinnidary\.cfd reject
 ^https?:\/\/([\w-]+\.)*vagmvbpmplcjo\.site reject
@@ -75573,6 +75773,7 @@
 ^https?:\/\/([\w-]+\.)*valuesuffering\.com reject
 ^https?:\/\/([\w-]+\.)*valvyre\.com reject
 ^https?:\/\/([\w-]+\.)*vampyrejibmen\.com reject
+^https?:\/\/([\w-]+\.)*vamycbtiedwfh\.site reject
 ^https?:\/\/([\w-]+\.)*vanbrozuro\.in reject
 ^https?:\/\/([\w-]+\.)*vancuongthinh\.com reject
 ^https?:\/\/([\w-]+\.)*vandalcuculla\.click reject
@@ -75760,6 +75961,7 @@
 ^https?:\/\/([\w-]+\.)*velvetcairns\.com reject
 ^https?:\/\/([\w-]+\.)*velvetdock\.com reject
 ^https?:\/\/([\w-]+\.)*velvetquasar\.com reject
+^https?:\/\/([\w-]+\.)*velvetrill\.xyz reject
 ^https?:\/\/([\w-]+\.)*vemaybayjetstar\.goasrv\.com reject
 ^https?:\/\/([\w-]+\.)*vempraglobo\.goaserv\.com reject
 ^https?:\/\/([\w-]+\.)*venaria-reale\.goaserv\.com reject
@@ -75920,6 +76122,7 @@
 ^https?:\/\/([\w-]+\.)*vgo\.vegaoo\.com reject
 ^https?:\/\/([\w-]+\.)*vgo\.vegaoo\.pt reject
 ^https?:\/\/([\w-]+\.)*vgo\.vegaoopro\.com reject
+^https?:\/\/([\w-]+\.)*vgqmnurntwjlk\.space reject
 ^https?:\/\/([\w-]+\.)*vgrbvi\.atncorp\.com reject
 ^https?:\/\/([\w-]+\.)*vgtmosn\.com reject
 ^https?:\/\/([\w-]+\.)*vgvewfkiuxve\.com reject
@@ -76266,6 +76469,7 @@
 ^https?:\/\/([\w-]+\.)*vivahunks\.goasrv\.com reject
 ^https?:\/\/([\w-]+\.)*vivalbanca\.goaserv\.com reject
 ^https?:\/\/([\w-]+\.)*vivaldi\.[\w-]+\/rep/rep\.js reject
+^https?:\/\/([\w-]+\.)*vivasdunlin\.rest reject
 ^https?:\/\/([\w-]+\.)*vivbennett\.go-static\.info reject
 ^https?:\/\/([\w-]+\.)*viviangilro\.goasrv\.com reject
 ^https?:\/\/([\w-]+\.)*vivianmaier\.goasrv\.com reject
@@ -76447,6 +76651,7 @@
 ^https?:\/\/([\w-]+\.)*voroud\.wine\.com\.br reject
 ^https?:\/\/([\w-]+\.)*vortex\.data\.microsoft\.com reject
 ^https?:\/\/([\w-]+\.)*vortex\.hulu\.com reject
+^https?:\/\/([\w-]+\.)*vorylvcrvqfkz\.online reject
 ^https?:\/\/([\w-]+\.)*vosheexazhmgwq\.com reject
 ^https?:\/\/([\w-]+\.)*vote\.speaqapp\.com reject
 ^https?:\/\/([\w-]+\.)*votedotorg\.outvote\.io reject
@@ -76493,6 +76698,7 @@
 ^https?:\/\/([\w-]+\.)*vpn61\.goaserv\.com reject
 ^https?:\/\/([\w-]+\.)*vpozpicils\.in reject
 ^https?:\/\/([\w-]+\.)*vppst\.iltrovatore\.it reject
+^https?:\/\/([\w-]+\.)*vpqoqearlrfia\.website reject
 ^https?:\/\/([\w-]+\.)*vprtrfc\.com reject
 ^https?:\/\/([\w-]+\.)*vps234\.com\/resources/images/hosting-promotion/ reject
 ^https?:\/\/([\w-]+\.)*vpsbenchmarks\.com\/plausible\.vpsb\.js reject
@@ -76643,6 +76849,7 @@
 ^https?:\/\/([\w-]+\.)*vvfht\.fun reject
 ^https?:\/\/([\w-]+\.)*vvgxvczfx\.com reject
 ^https?:\/\/([\w-]+\.)*vvhcuoqaxinfp\.site reject
+^https?:\/\/([\w-]+\.)*vvhovzmfprtxv\.space reject
 ^https?:\/\/([\w-]+\.)*vvhp\.net\/read/view\.gif reject
 ^https?:\/\/([\w-]+\.)*vvikao\.brighton\.com reject
 ^https?:\/\/([\w-]+\.)*vvjffwrzebnic\.website reject
@@ -76914,6 +77121,7 @@
 ^https?:\/\/([\w-]+\.)*wahoha\.com reject
 ^https?:\/\/([\w-]+\.)*wahwahcentime\.cfd reject
 ^https?:\/\/([\w-]+\.)*wahyupratama15\.goaserv\.com reject
+^https?:\/\/([\w-]+\.)*waiatamikvoth\.cyou reject
 ^https?:\/\/([\w-]+\.)*wainfuljain\.com reject
 ^https?:\/\/([\w-]+\.)*waioidmwg\.com reject
 ^https?:\/\/([\w-]+\.)*waipian[\w-]+\.com\/statics/recommend/ reject
@@ -77204,6 +77412,7 @@
 ^https?:\/\/([\w-]+\.)*wdtw\.cn reject
 ^https?:\/\/([\w-]+\.)*wdukge\.midwayusa\.com reject
 ^https?:\/\/([\w-]+\.)*wdziitkl\.com reject
+^https?:\/\/([\w-]+\.)*wdzsadikknnlv\.online reject
 ^https?:\/\/([\w-]+\.)*wdzwd\.xyz reject
 ^https?:\/\/([\w-]+\.)*wdzydze-kiszewskie\.goasrv\.com reject
 ^https?:\/\/([\w-]+\.)*we-love-privacy\.humane\.club reject
@@ -77779,6 +77988,7 @@
 ^https?:\/\/([\w-]+\.)*whemmelhamza\.com reject
 ^https?:\/\/([\w-]+\.)*whenmehany\.com reject
 ^https?:\/\/([\w-]+\.)*whensobrehon\.rest reject
+^https?:\/\/([\w-]+\.)*whensogangman\.cyou reject
 ^https?:\/\/([\w-]+\.)*wheredimly\.com reject
 ^https?:\/\/([\w-]+\.)*wheregoes\.com\/api/event reject
 ^https?:\/\/([\w-]+\.)*wherepaup\.com reject
@@ -78422,6 +78632,7 @@
 ^https?:\/\/([\w-]+\.)*ws\.wenshenxiu\.com reject
 ^https?:\/\/([\w-]+\.)*wsa1ov5uo\.com reject
 ^https?:\/\/([\w-]+\.)*wsacjdg\.cn reject
+^https?:\/\/([\w-]+\.)*wsakskmiyxegs\.space reject
 ^https?:\/\/([\w-]+\.)*wsandco\.actonservice\.com reject
 ^https?:\/\/([\w-]+\.)*wschao\.xyz reject
 ^https?:\/\/([\w-]+\.)*wsdfame\.com reject
@@ -78429,6 +78640,7 @@
 ^https?:\/\/([\w-]+\.)*wsezwshs\.com reject
 ^https?:\/\/([\w-]+\.)*wsfc-t\.topya\.com reject
 ^https?:\/\/([\w-]+\.)*wsfc\.topya\.com reject
+^https?:\/\/([\w-]+\.)*wsgxkdyvmeyct\.online reject
 ^https?:\/\/([\w-]+\.)*wshlcgj\.com reject
 ^https?:\/\/([\w-]+\.)*wshufa\.com reject
 ^https?:\/\/([\w-]+\.)*wsimg\.com\/parking-lander/ reject
@@ -78534,6 +78746,7 @@
 ^https?:\/\/([\w-]+\.)*wuqwruavhah\.in reject
 ^https?:\/\/([\w-]+\.)*wurreseek\.com reject
 ^https?:\/\/([\w-]+\.)*wuudbopbvctce\.online reject
+^https?:\/\/([\w-]+\.)*wuutgasqydwms\.space reject
 ^https?:\/\/([\w-]+\.)*wuvkwkiouzhkv\.website reject
 ^https?:\/\/([\w-]+\.)*wuvvpfgbqlfxy\.site reject
 ^https?:\/\/([\w-]+\.)*wuxibus\.com\/Image/title reject
@@ -78554,6 +78767,7 @@
 ^https?:\/\/([\w-]+\.)*wvrcgqytqgsco\.space reject
 ^https?:\/\/([\w-]+\.)*wvrp\.cn reject
 ^https?:\/\/([\w-]+\.)*wvrukp\.globalcyclingnetwork\.com reject
+^https?:\/\/([\w-]+\.)*wvuhrkvnlusmt\.online reject
 ^https?:\/\/([\w-]+\.)*wvuiaqx\.com reject
 ^https?:\/\/([\w-]+\.)*wvvcwrtyfgdrw\.com reject
 ^https?:\/\/([\w-]+\.)*wvvw\.france24\.com reject
@@ -79747,6 +79961,7 @@
 ^https?:\/\/([\w-]+\.)*xaprio\.net reject
 ^https?:\/\/([\w-]+\.)*xasuzvoqreybj\.space reject
 ^https?:\/\/([\w-]+\.)*xatosmxz\.in reject
+^https?:\/\/([\w-]+\.)*xatrglejousfq\.site reject
 ^https?:\/\/([\w-]+\.)*xauxpvmriexkj\.space reject
 ^https?:\/\/([\w-]+\.)*xav[\w-]+\.icu\/base/js/other\.js reject
 ^https?:\/\/([\w-]+\.)*xav\.[\w-]+\/guang/[\w-]+\.gif reject
@@ -79791,6 +80006,7 @@
 ^https?:\/\/([\w-]+\.)*xcec\.ru reject
 ^https?:\/\/([\w-]+\.)*xcedwa\.contactsdirect\.com reject
 ^https?:\/\/([\w-]+\.)*xcf-bd-js\.chuimg\.com reject
+^https?:\/\/([\w-]+\.)*xcghuqqdobela\.website reject
 ^https?:\/\/([\w-]+\.)*xcgpdf\.beautygarage\.jp reject
 ^https?:\/\/([\w-]+\.)*xchina\.[\w-]+\/ad/ reject
 ^https?:\/\/([\w-]+\.)*xchina\.[\w-]+\/plugins/jquery\.modal/ reject
@@ -79892,6 +80108,7 @@
 ^https?:\/\/([\w-]+\.)*xfdlfj\.icu reject
 ^https?:\/\/([\w-]+\.)*xffcwisgjgmfj\.website reject
 ^https?:\/\/([\w-]+\.)*xfgctg\.com reject
+^https?:\/\/([\w-]+\.)*xfhknanqqycvda\.com reject
 ^https?:\/\/([\w-]+\.)*xfhucnvpxotti\.site reject
 ^https?:\/\/([\w-]+\.)*xfidfuxidr\.in reject
 ^https?:\/\/([\w-]+\.)*xfifihbu\.in reject
@@ -80716,6 +80933,7 @@
 ^https?:\/\/([\w-]+\.)*xv\.seeds\.bitcoin\.com4144426\.notify6\.com reject
 ^https?:\/\/([\w-]+\.)*xvantage\.ingrammicro\.com reject
 ^https?:\/\/([\w-]+\.)*xvbwjd\.icu reject
+^https?:\/\/([\w-]+\.)*xveixnjedhmwp\.online reject
 ^https?:\/\/([\w-]+\.)*xvexvexve\.goasrv\.com reject
 ^https?:\/\/([\w-]+\.)*xvhttu3c9\.com reject
 ^https?:\/\/([\w-]+\.)*xvideo\.cc\/etology2\.js reject
@@ -80768,6 +80986,7 @@
 ^https?:\/\/([\w-]+\.)*xxgslt\.com reject
 ^https?:\/\/([\w-]+\.)*xxhfuaek\.icu reject
 ^https?:\/\/([\w-]+\.)*xxhh\.com\/xh\.js reject
+^https?:\/\/([\w-]+\.)*xxhlzgycshjxr\.space reject
 ^https?:\/\/([\w-]+\.)*xxhp2iz\.icu reject
 ^https?:\/\/([\w-]+\.)*xxir\.com\/static/images/ad\. reject
 ^https?:\/\/([\w-]+\.)*xxjiqg\.oysho\.com reject
@@ -80851,6 +81070,7 @@
 ^https?:\/\/([\w-]+\.)*xylophone37\.com reject
 ^https?:\/\/([\w-]+\.)*xymddt\.clubeextra\.com\.br reject
 ^https?:\/\/([\w-]+\.)*xymhzq\.klingel\.de reject
+^https?:\/\/([\w-]+\.)*xympouymiogoa\.space reject
 ^https?:\/\/([\w-]+\.)*xysterrevulse\.cyou reject
 ^https?:\/\/([\w-]+\.)*xywy\.com\/gk\?a= reject
 ^https?:\/\/([\w-]+\.)*xywy\.com\/zhixing/ reject
@@ -81064,6 +81284,7 @@
 ^https?:\/\/([\w-]+\.)*ycjhuh\.stripe-club\.com reject
 ^https?:\/\/([\w-]+\.)*yckamq\.xyz reject
 ^https?:\/\/([\w-]+\.)*yclosetjlffru\.online reject
+^https?:\/\/([\w-]+\.)*ycqurwvvwgjvi\.site reject
 ^https?:\/\/([\w-]+\.)*yctjw54slxrwwlh\.trybawaryjny\.pl reject
 ^https?:\/\/([\w-]+\.)*ycy\.frh6o16rvwvj2n1tpzy179fh\.cyou reject
 ^https?:\/\/([\w-]+\.)*yczl5qg8jr\.com reject
@@ -81113,6 +81334,7 @@
 ^https?:\/\/([\w-]+\.)*yearnerhouve\.com reject
 ^https?:\/\/([\w-]+\.)*yebvpc\.gardengoodsdirect\.com reject
 ^https?:\/\/([\w-]+\.)*yecaoyun\.com\/AD/ reject
+^https?:\/\/([\w-]+\.)*yechypoisson\.com reject
 ^https?:\/\/([\w-]+\.)*yeddxzhfcorty\.site reject
 ^https?:\/\/([\w-]+\.)*yefktd\.avito\.ru reject
 ^https?:\/\/([\w-]+\.)*yefu365\.com\/rebo/function\.js reject
@@ -81336,9 +81558,11 @@
 ^https?:\/\/([\w-]+\.)*yjbbefafnukqy\.com reject
 ^https?:\/\/([\w-]+\.)*yjcdjgtiqhiqr\.site reject
 ^https?:\/\/([\w-]+\.)*yjcf360\.com\/ad\. reject
+^https?:\/\/([\w-]+\.)*yjgakhopfxswl\.website reject
 ^https?:\/\/([\w-]+\.)*yjhpgirls\.go-static\.info reject
 ^https?:\/\/([\w-]+\.)*yjhpgirls\.goasrv\.com reject
 ^https?:\/\/([\w-]+\.)*yjigiv1ic\.com reject
+^https?:\/\/([\w-]+\.)*yjjdfbhayrbnd\.site reject
 ^https?:\/\/([\w-]+\.)*yjlbvd\.pcfactory\.cl reject
 ^https?:\/\/([\w-]+\.)*yjlhep\.skechers\.co\.nz reject
 ^https?:\/\/([\w-]+\.)*yjlkcpxjdzlfb\.site reject
@@ -81614,6 +81838,7 @@
 ^https?:\/\/([\w-]+\.)*yr1972kn5orxe4q\.cfd reject
 ^https?:\/\/([\w-]+\.)*yr2spd4ucy\.com reject
 ^https?:\/\/([\w-]+\.)*yr7unl1qs\.com reject
+^https?:\/\/([\w-]+\.)*yrdtrsveeogfp\.website reject
 ^https?:\/\/([\w-]+\.)*yrepmy\.jochen-schweizer\.de reject
 ^https?:\/\/([\w-]+\.)*yrff9i7yubo5v9mkob51hjwvuhk\.rest reject
 ^https?:\/\/([\w-]+\.)*yrgazznczajzt\.site reject
@@ -81827,6 +82052,7 @@
 ^https?:\/\/([\w-]+\.)*yxgbbpnpmhkuj\.online reject
 ^https?:\/\/([\w-]+\.)*yxgcfb\.petit-bateau\.co\.jp reject
 ^https?:\/\/([\w-]+\.)*yxgfcj\.com reject
+^https?:\/\/([\w-]+\.)*yxgpywaskxbogz\.com reject
 ^https?:\/\/([\w-]+\.)*yxhjt\.com reject
 ^https?:\/\/([\w-]+\.)*yximgs\.com\/bs2/adcarsku/[\w-]+\.gif reject
 ^https?:\/\/([\w-]+\.)*yximgs\.com\/bs2/adcarsku/sku1563a96c-38ca-4563-a4b5-522208113126\. reject
@@ -81903,12 +82129,14 @@
 ^https?:\/\/([\w-]+\.)*yzllux\.xyz reject
 ^https?:\/\/([\w-]+\.)*yznwyng\.cn reject
 ^https?:\/\/([\w-]+\.)*yzpbqzfrubqzb\.site reject
+^https?:\/\/([\w-]+\.)*yzpcbdrogwphs\.online reject
 ^https?:\/\/([\w-]+\.)*yzpsb\.net\/1\.js reject
 ^https?:\/\/([\w-]+\.)*yzpsb\.net\/js/jquery\. reject
 ^https?:\/\/([\w-]+\.)*yzpsb\.net\/js/shang\.js reject
 ^https?:\/\/([\w-]+\.)*yzpsb\.net\/js/system\.js reject
 ^https?:\/\/([\w-]+\.)*yzs\.com\/d/file/2020/06/21/5358e14b4556663a91f145f0635f95de\.jpg reject
 ^https?:\/\/([\w-]+\.)*yzvcweqojsuhy\.space reject
+^https?:\/\/([\w-]+\.)*yzvgtlkgokmvk\.space reject
 ^https?:\/\/([\w-]+\.)*yzvpco\.hfashionmall\.com reject
 ^https?:\/\/([\w-]+\.)*yzvzefxldlvko\.space reject
 ^https?:\/\/([\w-]+\.)*yzwpxwxkmeqxt\.site reject
@@ -81945,6 +82173,7 @@
 ^https?:\/\/([\w-]+\.)*z492\.ctinsider\.com reject
 ^https?:\/\/([\w-]+\.)*z4tnhm97b\.com reject
 ^https?:\/\/([\w-]+\.)*z5c4tnjw6p\.com reject
+^https?:\/\/([\w-]+\.)*z5jtn5i7c5ivu1x3n5jm692bhqoonkb\.cfd reject
 ^https?:\/\/([\w-]+\.)*z5mw4v9g1a\.com reject
 ^https?:\/\/([\w-]+\.)*z60ft9y8lj\.com reject
 ^https?:\/\/([\w-]+\.)*z680\.beaumontenterprise\.com reject
@@ -82166,6 +82395,7 @@
 ^https?:\/\/([\w-]+\.)*zdo-bdg\.xyz reject
 ^https?:\/\/([\w-]+\.)*zdobdg\.fyi reject
 ^https?:\/\/([\w-]+\.)*zdoqtwcqfnyyn\.online reject
+^https?:\/\/([\w-]+\.)*zdpbvsezywfvo\.online reject
 ^https?:\/\/([\w-]+\.)*zdpsve\.scrapbook\.com reject
 ^https?:\/\/([\w-]+\.)*zdqlel\.restplatzboerse\.at reject
 ^https?:\/\/([\w-]+\.)*zdqx\.com\/statics/v1/images/gif/ reject
@@ -82179,6 +82409,7 @@
 ^https?:\/\/([\w-]+\.)*zdx30\.site reject
 ^https?:\/\/([\w-]+\.)*zdx5\.destinia\.pe reject
 ^https?:\/\/([\w-]+\.)*zdyekmzkcijhy\.space reject
+^https?:\/\/([\w-]+\.)*zdyvbnxbbmuct\.site reject
 ^https?:\/\/([\w-]+\.)*zdznsqb\.com reject
 ^https?:\/\/([\w-]+\.)*ze4l8qj8z84nw\.o9rgpv9iv6t9huqn7xvq83\.cyou reject
 ^https?:\/\/([\w-]+\.)*ze5\.com reject
@@ -82504,6 +82735,7 @@
 ^https?:\/\/([\w-]+\.)*zkntjk\.hikaku-cardloan\.news\.mynavi\.jp reject
 ^https?:\/\/([\w-]+\.)*zkqhqv\.sizeofficial\.it reject
 ^https?:\/\/([\w-]+\.)*zktxcubafeqen\.online reject
+^https?:\/\/([\w-]+\.)*zkutqajlcwvej\.online reject
 ^https?:\/\/([\w-]+\.)*zkuvfexwuong\.in reject
 ^https?:\/\/([\w-]+\.)*zkvqdf\.icu reject
 ^https?:\/\/([\w-]+\.)*zkvxgc\.nissui-kenko\.com reject
@@ -82607,6 +82839,7 @@
 ^https?:\/\/([\w-]+\.)*zogckzeavzimd\.site reject
 ^https?:\/\/([\w-]+\.)*zogrepsili\.com reject
 ^https?:\/\/([\w-]+\.)*zohjfmlrnlhm\.com reject
+^https?:\/\/([\w-]+\.)*zoisoebqapdgj\.site reject
 ^https?:\/\/([\w-]+\.)*zokaqjooorcne\.site reject
 ^https?:\/\/([\w-]+\.)*zokjds\.com\/js/xiao\.js reject
 ^https?:\/\/([\w-]+\.)*zolcot122t\.com reject
@@ -82768,6 +83001,7 @@
 ^https?:\/\/([\w-]+\.)*zudver\.matsmart\.se reject
 ^https?:\/\/([\w-]+\.)*zug\.sbb\.ch reject
 ^https?:\/\/([\w-]+\.)*zugasezuryjoxo\.com reject
+^https?:\/\/([\w-]+\.)*zuhqjcgrcacuk\.website reject
 ^https?:\/\/([\w-]+\.)*zuiacg\.com\/images/client/ reject
 ^https?:\/\/([\w-]+\.)*zuidema\.actonservice\.com reject
 ^https?:\/\/([\w-]+\.)*zuixinyiqi\.com reject
