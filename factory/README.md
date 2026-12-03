@@ -108,6 +108,8 @@ legacy 镜像，与 `ad.set` 内容一致。
 
 定时构建：`main.yml` schedule 挂在默认分支 `release` 上。若仓库长期只有 bot 提交，GitHub 可能停用 schedule（约 60 天）；需在 Actions 页重新启用，或手动 Run workflow。
 
+**Release 同步**：`release.yml` 靠 `workflow_run` 在 Build 成功后把产物拷到 `release`。不可对 `workflow_run` 写 `branches: [build]`——定时 Build 的 `head_branch` 是 `release`，会过滤掉全部每日构建，导致订阅源停更而 `build` 分支仍在更新。
+
 ## 第三方模块（zirawell / iab0x00）
 
 **策略（2026-06-12）：维持现状，不在 CI 中接入 Script-Hub 批量转换。**

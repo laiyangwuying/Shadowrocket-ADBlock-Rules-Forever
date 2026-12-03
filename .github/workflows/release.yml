@@ -4,7 +4,8 @@ on:
   workflow_run:
     workflows: ['Build Shadowrocket Rules']
     types: [completed]
-    branches: [build]
+    # 不能写 branches: [build]：定时构建的 head_branch 是默认分支 release，
+    # 限制成 build 会导致每日 schedule 成功后永远不触发 Release（订阅源停更）。
 
   workflow_dispatch:
 
