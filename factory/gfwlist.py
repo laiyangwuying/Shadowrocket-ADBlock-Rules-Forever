@@ -55,7 +55,30 @@ def clear_format(rule: str) -> list[str]:
     return rules
 
 
+_REGEX_EXCLUDE_RE = re.compile(r'[\\^$*+?()\[\]{}|]')
+
+
+def _is_regex_exclude(entry: str) -> bool:
+    """含正则元字符的条目按正则处理，否则视为字面域名（避免 re.error 与误匹配）。"""
+    return bool(_REGEX_EXCLUDE_RE.search(entry))
+
+
+def _compile_regex_excludes(excludes: list[str]) -> list[re.Pattern]:
+    compiled: list[re.Pattern] = []
+    for pat in excludes:
+        try:
+            compiled.append(re.compile(pat))
+        except re.error:
+            log(f'gfwlist: 忽略无法编译的排除正则 → {pat!r}')
+    return compiled
+
+
 def filtrate_rules(rules: list[str], excludes: list[str]) -> list[str]:
+    literal_excludes = {e for e in excludes if not _is_regex_exclude(e)}
+    regex_excludes = _compile_regex_excludes(
+        [e for e in excludes if _is_regex_exclude(e)]
+    )
+
     ret: Set[str] = set()
 
     for rule in rules:
@@ -65,9 +88,11 @@ def filtrate_rules(rules: list[str], excludes: list[str]) -> list[str]:
             continue
 
         body = canonical[len(_FULL_MARK):] if canonical.startswith(_FULL_MARK) else canonical
-        if body in excludes:
+        if body in literal_excludes or any(
+            body.endswith('.' + e) for e in literal_excludes
+        ):
             continue
-        if any(re.search(pat, body) for pat in excludes):
+        if any(rx.search(body) for rx in regex_excludes):
             continue
         ret.add(canonical)
 
