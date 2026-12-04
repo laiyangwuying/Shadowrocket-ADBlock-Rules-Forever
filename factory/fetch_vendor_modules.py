@@ -158,4 +158,10 @@ def main() -> dict:
 
 
 if __name__ == '__main__':
-    raise SystemExit(0 if main()['module_ok'] == main()['module_total'] else 0)
+    stats = main()
+    raise SystemExit(
+        0
+        if stats['module_ok'] == stats['module_total']
+        and stats['vendor_ok'] == stats['vendor_total']
+        else 1
+    )

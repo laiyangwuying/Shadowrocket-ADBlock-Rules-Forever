@@ -5,6 +5,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from ad import dns_outputs_covers, load_rule_set_coverage
 from build_util import FACTORY_ROOT, RESULTANT_DIR, log
 from publish_urls import AD_RULE_SET_URL
 from sr_policy import REJECT_EXTS
@@ -149,6 +150,29 @@ def _issues_from_shadowed_direct(path: Path, hosts: list[str]) -> list[str]:
     return issues
 
 
+def _confs_with_ad_rule_set() -> set[str]:
+    return {
+        path.stem
+        for path in (FACTORY_ROOT / 'template').glob('sr_*.txt')
+        if '{{ad}}' in path.read_text(encoding='utf-8')
+    }
+
+
+def _issues_from_rule_set_shadowed_direct(
+    conf_names: list[str], hosts: list[str]
+) -> list[str]:
+    """manual_direct 是否被远程 ad.rule-set（REJECT，排在 manual_direct 之前）抢先屏蔽。"""
+    if not conf_names:
+        return []
+    suffix_domains, exact_hosts, wildcards = load_rule_set_coverage()
+    label = ', '.join(conf_names)
+    return [
+        f'{label}: manual_direct {host} 被 ad.rule-set REJECT 抢先屏蔽'
+        for host in hosts
+        if dns_outputs_covers(host, suffix_domains, exact_hosts, wildcards)
+    ]
+
+
 def _issues_from_head_template() -> list[str]:
     path = FACTORY_ROOT / 'template' / 'sr_head.txt'
     text = path.read_text(encoding='utf-8')
@@ -173,6 +197,14 @@ def audit(*, max_log: int = 15) -> dict:
         conf = REPO_ROOT / f'{name}.conf'
         if conf.is_file():
             issues.extend(_issues_from_shadowed_direct(conf, direct_hosts))
+    issues.extend(
+        _issues_from_rule_set_shadowed_direct(
+            sorted(
+                set(_confs_with_manual_direct()) & _confs_with_ad_rule_set()
+            ),
+            direct_hosts,
+        )
+    )
     issues.extend(_issues_from_modules())
 
     result = {
