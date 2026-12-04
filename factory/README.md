@@ -122,11 +122,11 @@ legacy 镜像，与 `ad.set` 内容一致。
 
 | 优先级 | 模块 | 说明 |
 |--------|------|------|
-| 建议开 | `AdBlock.module` | Cats-Team URL Rewrite；构建时剔除专用模块已覆盖的域名 |
-| 按需 | `YouTubeNoAd.sgmodule` | 油管 |
-| 按需 | `wechatAdBlock.sgmodule` | 微信小程序（已替代已删除的 `wechatad.module`） |
-| 按需 | `RedBook.srmodule` / `DiDiClean.sgmodule` | 小红书 / 滴滴 |
-| 二选一 | `adultraplus.module` **或** `appAdBlock.sgmodule` | 大合集，勿双开；有专用模块时优先专用 |
+| 建议开 | `AdBlock.module` | Cats-Team + App 静态 Rewrite/MITM；仅剔除油管/滴滴/小红书冲突项 |
+| 按需 | `YouTubeNoAd.sgmodule` | 油管（与 AdBlock 互斥域名，构建已剔除） |
+| 按需 | `wechatAdBlock.sgmodule` | 微信小程序（增强；可与 AdBlock 同开） |
+| 按需 | `RedBook.srmodule` / `DiDiClean.sgmodule` | 小红书 / 滴滴（与 AdBlock 互斥域名） |
+| 二选一 | `adultraplus.module` **或** `appAdBlock.sgmodule` | App 大合集增强，勿彼此双开；可与 AdBlock 同开 |
 | 非广告 | `aqc.module` | 爱企查 VIP 脚本，与去广告无关，默认不推荐 |
 
 ### 每日构建会不会更新 module？

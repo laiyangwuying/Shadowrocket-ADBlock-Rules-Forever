@@ -15,6 +15,15 @@ _SECTION_RE = re.compile(
 )
 _HOSTNAME_RE = re.compile(r'^hostname\s*=', re.I)
 
+# 仅这些会与 AdBlock 双开冲突：构建时从 AdBlock 剔除其域名/Rewrite。
+# appAdBlock / adultraplus / wechatAdBlock 是增强合集，不参与剔除——否则 AdBlock
+# 的 App MITM（模板约 150 主机）会被掏空，只开 AdBlock 时 HTTPS 去广告大幅失效。
+EXCLUSIVE_DEDICATED_MODULES = frozenset({
+    'YouTubeNoAd.sgmodule',
+    'DiDiClean.sgmodule',
+    'RedBook.srmodule',
+})
+
 # YouTube/googlevideo 由 YouTubeNoAd.sgmodule 负责，构建 AdBlock 时始终剔除
 CORE_VIDEO_SUFFIXES = frozenset({
     'googlevideo.com',
@@ -378,6 +387,9 @@ def build_dedicated_module_index(module_dir: Path) -> DedicatedModuleIndex:
         if path.suffix not in _MODULE_SUFFIXES:
             continue
         if not path.is_file():
+            continue
+        # 合集类模块不参与 AdBlock 剔除，避免 MITM/静态 Rewrite 被掏空
+        if path.name not in EXCLUSIVE_DEDICATED_MODULES:
             continue
 
         mod_name, sections = _parse_module_file(path)

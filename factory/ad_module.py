@@ -63,7 +63,7 @@ def build() -> dict:
 
     parts = [
         '#!name= NoAd',
-        '#!desc= 广告屏蔽（Cats-Team + App 静态）；专用 App 策略见 module/ 其他模块',
+        '#!desc= 广告屏蔽（Cats-Team + App 静态/MITM）；油管/滴滴/小红书见专用模块',
         '#!homepage=https://github.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever',
         '#!author= Tartarus2014 + build',
         '#!icon= https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Advertising.png',
