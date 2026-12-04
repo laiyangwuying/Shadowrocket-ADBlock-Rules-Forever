@@ -18,6 +18,7 @@ import audit_sr
 import build_confs
 import fetch_vendor_modules
 import gfwlist
+import sanitize_modules
 import vendor_scripts
 import lazy_deploy
 import qr_figure
@@ -57,6 +58,9 @@ def _write_build_summary(stats: dict, elapsed: float) -> None:
         f'vendor_scripts modules rewritten: {vs.get("modules_rewritten", 0)}',
         f'vendor_scripts local files: {vs.get("local_scripts", 0)}',
         f'remote modules fetched: {(stats.get("fetch_modules") or {}).get("module_ok", 0)}/{(stats.get("fetch_modules") or {}).get("module_total", 0)}',
+        f'sanitize_modules changed: {(stats.get("sanitize_modules") or {}).get("changed", 0)}',
+        f'sanitize_modules dropped rules: {(stats.get("sanitize_modules") or {}).get("rules", 0)}',
+        f'sanitize_modules dropped mitm: {(stats.get("sanitize_modules") or {}).get("mitm_hosts", 0)}',
     ]
     existing = RESULTANT_DIR / 'build_summary.txt'
     if existing.is_file():
@@ -91,6 +95,17 @@ def main(argv: list[str] | None = None) -> int:
     log(
         f'[vendor] done in {stats["vendor_sec"]:.1f}s '
         f'(module {fm.get("module_ok", 0)}/{fm.get("module_total", 0)})'
+    )
+
+    log('[sanitize_modules] start')
+    t_san = time.perf_counter()
+    stats['sanitize_modules'] = sanitize_modules.build()
+    stats['sanitize_modules_sec'] = time.perf_counter() - t_san
+    sm = stats['sanitize_modules']
+    log(
+        f'[sanitize_modules] done in {stats["sanitize_modules_sec"]:.1f}s '
+        f'(changed {sm.get("changed", 0)}, '
+        f'dropped rules={sm.get("rules", 0)} mitm={sm.get("mitm_hosts", 0)})'
     )
 
     log('[vendor_scripts] start')

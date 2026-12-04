@@ -135,8 +135,10 @@ legacy 镜像，与 `ad.set` 内容一致。
 |------|------------------|------|
 | `AdBlock.module` | **会** | `ad_module.py` 从 Cats-Team 重建 |
 | `YouTubeNoAd` / `DiDiClean` / `RedBook` | **会** | `module_urls.txt` → `fetch_vendor_modules.py` 拉取 iab0x00 |
-| `wechatAdBlock` / `appAdBlock` / `adultraplus` / `aqc` | **否**（策略正文不重拉） | 仓库内嵌；仅 `vendor_scripts.py` 镜像/刷新其 `script-path` 指向的 `.js` |
+| `wechatAdBlock` / `appAdBlock` / `adultraplus` / `aqc` | **否**（策略正文不重拉） | 仓库内嵌；`sanitize_modules.py` 每次构建剔除易误伤规则；`vendor_scripts.py` 镜像 `.js` |
 | `scripts/` 下镜像 JS | **会尝试** | 按模块内 URL 重新下载；失败则保留本地 |
+
+误拦截清洗（`sanitize_modules.py`）：在拉取远端模块之后、脚本镜像之前执行。黑名单含 HTTPDNS/DoH、`wxs.qq.com`、腾讯推送/视频 CDN、safebrowsing/Firebase、过宽 KEYWORD，以及 `doh.pub` / GitHub 的 MITM 主机。以后改名单只改该脚本，不必手改 `module/` 成品。
 
 说明：`release` 同步 `module/`，但脚本 raw 地址指向 **`build` 分支**的 `scripts/`（见 `vendor_scripts.py`）。conf 里的 `RULE-SET` 广告库与 module 无关，随 `ad.rule-set` 日更。
 
