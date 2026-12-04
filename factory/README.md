@@ -110,24 +110,45 @@ legacy 镜像，与 `ad.set` 内容一致。
 
 **Release 同步**：`release.yml` 靠 `workflow_run` 在 Build 成功后把产物拷到 `release`。不可对 `workflow_run` 写 `branches: [build]`——定时 Build 的 `head_branch` 是 `release`，会过滤掉全部每日构建，导致订阅源停更而 `build` 分支仍在更新。
 
-## 第三方模块（zirawell / iab0x00）
-
-**策略（2026-06-12）：维持现状，不在 CI 中接入 Script-Hub 批量转换。**
-
-### 当前做法
-
-| 来源 | 模块 | 处理方式 |
-|------|------|----------|
-| 仓库内嵌 | `wechatAdBlock.sgmodule`、`appAdBlock.sgmodule`（zirawell Surge 语法） | 直接随 `module/` 发布；构建时 `vendor_scripts.py` 将 `script-path` 镜像到 `scripts/` |
-| 构建拉取 | `YouTubeNoAd`、`DiDiClean`、`RedBook`（iab0x00） | `module_urls.txt` + `fetch_vendor_modules.py` |
+## 模块（module/）启用与每日构建
 
 广告拦截分层：
 
-- **DNS 级**：conf + `ad.rule-set`（`pre-matching`）
-- **通用 App**：`AdBlock.module`（Cats-Team URL Rewrite）
-- **专用 App/小程序**：上述 zirawell / iab0x00 模块（需开启 HTTPS 解密）
+- **DNS 级**：conf + `ad.rule-set`（不必开 MITM）
+- **通用 Rewrite**：`AdBlock.module`（需 HTTPS 解密才改 HTTPS 响应）
+- **专用 App/小程序**：下列其余模块（一律需 HTTPS 解密）
 
-`wechatAdBlock.sgmodule` 与 `wechatad.module` 功能重叠，建议只启用前者。
+### 推荐组合
+
+| 优先级 | 模块 | 说明 |
+|--------|------|------|
+| 建议开 | `AdBlock.module` | Cats-Team URL Rewrite；构建时剔除专用模块已覆盖的域名 |
+| 按需 | `YouTubeNoAd.sgmodule` | 油管 |
+| 按需 | `wechatAdBlock.sgmodule` | 微信小程序（已替代已删除的 `wechatad.module`） |
+| 按需 | `RedBook.srmodule` / `DiDiClean.sgmodule` | 小红书 / 滴滴 |
+| 二选一 | `adultraplus.module` **或** `appAdBlock.sgmodule` | 大合集，勿双开；有专用模块时优先专用 |
+| 非广告 | `aqc.module` | 爱企查 VIP 脚本，与去广告无关，默认不推荐 |
+
+### 每日构建会不会更新 module？
+
+| 模块 | 每日是否更新内容 | 机制 |
+|------|------------------|------|
+| `AdBlock.module` | **会** | `ad_module.py` 从 Cats-Team 重建 |
+| `YouTubeNoAd` / `DiDiClean` / `RedBook` | **会** | `module_urls.txt` → `fetch_vendor_modules.py` 拉取 iab0x00 |
+| `wechatAdBlock` / `appAdBlock` / `adultraplus` / `aqc` | **否**（策略正文不重拉） | 仓库内嵌；仅 `vendor_scripts.py` 镜像/刷新其 `script-path` 指向的 `.js` |
+| `scripts/` 下镜像 JS | **会尝试** | 按模块内 URL 重新下载；失败则保留本地 |
+
+说明：`release` 同步 `module/`，但脚本 raw 地址指向 **`build` 分支**的 `scripts/`（见 `vendor_scripts.py`）。conf 里的 `RULE-SET` 广告库与 module 无关，随 `ad.rule-set` 日更。
+
+### 来源与 Script-Hub
+
+| 来源 | 模块 | 处理 |
+|------|------|------|
+| 构建生成 | `AdBlock.module` | `ad_module.py` |
+| 构建拉取 | `YouTubeNoAd`、`DiDiClean`、`RedBook` | `module_urls.txt` |
+| 仓库内嵌 | `wechatAdBlock`、`appAdBlock`、`adultraplus`、`aqc` | 手工维护；构建只镜像脚本 |
+
+**策略：不在 CI 接入 Script-Hub 批量转换**（Surge→SR）。
 
 ### Script-Hub 评估（不接入）
 
