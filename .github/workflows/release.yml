@@ -76,3 +76,24 @@ jobs:
           git branch -D release
           git branch -m release
           git push -f origin release
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Nightly build
+          tag_name: nightly
+          prerelease: false
+          make_latest: true
+          body_path: build/factory/resultant/build_summary.txt
+          files: |
+            release/*.conf
+            release/lazy.conf
+            release/lazy_group.conf
+            release/module/*.module
+            release/module/*.sgmodule
+            release/module/*.srmodule
+            release/figure/*.png
+            release/factory/resultant/ad.rule-set
+            release/factory/resultant/ad.set
+            release/LICENSE
+            release/readme.md
