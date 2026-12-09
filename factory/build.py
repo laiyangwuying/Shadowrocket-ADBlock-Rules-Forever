@@ -5,8 +5,14 @@
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 import time
+
+# 构建产物中的时间戳统一使用北京时间（CI runner 默认 UTC）
+os.environ['TZ'] = 'Asia/Shanghai'
+if hasattr(time, 'tzset'):
+    time.tzset()
 
 from build_util import RESULTANT_DIR, atomic_write, log, read_entries, run_parallel
 
