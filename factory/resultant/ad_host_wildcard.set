@@ -1,4 +1,4 @@
-# Cats-Team AdRules dns.txt @ 2026-12-12 12:52:45
+# Cats-Team AdRules dns.txt @ 2026-12-12 21:04:46
 # source: https://raw.githubusercontent.com/Cats-Team/AdRules/refs/heads/main/dns.txt
 # dns.txt 通配符 ||*...^
 *-ad-sign.byteimg.com = 0.0.0.0
@@ -384,6 +384,7 @@ use-trk*.bluevoox.com = 0.0.0.0
 util-*.simply-hentai.com = 0.0.0.0
 v*-ad.video.yximgs.com = 0.0.0.0
 v*.denakop.com = 0.0.0.0
+vitals-prod-*.run.app = 0.0.0.0
 w*.*skwai.com = 0.0.0.0
 weblogger-wss.cool*cloud.com = 0.0.0.0
 widgets.*.webengage.com = 0.0.0.0
