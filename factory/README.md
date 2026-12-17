@@ -108,7 +108,12 @@ legacy 镜像，与 `ad.set` 内容一致。
 
 定时构建：`main.yml` schedule 挂在默认分支 `release` 上。若仓库长期只有 bot 提交，GitHub 可能停用 schedule（约 60 天）；需在 Actions 页重新启用，或手动 Run workflow。
 
-**Release 同步**：`release.yml` 靠 `workflow_run` 在 Build 成功后把产物拷到 `release`。不可对 `workflow_run` 写 `branches: [build]`——定时 Build 的 `head_branch` 是 `release`，会过滤掉全部每日构建，导致订阅源停更而 `build` 分支仍在更新。
+**Release 同步**：`release.yml` 把 Build 产物拷到 `release`。触发有两条路：
+
+- 人工推 `build` → Build 的 `push` run 成功 → `workflow_run` 正常唤醒 Release
+- 定时 Build → 完成后由 `main.yml` 的 `dispatch-release` 作业显式 `workflow_dispatch`
+
+定时那条不能只靠 `workflow_run`：调度器以 `github-actions[bot]` 身份触发上游 run，这种 run 完成后不会派发 `workflow_run`（防递归门禁）。实测 2026-06→12 的 168 次定时构建，0 次唤醒 Release，订阅源因此停在旧数据。另外不要对 `workflow_run` 写 `branches: [build]`——定时 Build 的 `head_branch` 是 `release`，会再过滤掉一批。
 
 ## 模块（module/）启用与每日构建
 
