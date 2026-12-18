@@ -181,6 +181,32 @@ def _load_ignore() -> set[str]:
     return set(read_entries(path))
 
 
+def _is_ignored(host: str, ignore: set[str]) -> bool:
+    """白名单匹配：精确域名，或写成 `.example.com` / `*.example.com` 时按后缀覆盖全部子域。
+
+    ad_ignore.list 里写 `m.12306media.com` 只挡这一条；某些 App 的资源分散在
+    cdn1./img. 等子域，用后缀写法才能一次覆盖。
+    """
+    h = host.lower().strip('.')
+    if not h:
+        return False
+    for entry in ignore:
+        e = entry.lower().strip()
+        if not e:
+            continue
+        if e.startswith('*.'):
+            suffix = e[2:]
+            if h == suffix or h.endswith('.' + suffix):
+                return True
+        elif e.startswith('.'):
+            suffix = e[1:]
+            if h == suffix or h.endswith('.' + suffix):
+                return True
+        elif h == e:
+            return True
+    return False
+
+
 def _strip_host(body: str) -> str:
     body = body.rstrip('^')
     body = re.sub(r':\d{2,5}$', '', body)
@@ -236,7 +262,7 @@ def _parse_hosts_file_row(
     if not m:
         return 0
     host = m.group('host')
-    if host in ignore:
+    if _is_ignored(host, ignore):
         return 0
     normalized = normalize_hostname(host, source='ad')
     if normalized is None:
@@ -294,7 +320,7 @@ def _parse_pipe_row(
 
     if _HOST_UNSAFE_RE.search(body):
         return 0
-    if body in ignore:
+    if _is_ignored(body, ignore):
         return 0
 
     normalized = normalize_hostname(body, source='ad')

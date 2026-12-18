@@ -185,6 +185,51 @@ def _issues_from_rule_set_shadowed_direct(
     ]
 
 
+def _issues_from_ad_ignore() -> list[str]:
+    """白名单里的域名不应再出现在广告产物中。
+
+    ad_ignore.list 是「已知误伤」的排除表。若某个域名写进了白名单却仍被
+    ad.rule-set / Host 通配命中，说明排除逻辑失效或上游换了写法，必须报出来，
+    否则又会变成一次「某个 App 用不了」。
+    """
+    path = RESULTANT_DIR / 'ad_ignore.list'
+    if not path.is_file():
+        return []
+    from ad import _is_ignored
+    from build_util import read_entries
+
+    entries = [e for e in read_entries(path) if e]
+    if not entries:
+        return []
+    allow = set(entries)
+
+    hits: list[str] = []
+    rule_set = RESULTANT_DIR / 'ad.rule-set'
+    if rule_set.is_file():
+        for raw in rule_set.read_text(encoding='utf-8').splitlines():
+            line = raw.strip()
+            if not line or line.startswith('#'):
+                continue
+            parts = [p.strip() for p in line.split(',')]
+            if len(parts) < 2:
+                continue
+            value = parts[1].lower().lstrip('*.')
+            if _is_ignored(value, allow):
+                hits.append(f'ad.rule-set 仍拦白名单域名: {line[:80]}')
+
+    host_set = RESULTANT_DIR / 'ad_host_wildcard.set'
+    if host_set.is_file():
+        for raw in host_set.read_text(encoding='utf-8').splitlines():
+            line = raw.strip()
+            if not line or line.startswith('#'):
+                continue
+            value = line.split('=', 1)[0].strip().lower().lstrip('*.')
+            if _is_ignored(value, allow):
+                hits.append(f'ad_host_wildcard 仍拦白名单域名: {line[:80]}')
+
+    return hits
+
+
 def _issues_from_head_template() -> list[str]:
     path = FACTORY_ROOT / 'template' / 'sr_head.txt'
     text = path.read_text(encoding='utf-8')
@@ -218,6 +263,7 @@ def audit(*, max_log: int = 15) -> dict:
         )
     )
     issues.extend(_issues_from_modules())
+    issues.extend(_issues_from_ad_ignore())
 
     result = {
         'issue_count': len(issues),
