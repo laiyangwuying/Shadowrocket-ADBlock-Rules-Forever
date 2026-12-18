@@ -11,6 +11,7 @@ from ad import (
 )
 from ad_filters import fetch_cats_team_dns
 from build_util import RESULTANT_DIR, log
+from httpdns import extra_rule_set_lines_from_outputs
 
 
 def _read_rule_set_lines(path) -> set[str]:
@@ -29,7 +30,8 @@ def audit(*, max_log: int = 20) -> dict:
     expected = collect_dns_outputs(fetch_cats_team_dns(), ignore=_load_ignore())
     actual = _read_rule_set_lines(RESULTANT_DIR / 'ad.rule-set')
     host_wildcards = read_host_wildcard_patterns()
-    expected_lines = set(rule_set_lines(expected))
+    extra_lines, _httpdns_stats = extra_rule_set_lines_from_outputs(expected)
+    expected_lines = set(rule_set_lines(expected)) | set(extra_lines)
 
     missing: list[tuple[str, str]] = []
     if expected_lines != actual:

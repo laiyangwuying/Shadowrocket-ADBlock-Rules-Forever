@@ -55,6 +55,8 @@ def _write_build_summary(stats: dict, elapsed: float) -> None:
         f'ad pipe eligible: {ad.get("pipe_eligible", 0)}',
         f'ad scoped skipped: {ad.get("scoped_skipped", 0)}',
         f'ad coverage gap: {_coverage_gap(ad)}',
+        f'ad httpdns ip: {ad.get("httpdns_ip", 0)}',
+        f'ad httpdns domain: {ad.get("httpdns_domain", 0)}',
         f'ad dns audit missing: {(stats.get("audit_ad_dns") or {}).get("missing_count", 0)}',
         f'sr compliance issues: {(stats.get("audit_sr") or {}).get("issue_count", 0)}',
         f'manual_reject skipped (in rule-set): {bc.get("manual_reject_skipped", 0)}',
@@ -119,6 +121,9 @@ def main(argv: list[str] | None = None) -> int:
     stats['vendor_scripts'] = vendor_scripts.build()
     stats['vendor_scripts_sec'] = time.perf_counter() - t_s
     log(f'[vendor_scripts] done in {stats["vendor_scripts_sec"]:.1f}s')
+
+    # 脚本镜像会改写 module 正文；再清洗一次，避免日更模块把已剔除脚本带回来
+    stats['sanitize_modules_after_scripts'] = sanitize_modules.build()
 
     if args.serial:
         stats['ad'] = ad.build()

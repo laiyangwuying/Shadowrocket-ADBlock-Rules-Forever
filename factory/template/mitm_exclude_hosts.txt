@@ -1,0 +1,32 @@
+# 银行 / 支付域名排除 HTTPS 解密。排除项必须写在 MITM hostname 列表前面。
+# 写法：-domain 与 -*.domain 同时排除根域和子域。
+# 不排除雪球 / 富途 / 国泰君安 / WPS：AdBlock 仍要解密这些域名做去广告。
+icbc.com.cn
+ccb.com
+ccb.com.cn
+abchina.com
+abchina.com.cn
+boc.cn
+bankofchina.com
+bankcomm.com
+cmbchina.com
+psbc.com
+spdb.com.cn
+cib.com.cn
+cmbc.com.cn
+hxb.com.cn
+pab.com
+pingan.com
+cgbchina.com.cn
+cebbank.com
+citicbank.com
+bankofbeijing.com.cn
+nbcb.com.cn
+jsbchina.cn
+hzbank.com.cn
+srcb.com
+alipay.com
+tenpay.com
+unionpay.com
+unionpayintl.com
+95516.com

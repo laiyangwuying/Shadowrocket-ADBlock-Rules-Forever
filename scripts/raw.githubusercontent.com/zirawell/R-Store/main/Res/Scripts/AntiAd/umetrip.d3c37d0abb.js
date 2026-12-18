@@ -3,10 +3,10 @@ Umetrip Remove Ads - Version 1.0
 Please note that you may need to reinstall app for script to work.
 
 QuantumultX rewrite link:
-https://raw.githubusercontent.com/zirawell/R-Store/main/Rule/QuanX/Adblock/App/H/航旅纵横/rewrite/umetrip.conf
+https://raw.githubusercontent.com/zirawell/R-Store/main/Rule/QuanX/Adblock/App/H/闊ｪ譌ʒｺｵ讓ｪ/rewrite/umetrip.conf
 
 Surge module link:
-https://raw.githubusercontent.com/zirawell/R-Store/main/Rule/Surge/Adblock/App/H/航旅纵横/umetrip.sgmodule
+https://raw.githubusercontent.com/zirawell/R-Store/main/Rule/Surge/Adblock/App/H/闊ｪ譌ʒｺｵ讓ｪ/umetrip.sgmodule
 ********************************/
 
 const url = $request.url;
@@ -17,7 +17,9 @@ const blockIds = [
 	"1000019",
 	"1430064",
 	"1120002",
-	"1130016"
+	"1130016",
+    "1370286",
+    "1370126"
 ];
 
 if (blockIds.includes(ua)) {

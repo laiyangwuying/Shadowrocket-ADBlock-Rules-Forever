@@ -1,36 +1,27 @@
 #!name=App-广告拦截合集
-#!desc=App 广告合集（需 HTTPS 解密；部分规则需清缓存/重装 App）。勿与 adultraplus 双开。已剔除易误伤项：HTTPDNS/DoH、wxs.qq.com、腾讯推送、视频CDN、safebrowsing、过宽 KEYWORD，以及 GitHub/doh.pub 的 MITM
+#!desc=某些规则要清除缓存或者重新安装APP，拦截广告才会生效！
 #!author=zirawell[https://github.com/zirawell]
 #!tag=去广告
 #!basedOn=iOS
 #!surge_version=5.14.2(Build3405,SDK18.2)
 #!homepage=https://github.com/zirawell/R-Store/tree/main/Rule/Surge/README.md
-#!icon=https://raw.githubusercontent.com/zirawell/Git/R-Store/Res/Icon/Filter/AdBlock.png
-#!date=2026-06-08 17:04:07
+#!icon=https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Icon/Filter/AdBlock.png
+#!date=2026-12-18 08:35:34
 
 [Rule]
 IP-CIDR, 1.202.85.193/32, REJECT, no-resolve, pre-matching
 IP-CIDR, 101.124.19.122/32, REJECT, no-resolve, pre-matching
-IP-CIDR, 101.226.46.0/24, REJECT, no-resolve, pre-matching
 IP-CIDR, 101.227.200.11/32, REJECT, no-resolve, pre-matching
 IP-CIDR, 101.227.200.28/32, REJECT, no-resolve, pre-matching
 IP-CIDR, 101.227.97.240/32, REJECT, no-resolve, pre-matching
 IP-CIDR, 101.32.16.204/32, REJECT, no-resolve, pre-matching
-IP-CIDR, 101.35.204.35/32, REJECT, no-resolve, pre-matching
-IP-CIDR, 101.35.212.35/32, REJECT, no-resolve, pre-matching
 IP-CIDR, 103.143.160.209/32, REJECT, no-resolve, pre-matching
 IP-CIDR, 103.37.155.60/32, REJECT, no-resolve, pre-matching
 IP-CIDR, 103.41.167.237/32, REJECT, no-resolve, pre-matching
 IP-CIDR, 103.63.160.80/32, REJECT, no-resolve, pre-matching
 IP-CIDR, 111.206.98.63/32, REJECT, no-resolve, pre-matching
-IP-CIDR, 111.29.42.213/32, REJECT, no-resolve, pre-matching
-IP-CIDR, 114.110.96.0/24, REJECT, no-resolve, pre-matching
-IP-CIDR, 114.110.97.0/24, REJECT, no-resolve, pre-matching
-IP-CIDR, 114.110.98.0/24, REJECT, no-resolve, pre-matching
-IP-CIDR, 114.110.99.5/32, REJECT, no-resolve, pre-matching
 IP-CIDR, 114.67.227.198/32, REJECT, no-resolve, pre-matching
 IP-CIDR, 114.80.56.98/32, REJECT, no-resolve, pre-matching
-IP-CIDR, 117.185.244.212/32, REJECT, no-resolve, pre-matching
 IP-CIDR, 118.89.204.198/32, REJECT, no-resolve, pre-matching
 IP-CIDR, 119.29.126.137/32, REJECT, no-resolve, pre-matching
 IP-CIDR, 119.29.29.90/32, REJECT, no-resolve, pre-matching
@@ -39,7 +30,6 @@ IP-CIDR, 119.29.29.99/32, REJECT, no-resolve, pre-matching
 IP-CIDR, 120.240.95.37/32, REJECT, no-resolve, pre-matching
 IP-CIDR, 120.27.235.201/32, REJECT, no-resolve, pre-matching
 IP-CIDR, 121.196.197.147/32, REJECT, no-resolve, pre-matching
-IP-CIDR, 121.5.84.85/32, REJECT, no-resolve, pre-matching
 IP-CIDR, 122.229.29.89/32, REJECT, no-resolve, pre-matching
 IP-CIDR, 122.229.8.47/32, REJECT, no-resolve, pre-matching
 IP-CIDR, 123.207.209.39/32, REJECT, no-resolve, pre-matching
@@ -53,20 +43,17 @@ IP-CIDR, 162.14.137.26/32, REJECT, no-resolve, pre-matching
 IP-CIDR, 162.14.137.43/32, REJECT, no-resolve, pre-matching
 IP-CIDR, 162.14.145.13/32, REJECT, no-resolve, pre-matching
 IP-CIDR, 162.14.145.54/32, REJECT, no-resolve, pre-matching
-IP-CIDR, 175.24.144.100/32, REJECT, no-resolve, pre-matching
-IP-CIDR, 180.163.214.155/32, REJECT, no-resolve, pre-matching
 IP-CIDR, 180.76.76.112/32, REJECT, no-resolve, pre-matching
 IP-CIDR, 180.76.76.200/32, REJECT, no-resolve, pre-matching
-IP-CIDR, 180.97.42.0/24, REJECT, no-resolve, pre-matching
 IP-CIDR, 183.201.213.194/24, REJECT, no-resolve, pre-matching
 IP-CIDR, 186.76.76.200/32, REJECT, no-resolve, pre-matching
 IP-CIDR, 203.107.1.0/24, REJECT, no-resolve, pre-matching
 IP-CIDR, 203.107.63.154/32, REJECT, no-resolve, pre-matching
 IP-CIDR, 203.119.212.22/32, REJECT, no-resolve, pre-matching
 IP-CIDR, 203.119.238.164/32, REJECT, no-resolve, pre-matching
+IP-CIDR, 203.119.238.25/32, REJECT, no-resolve, pre-matching
 IP-CIDR, 203.119.238.63/32, REJECT, no-resolve, pre-matching
 IP-CIDR, 210.13.85.204/32, REJECT, no-resolve, pre-matching
-IP-CIDR, 212.129.220.0/24, REJECT, no-resolve, pre-matching
 IP-CIDR, 43.160.156.164/32, REJECT, no-resolve, pre-matching
 IP-CIDR, 47.110.187.87/32, REJECT, no-resolve, pre-matching
 IP-CIDR, 47.246.103.10/32, REJECT, no-resolve, pre-matching
@@ -74,18 +61,20 @@ IP-CIDR, 47.246.103.9/32, REJECT, no-resolve, pre-matching
 IP-CIDR, 47.56.131.76/32, REJECT, no-resolve, pre-matching
 IP-CIDR, 47.97.215.55/32, REJECT, no-resolve, pre-matching
 IP-CIDR, 47.99.42.29/32, REJECT, no-resolve, pre-matching
-IP-CIDR, 49.235.102.0/24, REJECT, no-resolve, pre-matching
 IP-CIDR, 59.82.113.10/32, REJECT, no-resolve, pre-matching
 IP-CIDR, 59.82.113.219/32, REJECT, no-resolve, pre-matching
 IP-CIDR, 59.82.113.8/32, REJECT, no-resolve, pre-matching
+IP-CIDR, 59.82.120.166/32, REJECT, no-resolve, pre-matching
 IP-CIDR, 59.82.120.171/32, REJECT, no-resolve, pre-matching
 IP-CIDR, 59.82.120.210/32, REJECT, no-resolve, pre-matching
 IP-CIDR, 59.82.120.252/32, REJECT, no-resolve, pre-matching
 IP-CIDR, 59.82.120.33/32, REJECT, no-resolve, pre-matching
 IP-CIDR, 59.82.121.172/32, REJECT, no-resolve, pre-matching
+IP-CIDR, 59.82.121.215/32, REJECT, no-resolve, pre-matching
 IP-CIDR, 59.82.121.216/32, REJECT, no-resolve, pre-matching
 IP-CIDR, 59.82.121.222/32, REJECT, no-resolve, pre-matching
 IP-CIDR, 59.82.121.72/32, REJECT, no-resolve, pre-matching
+IP-CIDR, 59.82.133.157/32, REJECT, no-resolve, pre-matching
 IP-CIDR, 59.82.133.36/32, REJECT, no-resolve, pre-matching
 IP-CIDR, 59.82.133.78/32, REJECT, no-resolve, pre-matching
 IP-CIDR, 59.82.14.1/32, REJECT, no-resolve, pre-matching
@@ -93,9 +82,6 @@ IP-CIDR, 59.82.14.161/32, REJECT, no-resolve, pre-matching
 IP-CIDR, 59.82.34.147/32, REJECT, no-resolve, pre-matching
 IP-CIDR, 59.82.34.255/32, REJECT, no-resolve, pre-matching
 IP-CIDR, 61.170.65.165/32, REJECT, no-resolve, pre-matching
-IP-CIDR, 81.69.105.56/32, REJECT, no-resolve, pre-matching
-IP-CIDR, 81.69.130.131/32, REJECT, no-resolve, pre-matching
-IP-CIDR, 81.69.208.12/32, REJECT, no-resolve, pre-matching
 IP-CIDR, 81.71.61.216/32, REJECT, no-resolve, pre-matching
 IP-CIDR, 2402:4e00:1200:ed00:0:9089:6dac:96b6/128, REJECT, no-resolve, pre-matching
 IP-CIDR, 2402:db40:5100:1011::5/128, REJECT, no-resolve, pre-matching
@@ -105,7 +91,10 @@ DOMAIN, abtest3-misc.zijieapi.com, REJECT, extended-matching, pre-matching
 DOMAIN, acdn.adnxs.com, REJECT, extended-matching, pre-matching
 DOMAIN, activity.video.qq.com, REJECT, extended-matching, pre-matching
 DOMAIN, ad-analysis.pconline.com.cn, REJECT, extended-matching, pre-matching
+DOMAIN, ad-api.morefreegame.com, REJECT, extended-matching, pre-matching
 DOMAIN, ad-cdn.qingting.fm, REJECT, extended-matching, pre-matching
+DOMAIN, ad-drs-ipv6.52qumao.com, REJECT, extended-matching, pre-matching
+DOMAIN, ad-drs.52qumao.com, REJECT, extended-matching, pre-matching
 DOMAIN, ad-h5-cdn.soulapp.cn, REJECT, extended-matching, pre-matching
 DOMAIN, ad-h5-station-cdn.soulapp.cn, REJECT, extended-matching, pre-matching
 DOMAIN, ad-r.soulapp.cn, REJECT, extended-matching, pre-matching
@@ -126,6 +115,7 @@ DOMAIN, ad.mcloud.139.com, REJECT, extended-matching, pre-matching
 DOMAIN, ad.qingting.fm, REJECT, extended-matching, pre-matching
 DOMAIN, ad.seeyouyima.com, REJECT, extended-matching, pre-matching
 DOMAIN, ad.tencentmusic.com, REJECT, extended-matching, pre-matching
+DOMAIN, ad.wtzw.com, REJECT, extended-matching, pre-matching
 DOMAIN, ad.yixin.im, REJECT, extended-matching, pre-matching
 DOMAIN, ad.ysepay.com, REJECT, extended-matching, pre-matching
 DOMAIN, ad.zijieapi.com, REJECT, extended-matching, pre-matching
@@ -148,9 +138,11 @@ DOMAIN, admarket.21cn.com, REJECT, extended-matching, pre-matching
 DOMAIN, admarketing.yahoo.net, REJECT, extended-matching, pre-matching
 DOMAIN, admusicpic.music.126.net, REJECT, extended-matching, pre-matching
 DOMAIN, adpinpai.video.weibocdn.com, REJECT, extended-matching, pre-matching
+DOMAIN, ads-img-al.xhscdn.com, REJECT, extended-matching, pre-matching
 DOMAIN, ads-img-qc.xhscdn.com, REJECT, extended-matching, pre-matching
 DOMAIN, ads-video-al.xhscdn.com, REJECT, extended-matching, pre-matching
 DOMAIN, ads-video-qc.xhscdn.com, REJECT, extended-matching, pre-matching
+DOMAIN, ads-vp5.xhscdn.com, REJECT, extended-matching, pre-matching
 DOMAIN, ads.auctions.yahoo.com, REJECT, extended-matching, pre-matching
 DOMAIN, ads.babytree.com, REJECT, extended-matching, pre-matching
 DOMAIN, ads.cup.com.cn, REJECT, extended-matching, pre-matching
@@ -173,6 +165,7 @@ DOMAIN, adsmind.apdcdn.tc.qq.com, REJECT, extended-matching, pre-matching
 DOMAIN, adsmind.tc.qq.com, REJECT, extended-matching, pre-matching
 DOMAIN, adsp.xunlei.com, REJECT, extended-matching, pre-matching
 DOMAIN, adstats.tencentmusic.com, REJECT, extended-matching, pre-matching
+DOMAIN, adtrack.qianwen.com, REJECT, extended-matching, pre-matching
 DOMAIN, adtrack.xiaojukeji.com, REJECT, extended-matching, pre-matching
 DOMAIN, adtracker.adfunlink.com, REJECT, extended-matching, pre-matching
 DOMAIN, adttrackingprd.hwwt8.com, REJECT, extended-matching, pre-matching
@@ -197,8 +190,6 @@ DOMAIN, ak-d.tripcdn.com, REJECT, extended-matching, pre-matching
 DOMAIN, al.autohome.com.cn, REJECT, extended-matching, pre-matching
 DOMAIN, als.baidu.com, REJECT, extended-matching, pre-matching
 DOMAIN, amap-aos-info-nogw.amap.com, REJECT, extended-matching, pre-matching
-DOMAIN, amdc-sibling.alipay.com.cn, REJECT, extended-matching, pre-matching
-DOMAIN, amdc.alipay.com, REJECT, extended-matching, pre-matching
 DOMAIN, amdc.m.youku.com, REJECT, extended-matching, pre-matching
 DOMAIN, analytics-api.smzdm.com, REJECT, extended-matching, pre-matching
 DOMAIN, analytics.95516.com, REJECT, extended-matching, pre-matching
@@ -206,6 +197,7 @@ DOMAIN, analytics.tuhu.com, REJECT, extended-matching, pre-matching
 DOMAIN, analytics.twitter.com, REJECT, extended-matching, pre-matching
 DOMAIN, analytics.umetrip.com, REJECT, extended-matching, pre-matching
 DOMAIN, api-adservices.apple.com, REJECT, extended-matching, pre-matching
+DOMAIN, api-adx.52qumao.com, REJECT, extended-matching, pre-matching
 DOMAIN, api-p0.yksdks.com, REJECT, extended-matching, pre-matching
 DOMAIN, api.adnet.mob.com, REJECT, extended-matching, pre-matching
 DOMAIN, api.htp.ad-scope.com.cn, REJECT, extended-matching, pre-matching
@@ -216,18 +208,22 @@ DOMAIN, api.verify.mob.com, REJECT, extended-matching, pre-matching
 DOMAIN, api.zuihuimai.com, REJECT, extended-matching, pre-matching
 DOMAIN, apiinit.amap.com, REJECT, extended-matching, pre-matching
 DOMAIN, apis.alenable.com, REJECT, extended-matching, pre-matching
+DOMAIN, apm-api.huazhu.com, REJECT, extended-matching, pre-matching
 DOMAIN, apm-native.xiaohongshu.com, REJECT, extended-matching, pre-matching
+DOMAIN, apm.abchina.com.cn, REJECT, extended-matching, pre-matching
 DOMAIN, apm.gotokeep.com, REJECT, extended-matching, pre-matching
 DOMAIN, apm.pinduoduo.com, REJECT, extended-matching, pre-matching
 DOMAIN, apmplus.volces.com, REJECT, extended-matching, pre-matching
 DOMAIN, app-ad.variflight.com, REJECT, extended-matching, pre-matching
 DOMAIN, app-analytics-services.com, REJECT, extended-matching, pre-matching
+DOMAIN, app-monitor.ele.me, REJECT, extended-matching, pre-matching
 DOMAIN, appcloud.zhihu.com, REJECT, extended-matching, pre-matching
 DOMAIN, appcloud2.in.zhihu.com, REJECT, extended-matching, pre-matching
 DOMAIN, appgo.189.cn, REJECT, extended-matching, pre-matching
 DOMAIN, appgoad.189.cn, REJECT, extended-matching, pre-matching
 DOMAIN, apple.comscoreresearch.com, REJECT, extended-matching, pre-matching
 DOMAIN, applog-perf.uc.cn, REJECT, extended-matching, pre-matching
+DOMAIN, applog.paas.cmbchina.com, REJECT, extended-matching, pre-matching
 DOMAIN, applog.zijieapi.com, REJECT, extended-matching, pre-matching
 DOMAIN, apps-booster.xiaopeng.com, REJECT, extended-matching, pre-matching
 DOMAIN, appsupport.qq.com, REJECT, extended-matching, pre-matching
@@ -245,6 +241,7 @@ DOMAIN, bootpreload.uve.weibo.com, REJECT, extended-matching, pre-matching
 DOMAIN, bsync3-normal.zijieapi.com, REJECT, extended-matching, pre-matching
 DOMAIN, business.msstatic.com, REJECT, extended-matching, pre-matching
 DOMAIN, cad.youku.com, REJECT, extended-matching, pre-matching
+DOMAIN, cdn.ynuf.aliapp.org, REJECT, extended-matching, pre-matching
 DOMAIN, collect.hnair.com, REJECT, extended-matching, pre-matching
 DOMAIN, collect.xiaopeng.com, REJECT, extended-matching, pre-matching
 DOMAIN, conf-darwin.xycdn.com, REJECT, extended-matching, pre-matching
@@ -253,7 +250,6 @@ DOMAIN, content-open.douyin.com, REJECT, extended-matching, pre-matching
 DOMAIN, corp.meitu.com, REJECT, extended-matching, pre-matching
 DOMAIN, counter.kingsoft.com, REJECT, extended-matching, pre-matching
 DOMAIN, counter.ksosoft.com, REJECT, extended-matching, pre-matching
-DOMAIN, cpush.ctrip.com, REJECT, extended-matching, pre-matching
 DOMAIN, cpush.trip.com, REJECT, extended-matching, pre-matching
 DOMAIN, cr-status.iqiyi.com, REJECT, extended-matching, pre-matching
 DOMAIN, crash2.zhihu.com, REJECT, extended-matching, pre-matching
@@ -274,6 +270,7 @@ DOMAIN, dm.bytedance.com, REJECT, extended-matching, pre-matching
 DOMAIN, dm.pstatp.com, REJECT, extended-matching, pre-matching
 DOMAIN, dolphin.caixin.com, REJECT, extended-matching, pre-matching
 DOMAIN, dpmtpush.dianping.com, REJECT, extended-matching, pre-matching
+DOMAIN, drs-ipv6.wtzw.com, REJECT, extended-matching, pre-matching
 DOMAIN, dsp-x.jd.com, REJECT, extended-matching, pre-matching
 DOMAIN, duclick.baidu.com, REJECT, extended-matching, pre-matching
 DOMAIN, dwtracking.jk.cn, REJECT, extended-matching, pre-matching
@@ -283,6 +280,7 @@ DOMAIN, easytomessage.com, REJECT, extended-matching, pre-matching
 DOMAIN, eco.taobao.com, REJECT, extended-matching, pre-matching
 DOMAIN, ef-dongfeng.tanx.com, REJECT, extended-matching, pre-matching
 DOMAIN, effect.snssdk.com, REJECT, extended-matching, pre-matching
+DOMAIN, emapm.eastmoney.com, REJECT, extended-matching, pre-matching
 DOMAIN, emdcadvertise.eastmoney.com, REJECT, extended-matching, pre-matching
 DOMAIN, emdcadvertisepj.eastmoney.com, REJECT, extended-matching, pre-matching
 DOMAIN, emma-414870e223.huodonghezi.com, REJECT, extended-matching, pre-matching
@@ -296,9 +294,9 @@ DOMAIN, feedback-c.zijieapi.com, REJECT, extended-matching, pre-matching
 DOMAIN, firefly.abchina.com.cn, REJECT, extended-matching, pre-matching
 DOMAIN, floor.bz.mgtv.com, REJECT, extended-matching, pre-matching
 DOMAIN, flowplus.meituan.net, REJECT, extended-matching, pre-matching
+DOMAIN, fp-it.fengkongcloud.com, REJECT, extended-matching, pre-matching
 DOMAIN, free-aos-cdn-image.amap.com, REJECT, extended-matching, pre-matching
 DOMAIN, g1.163.com, REJECT, extended-matching, pre-matching
-DOMAIN, g1.tagtic.cn, REJECT, extended-matching, pre-matching
 DOMAIN, g3.letv.com, REJECT, extended-matching, pre-matching
 DOMAIN, gather.colorfulclouds.net, REJECT, extended-matching, pre-matching
 DOMAIN, gdfp.gifshow.com, REJECT, extended-matching, pre-matching
@@ -314,8 +312,10 @@ DOMAIN, ggx.cmvideo.cn, REJECT, extended-matching, pre-matching
 DOMAIN, ggx03.miguvideo.com, REJECT, extended-matching, pre-matching
 DOMAIN, goblin.hupu.com, REJECT, extended-matching, pre-matching
 DOMAIN, gorgon.youdao.com, REJECT, extended-matching, pre-matching
+DOMAIN, h-adashx.ut.ele.me, REJECT, extended-matching, pre-matching
 DOMAIN, hc-ssp.sm.cn, REJECT, extended-matching, pre-matching
 DOMAIN, hdns.ksyun.com, REJECT, extended-matching, pre-matching
+DOMAIN, highway-tb.ele.me, REJECT, extended-matching, pre-matching
 DOMAIN, hlx.meituan.com, REJECT, extended-matching, pre-matching
 DOMAIN, hmma.baidu.com, REJECT, extended-matching, pre-matching
 DOMAIN, huatuocode.huatuo.qq.com, REJECT, extended-matching, pre-matching
@@ -375,7 +375,6 @@ DOMAIN, livewebbs2pcdn.msstatic.com, REJECT, extended-matching, pre-matching
 DOMAIN, log-verify.mob.com, REJECT, extended-matching, pre-matching
 DOMAIN, log.17gwx.com, REJECT, extended-matching, pre-matching
 DOMAIN, log.cmbchina.com, REJECT, extended-matching, pre-matching
-DOMAIN, log.tagtic.cn, REJECT, extended-matching, pre-matching
 DOMAIN, log.web.kugou.com, REJECT, extended-matching, pre-matching
 DOMAIN, log.ycapp.yiche.com, REJECT, extended-matching, pre-matching
 DOMAIN, logs.chelaile.net.cn, REJECT, extended-matching, pre-matching
@@ -389,6 +388,7 @@ DOMAIN, mall-dsp2.qinlinkeji.com, REJECT, extended-matching, pre-matching
 DOMAIN, mallapi2.qinlinkeji.com, REJECT, extended-matching, pre-matching
 DOMAIN, mars.jd.com, REJECT, extended-matching, pre-matching
 DOMAIN, mazu.m.qq.com, REJECT, extended-matching, pre-matching
+DOMAIN, mb.cdn-static.abchina.com.cn, REJECT, extended-matching, pre-matching
 DOMAIN, mbads.paas.cmbchina.com, REJECT, extended-matching, pre-matching
 DOMAIN, mc.tencentmusic.com, REJECT, extended-matching, pre-matching
 DOMAIN, mcs.snssdk.com, REJECT, extended-matching, pre-matching
@@ -407,6 +407,7 @@ DOMAIN, mobad.ijinshan.com, REJECT, extended-matching, pre-matching
 DOMAIN, mobads-logs.baidu.com, REJECT, extended-matching, pre-matching
 DOMAIN, mobads-pre-config.cdn.bcebos.com, REJECT, extended-matching, pre-matching
 DOMAIN, mobads.baidu.com, REJECT, extended-matching, pre-matching
+DOMAIN, mobileapm.icbc.com.cn, REJECT, extended-matching, pre-matching
 DOMAIN, mobiledc.stable.alipay.net, REJECT, extended-matching, pre-matching
 DOMAIN, mobilelog.kugou.com, REJECT, extended-matching, pre-matching
 DOMAIN, mon.zijieapi.com, REJECT, extended-matching, pre-matching
@@ -423,6 +424,7 @@ DOMAIN, nadvideo2.baidu.com, REJECT, extended-matching, pre-matching
 DOMAIN, news.ssp.qq.com, REJECT, extended-matching, pre-matching
 DOMAIN, nex.163.com, REJECT, extended-matching, pre-matching
 DOMAIN, nsclick.baidu.com, REJECT, extended-matching, pre-matching
+DOMAIN, o.alicdn.com, REJECT, extended-matching, pre-matching
 DOMAIN, o2o-ad-log-gateway.alibaba.com, REJECT, extended-matching, pre-matching
 DOMAIN, ocsp.pki.goog, REJECT, extended-matching, pre-matching
 DOMAIN, open-pixon.ads-pixiv.net, REJECT, extended-matching, pre-matching
@@ -432,17 +434,15 @@ DOMAIN, optimus-ads.amap.com, REJECT, extended-matching, pre-matching
 DOMAIN, pageviewp.icbc.com.cn, REJECT, extended-matching, pre-matching
 DOMAIN, perf.m.jd.com, REJECT, extended-matching, pre-matching
 DOMAIN, pgdt.gtimg.cn, REJECT, extended-matching, pre-matching
+DOMAIN, pigeon.alicdn.com, REJECT, extended-matching, pre-matching
 DOMAIN, pl.cp31.ott.cibntv.net, REJECT, extended-matching, pre-matching
 DOMAIN, polaris.zijieapi.com, REJECT, extended-matching, pre-matching
 DOMAIN, popup.dushu365.com, REJECT, extended-matching, pre-matching
 DOMAIN, pp-cdnfile2pcdn.msstatic.com, REJECT, extended-matching, pre-matching
 DOMAIN, pre-acs.youku.com, REJECT, extended-matching, pre-matching
-DOMAIN, promotion-1.pddpic.com, REJECT, extended-matching, pre-matching
-DOMAIN, promotion-2.pddpic.com, REJECT, extended-matching, pre-matching
-DOMAIN, promotion-3.pddpic.com, REJECT, extended-matching, pre-matching
-DOMAIN, promotion.pddpic.com, REJECT, extended-matching, pre-matching
 DOMAIN, ptom.caohua.com, REJECT, extended-matching, pre-matching
 DOMAIN, push.chsi.com.cn, REJECT, extended-matching, pre-matching
+DOMAIN, qdzx.cib.com.cn, REJECT, extended-matching, pre-matching
 DOMAIN, qwapi.apple.com, REJECT, extended-matching, pre-matching
 DOMAIN, qzonestyle.gtimg.cn, REJECT, extended-matching, pre-matching
 DOMAIN, qzs.qq.com, REJECT, extended-matching, pre-matching
@@ -481,8 +481,10 @@ DOMAIN, shark-tracer.netease.com, REJECT, extended-matching, pre-matching
 DOMAIN, sin3-ib.adnxs.com, REJECT, extended-matching, pre-matching
 DOMAIN, smartop-sdkapi-ipv6.jiguang.cn, REJECT, extended-matching, pre-matching
 DOMAIN, smartop-sdkapi.jiguang.cn, REJECT, extended-matching, pre-matching
+DOMAIN, sodefaultwordapi.paas.cmbchina.com, REJECT, extended-matching, pre-matching
 DOMAIN, sofire.baidu.com, REJECT, extended-matching, pre-matching
 DOMAIN, soul-ad.soulapp.cn, REJECT, extended-matching, pre-matching
+DOMAIN, spider-tracker.xiaohongshu.com, REJECT, extended-matching, pre-matching
 DOMAIN, splashimgbssdl.yun.kugou.com, REJECT, extended-matching, pre-matching
 DOMAIN, splashqqlive.gtimg.com, REJECT, extended-matching, pre-matching
 DOMAIN, startup.umetrip.com, REJECT, extended-matching, pre-matching
@@ -494,6 +496,7 @@ DOMAIN, statistic.live.126.net, REJECT, extended-matching, pre-matching
 DOMAIN, stun1.douyucdn.cn, REJECT, extended-matching, pre-matching
 DOMAIN, stun1.qvb.qcloud.com, REJECT, extended-matching, pre-matching
 DOMAIN, sugar.zhihu.com, REJECT, extended-matching, pre-matching
+DOMAIN, swdlcdn.eastmoney.com, REJECT, extended-matching, pre-matching
 DOMAIN, switch.cup.com.cn, REJECT, extended-matching, pre-matching
 DOMAIN, t-ads.xiaohongshu.com, REJECT, extended-matching, pre-matching
 DOMAIN, t-dsp.pinduoduo.com, REJECT, extended-matching, pre-matching
@@ -521,6 +524,7 @@ DOMAIN, tosv.byted.org, REJECT, extended-matching, pre-matching
 DOMAIN, toutiao-frontier.snssdk.com, REJECT, extended-matching, pre-matching
 DOMAIN, tp2p.kg.qq.com, REJECT, extended-matching, pre-matching
 DOMAIN, tpstelemetry.tencent.com, REJECT, extended-matching, pre-matching
+DOMAIN, trace.rtbasia.com, REJECT, extended-matching, pre-matching
 DOMAIN, track.58.com, REJECT, extended-matching, pre-matching
 DOMAIN, track.tiara.daum.net, REJECT, extended-matching, pre-matching
 DOMAIN, track.tiara.kakao.com, REJECT, extended-matching, pre-matching
@@ -562,6 +566,7 @@ DOMAIN, ynuf.aliapp.org, REJECT, extended-matching, pre-matching
 DOMAIN, youku-acs.m.taobao.com, REJECT, extended-matching, pre-matching
 DOMAIN, yt-adp.nosdn.127.net, REJECT, extended-matching, pre-matching
 DOMAIN, yt-adp.ws.126.net, REJECT, extended-matching, pre-matching
+DOMAIN, zconfig.elemecdn.com, REJECT, extended-matching, pre-matching
 DOMAIN, zlink.ugsdk.cn, REJECT, extended-matching, pre-matching
 DOMAIN, zxid-m.mobileservice.cn, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, 10086.cn.baidu.cdn.yiwk.com, REJECT, extended-matching, pre-matching
@@ -573,6 +578,7 @@ DOMAIN-SUFFIX, 33.autohome.com.cn, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, 360baidus.com, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, 3rd.t.sohu.com, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, 4dvertible.com, REJECT, extended-matching, pre-matching
+DOMAIN-SUFFIX, 58iclick.com, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, 888.tv.sohu.com, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, a-dxk.play.api.3g.youku.com, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, a.baidu.com, REJECT, extended-matching, pre-matching
@@ -588,6 +594,7 @@ DOMAIN-SUFFIX, ad.10010.com, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, ad.api.3g.tudou.com, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, ad.api.3g.youku.com, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, ad.api.mobile.youku.com, REJECT, extended-matching, pre-matching
+DOMAIN-SUFFIX, ad.bilibili.com, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, ad.cmvideo.cn, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, ad.e.waimai.sankuai.com, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, ad.gameley.com, REJECT, extended-matching, pre-matching
@@ -603,6 +610,7 @@ DOMAIN-SUFFIX, ad.sohu.com, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, ad.test.ximalaya.com, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, ad.toutiao.com, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, ad.weibo.com, REJECT, extended-matching, pre-matching
+DOMAIN-SUFFIX, ad.xelements.cn, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, ad.ximalaya.com, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, ad.youku.com, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, ad4.sina.com.cn, REJECT, extended-matching, pre-matching
@@ -613,6 +621,7 @@ DOMAIN-SUFFIX, adbiding.com, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, adbox.sina.com.cn, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, adbs.ximalaya.com, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, adcanvas.com, REJECT, extended-matching, pre-matching
+DOMAIN-SUFFIX, adcommon.bilibili.com, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, adimg.uve.weibo.com, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, adimg.vue.weibo.com, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, adiu.amap.com, REJECT, extended-matching, pre-matching
@@ -678,6 +687,7 @@ DOMAIN-SUFFIX, advp.apple.com, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, adwangmai.com, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, adweb.test.ximalaya.com, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, adweb.ximalaya.com, REJECT, extended-matching, pre-matching
+DOMAIN-SUFFIX, adxvip.com, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, aecpm.alicdn.com, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, afp.alicdn.com, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, afp.iqiyi.com, REJECT, extended-matching, pre-matching
@@ -709,6 +719,7 @@ DOMAIN-SUFFIX, app-measurement.com, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, app.ibaiducdn.com, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, appc.baidu.com, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, appier.net, REJECT, extended-matching, pre-matching
+DOMAIN-SUFFIX, applog.uc.cn, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, applogapi.autohome.com.cn, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, applovin.com, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, applvn.com, REJECT, extended-matching, pre-matching
@@ -775,16 +786,13 @@ DOMAIN-SUFFIX, clkservice.union.youdao.com, REJECT, extended-matching, pre-match
 DOMAIN-SUFFIX, clkservice.youdao.com, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, clkservice2.dict.youdao.com, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, cloudpush.iqiyi.com, REJECT, extended-matching, pre-matching
-DOMAIN-SUFFIX, cm.ad.bilibili.com, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, cm.ad.gifshow.com, REJECT, extended-matching, pre-matching
-DOMAIN-SUFFIX, cm.adcommon.bilibili.com, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, cm.baidu.com, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, cm.downloader.commercial.kuaishou.com, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, cm.game.bilibili.com, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, cm.jd.com, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, cm.kwad.com, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, cm.passport.iqiyi.com, REJECT, extended-matching, pre-matching
-DOMAIN-SUFFIX, cm.track.biligame.bilibili.com, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, cmop.mgtv.com, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, cmx.autohome.com.cn, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, cn-shanghai.nlb.aliyuncs.com, REJECT, extended-matching, pre-matching
@@ -823,6 +831,7 @@ DOMAIN-SUFFIX, d9.sina.com.cn, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, da.mgtv.com, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, das.api.youku.com, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, das.mobile.youku.com, REJECT, extended-matching, pre-matching
+DOMAIN-SUFFIX, datads.cn, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, datax.baidu.com, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, dcads.sina.com.cn, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, dcloud.net.cn, REJECT, extended-matching, pre-matching
@@ -953,6 +962,7 @@ DOMAIN-SUFFIX, iebar.baidu.com, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, ifacelog.iqiyi.com, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, iflyad.bj.openstorage.cn, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, igexin.com, REJECT, extended-matching, pre-matching
+DOMAIN-SUFFIX, iggrowth.cn, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, ikcode.baidu.com, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, img-x.jd.com, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, imgaliyun.res.mgtv.com, REJECT, extended-matching, pre-matching
@@ -1208,6 +1218,7 @@ DOMAIN-SUFFIX, syndication.twitter.com, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, t.sj.qq.com, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, t7z.cupid.iqiyi.com, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, ta.qq.com, REJECT, extended-matching, pre-matching
+DOMAIN-SUFFIX, tagtic.cn, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, tajs.qq.com, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, tappx.com, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, tb060x.corp.youdao.com, REJECT, extended-matching, pre-matching
@@ -1228,6 +1239,7 @@ DOMAIN-SUFFIX, toolbar.baidu.com, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, tpns.tencent.com, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, tpush.html5.qq.com, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, track.bankcomm.com, REJECT, extended-matching, pre-matching
+DOMAIN-SUFFIX, track.biligame.bilibili.com, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, track.mm.taou.com, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, track.sohu.com, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, track.toutiao.com, REJECT, extended-matching, pre-matching
@@ -1304,6 +1316,7 @@ DOMAIN-SUFFIX, ws.sj.qq.com, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, wup.imtt.qq.com, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, wxsnsdy.tc.qq.com, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, xdcs-collector.ximalaya.com, REJECT, extended-matching, pre-matching
+DOMAIN-SUFFIX, xinstall.top, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, xwpbj.com, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, ydjs.zol.com.cn, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, ydpushserver.youdao.com, REJECT, extended-matching, pre-matching
@@ -1315,10 +1328,12 @@ DOMAIN-SUFFIX, yksdks.com, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, ynuf.alipay.com, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, youxi.kugou.com, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, yuedu.iqiyi.com, REJECT, extended-matching, pre-matching
+DOMAIN-SUFFIX, yunxish.com, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, zemanta.com, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, zhengxiaoliu.top, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, znsv.baidu.com, REJECT, extended-matching, pre-matching
 DOMAIN-SUFFIX, zymo.mps.weibo.com, REJECT, extended-matching, pre-matching
+DOMAIN-SUFFIX, zzspider.com, REJECT, extended-matching, pre-matching
 DOMAIN-KEYWORD, -ad.byteoversea.com, REJECT, extended-matching, pre-matching
 DOMAIN-KEYWORD, -adsystem.com, REJECT, extended-matching, pre-matching
 DOMAIN-KEYWORD, -analytics.bytescm.com, REJECT, extended-matching, pre-matching
@@ -1332,6 +1347,7 @@ DOMAIN-KEYWORD, a3.bytecdn.cn, REJECT, extended-matching, pre-matching
 DOMAIN-KEYWORD, a3.pstatp.com, REJECT, extended-matching, pre-matching
 DOMAIN-KEYWORD, ad-sign.byteimg.com, REJECT, extended-matching, pre-matching
 DOMAIN-KEYWORD, adproxy.autohome.com, REJECT, extended-matching, pre-matching
+DOMAIN-KEYWORD, ads-splash-i, REJECT, extended-matching, pre-matching
 DOMAIN-KEYWORD, ads.amap.com, REJECT, extended-matching, pre-matching
 DOMAIN-KEYWORD, ads.g.doubleclick, REJECT, extended-matching, pre-matching
 DOMAIN-KEYWORD, ads.microsoft.com, REJECT, extended-matching, pre-matching
@@ -1360,6 +1376,7 @@ DOMAIN-KEYWORD, logs.amap.com, REJECT, extended-matching, pre-matching
 DOMAIN-KEYWORD, logwebs.kugou.com, REJECT, extended-matching, pre-matching
 DOMAIN-KEYWORD, mapi.m.jd.com, REJECT, extended-matching, pre-matching
 DOMAIN-KEYWORD, medicine.lanjiyin.com.cn, REJECT, extended-matching, pre-matching
+DOMAIN-KEYWORD, mob.cib.com.cn, REJECT, extended-matching, pre-matching
 DOMAIN-KEYWORD, mpos-pic.helipay.com, REJECT, extended-matching, pre-matching
 DOMAIN-KEYWORD, nbcollect.kugou.com, REJECT, extended-matching, pre-matching
 DOMAIN-KEYWORD, nbcollectretry.kugou.com, REJECT, extended-matching, pre-matching
@@ -1371,6 +1388,7 @@ DOMAIN-KEYWORD, pangolin.snssdk.com, REJECT, extended-matching, pre-matching
 DOMAIN-KEYWORD, pgdt.gtimg.c, REJECT, extended-matching, pre-matching
 DOMAIN-KEYWORD, pglstatp-toutiao, REJECT, extended-matching, pre-matching
 DOMAIN-KEYWORD, push.m.youku.com, REJECT, extended-matching, pre-matching
+DOMAIN-KEYWORD, remad.qm989.com, REJECT, extended-matching, pre-matching
 DOMAIN-KEYWORD, report.meituan, REJECT, extended-matching, pre-matching
 DOMAIN-KEYWORD, s1.pstatp.com, REJECT, extended-matching, pre-matching
 DOMAIN-KEYWORD, s2.pstatp.com, REJECT, extended-matching, pre-matching
@@ -1390,7 +1408,6 @@ DOMAIN-KEYWORD, wan.sogou.com, REJECT, extended-matching, pre-matching
 
 [URL Rewrite]
 ^https?:\/\/m\.ctrip\.com\/restapi\/.*\/incrQueryTrans - reject
-^https?:\/\/iphone\.ac\.qq\.com\/.*\/Support\/(?>getSystemConf|bootScreen) - reject
 ^https?:\/\/.+\.pstatp\.com\/(obj|img)\/ad - reject
 ^https?:\/\/api\.17kjs\.com\/meta\/ads_targets - reject
 ^https?:\/\/api\.wallstcn\.com\/apiv\d\/advertising\/ - reject
@@ -1407,6 +1424,7 @@ DOMAIN-KEYWORD, wan.sogou.com, REJECT, extended-matching, pre-matching
 ^https?:\/\/api\.xueqiu\.com\/livestream\/structure\/live\/hotCard - reject
 ^https?:\/\/aiqicha\.baidu\.com\/app\/getExpertVideoAjax - reject
 ^https?:\/\/.+\.byteimg\.com\/web\.business\.image - reject
+^https?:\/\/api-hyper\.walmartmobile\.cn\/search\/ad\/all - reject
 ^https?:\/\/api\d?\.futunn\.com\/ad - reject
 ^https?:\/\/.*\.xima.*\.com\/hotWord - reject
 ^https?:\/\/e\.jparking\.cn\/abTest-gateway\/abTest-api - reject
@@ -1433,9 +1451,9 @@ DOMAIN-KEYWORD, wan.sogou.com, REJECT, extended-matching, pre-matching
 ^https?:\/\/pan\.baidu\.com\/pmall\/order\/privilege\/info - reject
 ^https?:\/\/api\.gotokeep\.com\/search\/v\d\/hotCourse\/list - reject
 ^https?:\/\/hcz-member\.pingan\.com\.cn\/micro-api\/homepage\/do\/app\/popbox\/getTopPopBox - reject
+^https?:\/\/hweb-manager\.huazhu\.com\/start\/getAppStartPage - reject
 ^https?:\/\/.*mangaapi\.manhuaren\.\w{2,4}\/v\d\/public\/(?>getStartUpMessage|getStartPageAds|getShelfActivity) - reject
 ^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.alimama\.etao\.config\.query\/.+?etao_advertise - reject
-^https?:\/\/appgw\.ddpai\.com.*\/ad\/list.* - reject
 ^https?:\/\/static(-main)?\.frdic\.com\/bg\/startpage - reject
 ^https?:\/\/xc\.ccblife\.ccb\.com\/p1ccbl\/service\/goods-service\/txCtrl\?txcode=A3341Z020 - reject
 ^https?:\/\/b-api\.ins\.miaopai\.com\/\d\/ad/ - reject
@@ -1448,16 +1466,17 @@ DOMAIN-KEYWORD, wan.sogou.com, REJECT, extended-matching, pre-matching
 ^https?:\/\/api\.douban\.com\/b.*\/common_ads\? - reject
 ^https?:\/\/pan-api\.bitqiu\.com\/activity\/getPromoteGuide - reject
 ^https?:\/\/web\.chelaile\.net\.cn\/api\/adpub - reject
-^https?:\/\/intellicc\.\w+\.cmbchina\.com\/Edge\/api\/mlife\.intelli\.adrender\.api\.AdWork - reject
 ^https?:\/\/awp-assets\.meituan\.net\/hfe\/fep\/\w+\.json - reject
 ^https?:\/\/api\.izuiyou\.com\/ad\/ - reject
 ^https?:\/\/api-one-wscn\.awtmt\.com\/apiv\d\/advertising\/ - reject
 ^https?:\/\/api\.qbb6\.com\/baby\/relative\/visited - reject
+^https?:\/\/(?>download1|mobs\.dl)\.bankcomm\.com\/mobs6-inner\/offline\/static\/releaseConf - reject
 ^https?:\/\/pic\d\.chelaile\.net\.cn\/adv\/ - reject
 ^https?:\/\/gab\.122\.gov\.cn\/eapp\/m\/sysquery\/adver - reject
 ^https?:\/\/app\.flymodem\.com\.cn\/Appapi\/Public\/welecome - reject
 ^https?:\/\/fc-video\.cdn\.bcebos\.com - reject
 ^https?:\/\/go\.babytree\.com\/go_tool\/api\/feeding_record\/get_home_banner_info - reject
+^https?:\/\/online\.sptcc\.com(:\d+)?\/handapp_app\/(?>ActivityGetServlet|queryWebUrlConfig) - reject
 ^https?:\/\/api\.xbxxhz\.com\/big_data\/v\d\/home_pages - reject
 ^https?:\/\/open\.fitdays\.cn\/uploads\/ad\/ - reject
 ^https?:\/\/cupid\.51job(app)?\.com\/open\/index\/recommend-infos - reject
@@ -1484,6 +1503,7 @@ DOMAIN-KEYWORD, wan.sogou.com, REJECT, extended-matching, pre-matching
 ^https?:\/\/sports3\.gtimg\.com\/community\/20cf93884470434eaf38b2e77ab7796a\.png - reject
 ^https?:\/\/api\.futunn\.com\/v\d\/config\/promote-config - reject
 ^https?:\/\/api\.gotokeep\.com\/op-engine-webapp\/v\d\/ad - reject
+^https?:\/\/edith\.xiaohongshu\.com\/api\/sns\/v\d+\/guide\/home_guide - reject
 ^https?:\/\/dispatcher\.camera360\.com\/api\/v\d\/list$ - reject
 ^https?:\/\/x\.seeyouyima\.com\/adx\/staticstics\? - reject
 ^https?:\/\/app\.wy\.guahao\.com\/json\/white\/dayquestion\/getpopad - reject
@@ -1508,6 +1528,8 @@ DOMAIN-KEYWORD, wan.sogou.com, REJECT, extended-matching, pre-matching
 ^https?:\/\/(cl-)?gateway\.tuhu\.cn(\/cl)?\/ext-website-cl-beauty-api\/channelPage\/v\d\/channelPageCouponPromptComponent - reject
 ^https?:\/\/(gw|heic)\.alicdn\.com\/mt\/ - reject
 ^https?:\/\/crs-event\.line\.me\/v\d\/imp - reject
+^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.trip\.traffic\.ai\.chat\.init - reject
+^https?:\/\/gaia\.ch\.com\/ECProduct\/homePageRevision\/(?>queryRecommend|findAll)Info - reject
 ^https?:\/\/mage(v\d)?\.if\.qidian\.com\/argus\/api\/v\d\/bookshelf\/get(?>ad|TopOperation) - reject
 ^https?:\/\/apis\.lifeweek\.com\.cn\/api\/baseConfig\/getIosNewConfig - reject
 ^https?:\/\/snailsleep\.net\/snail\/v\d\/screen\/qn\/get\? - reject
@@ -1532,6 +1554,7 @@ DOMAIN-KEYWORD, wan.sogou.com, REJECT, extended-matching, pre-matching
 ^https?:\/\/ios\.sspai\.com\/api\/v\d\/recommend\/page\/get\?ad\.*ios_home_modal - reject
 ^https?:\/\/qadx\.qinlinad\.com\/ad\/ - reject
 ^https?:\/\/mobile\.cmbchina\.com\/icornucopia\/accompany\/slot - reject
+^https?:\/\/api-cfg\.wtzw\.com\/v\d\/(?>splash|adv) - reject
 ^https?:\/\/api\.jiahui\.com\/app-rest\/app\/notice\/getAppNotice - reject
 ^https?:\/\/api\.jxedt\.com\/ad\/ - reject
 ^https?:\/\/gw-passenger\.01zhuanche\.com\/gw-passenger\/zhuanche-passenger-token\/leachtoken\/webservice\/homepage\/queryADs - reject
@@ -1539,12 +1562,13 @@ DOMAIN-KEYWORD, wan.sogou.com, REJECT, extended-matching, pre-matching
 ^https?:\/\/cupid\.51job(app)?\.com\/launch-hub\/open\/noauth\/popUp - reject
 ^https?:\/\/.*\/yyting\/advertclient\/ClientAdvertList.action - reject
 ^https?:\/\/gateway\.36kr\.com\/api\/adx\/ad\/show - reject
+^https?:\/\/\w+\.xiaohongshu\.com\/api\/sns\/v\d+(\/tag)?\/ads - reject
 ^https?:\/\/wx\.17u\.cn\/xcxhomeapi\/((aggregator\/index)|(home\/(?>screen|banner|converge)))$ - reject
 ^https?:\/\/kad\.gotokeep\.com\/op-engine-webapp\/v\d\/ad - reject
 ^https?:\/\/.+\.pstatp\.com\/(obj|img)\/web\.business\.image\/.+ - reject
-^https?:\/\/online\.sptcc\.com:\d+\/handapp_zx\/rss_info - reject
 ^https?:\/\/mapi\.appvipshop\.com\/vips-mobile\/rest\/iosAdInfo\/report - reject
 ^https?:\/\/api\.xueqiu\.com\/lightsnow\/optional\/banner\/query - reject
+^https?:\/\/online\.sptcc\.com(:\d+)?\/handapp_zx\/rss_info - reject
 ^https?:\/\/t-dsp\.pinduoduo\.com\/dspcb\/i\/mrk_union - reject
 ^https?:\/\/.*\.boohee\.(?>cn|com).*(?>notification_template|advertisements|share_contents|app_square|plugins|notifications|start_up_with_ad|float_ad|data_file_entrance) - reject
 ^https?:\/\/www\.dpfile\.com\/picasso\/picasso-qa\/src\/AnswerList\/AnswerList-bundle - reject
@@ -1579,6 +1603,7 @@ DOMAIN-KEYWORD, wan.sogou.com, REJECT, extended-matching, pre-matching
 ^https?:\/\/.+\.shuqireader\.com\/sapi\/.+ - reject
 ^https?:\/\/business\.msstatic\.com\/advertiser\/material - reject
 ^https?:\/\/res\.mi\.baidu\.com\/imeres\/ime-res\/advertisement\/files\/.+\.jpg - reject
+^https?:\/\/slugger\.qunar\.com\/slugger-proxy\?qrt=content_api_common_feed_open_postList - reject
 ^https?:\/\/www\.zhihu\.com\/api\/v\d\/mcn\/v\d\/linkcards\? - reject
 ^https?:\/\/p\.meituan\.com\/api\/privacy\/config - reject
 ^https?:\/\/api\.zhihu\.com\/unlimited\/go\/my_card - reject
@@ -1587,7 +1612,6 @@ DOMAIN-KEYWORD, wan.sogou.com, REJECT, extended-matching, pre-matching
 ^https?:\/\/wanciwangdata\.oss-cn-\w+\.aliyuncs\.com\/startup\/resource\/content - reject
 ^https?:\/\/sch\.line\.me\/api\/v\d\/ads$ - reject
 ^https?:\/\/fmapp\.chinafamilymart\.com\.cn\/api\/app\/biz\/base\/appversion\/latest - reject
-^https?:\/\/static\.95508\.com\/mmg\/images\/ads\/(?!(2024031|20241205)) - reject
 ^https?:\/\/home\.mi\.com\/cgi-op\/api\/v\d\/recommendation - reject
 ^https?:\/\/ya-sdn\.ysepay\.com\/ma_gate\/version\/updateAppVersion - reject
 ^https?:\/\/xxyx-client-api\.xiaoxiaoyouxuan\.com\/client\/urban\/activity\/index\/data - reject
@@ -1601,9 +1625,9 @@ DOMAIN-KEYWORD, wan.sogou.com, REJECT, extended-matching, pre-matching
 ^https?:\/\/huichuan\.sm\.cn\/nativead - reject
 ^https?:\/\/sdkapp\.uve\.weibo\.com\/interface\/sdk\/(get-lbs-cell-info\.php|sdkconfig\.php) - reject
 ^https?:\/\/(?>csc|osg)-service\.sgcc\.com\.cn:\d+\/emss-pfa-appset-front\/appForceUpdate - reject
-^https?:\/\/hoapp\.juneyaoair\.com\/data\/index\/(?>queryPopUpWinPic|getLoadPic|getRecommendProduct|creditCardAd) - reject
 ^https?:\/\/dsp\.toutiao\.com\/api\/xunfei\/ads\/ - reject
 ^https?:\/\/dict-mobile\.iciba\.com\/interface\/index\.php\?.+(?>c=ad|collectFeedsAdShowCount|KSFeedsAdCardViewController) - reject
+^https?:\/\/slugger\.qunar\.com\/slugger-proxy\?qrt=home_notice_banner - reject
 ^https?:\/\/app\.58\.com\/api\/home\/(advertising|appadv)\/ - reject
 ^https?:\/\/gslb.*\.xima.*\.com\/ - reject
 ^https?:\/\/top-widgets-api\.xiaozujian\.com\/api\/ad\/config - reject
@@ -1629,6 +1653,7 @@ DOMAIN-KEYWORD, wan.sogou.com, REJECT, extended-matching, pre-matching
 ^https?:\/\/api\.internetofcity\.cn\/api\/resource\/anon\/popups\/(?>getSplashList|getList) - reject
 ^https?:\/\/mapi\.dianping\.com\/mapi\/operating\/(?>indexopsmodules|loadsplashconfig) - reject
 ^https?:\/\/.+\.snssdk.com\/api\/ad\/.+ - reject
+^https?:\/\/intellicc\.\w+\.cmbchina\.com\/Edge\/api\/mlife\.intelli\.adrender\.api\.(?>AdWork|QueryMultipleAds) - reject
 ^https?:\/\/yun\.feidee\.net\/cab-periodic-activity-ws\/terminal\/v\d\/members\/status - reject
 ^https?:\/\/tqt\.weibo\.cn\/overall\/redirect\.php\?r=(?>tqt_sdkad|tqtad) - reject
 ^https?:\/\/gw-passenger\.01zhuanche\.com\/gw-passenger\/zhuanche-passengerController\/notk\/passenger\/recommendADs - reject
@@ -1658,6 +1683,7 @@ DOMAIN-KEYWORD, wan.sogou.com, REJECT, extended-matching, pre-matching
 ^https?:\/\/pages\.trip\.com\/js\/market - reject
 ^https?:\/\/lban\.spdb\.com\.cn\/mspmk-web-component\/getAdvertisementList\.ah - reject
 ^https?:\/\/m\.ctrip\.com\/restapi\/.*\/getTimeZoneServerIpList - reject
+^https?:\/\/\w+\.juneyaoair\.com(\/server)?\/data\/index\/(?>queryPopUpWinPic|getLoadPic|getRecommendProduct|creditCardAd) - reject
 ^https?:\/\/.+\.byteimg.com/tos-cn-i-1yzifmftcy\/(.+)-jpeg\.jpeg - reject
 ^https?:\/\/ossgw\.alicdn\.com\/creatives-assets\/prod\/feupload\/user - reject
 ^https?:\/\/h5\.m\.goofish\.com\/app\/idleFish-F2e\/idlefish-pop - reject
@@ -1680,6 +1706,7 @@ DOMAIN-KEYWORD, wan.sogou.com, REJECT, extended-matching, pre-matching
 ^https?:\/\/capi\.mwee\.cn\/app-api\/V\d{2}\/app\/(?>ad|getstartad) - reject
 ^https?:\/\/stat\.peopleapp\.com\/ - reject
 ^https?:\/\/acs(\.|-)m\.(taobao|freshippo)\.com\/gw\/mtop\.wdk\.hippotown\.tabbar\.info - reject
+^https?:\/\/mobile\.cmbchina\.com\/gexternal - reject
 ^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.damai\.mec\.popup - reject
 ^https?:\/\/img\d+\.360buyimg\.com\/jddjadvertise\/ - reject
 ^https?:\/\/pan\.baidu\.com\/act\/api\/activityentry - reject
@@ -1698,7 +1725,6 @@ DOMAIN-KEYWORD, wan.sogou.com, REJECT, extended-matching, pre-matching
 ^https?:\/\/mage(v\d)?\.if\.qidian\.com\/argus\/api\/v\d\/maintain\/playstrip$ - reject
 ^https?:\/\/.*\.xima.*\.com\/(dog-portal\/checkOld|(child-mobile\/child|aged-mobile\/aged)\/mode\/query) - reject
 ^https?:\/\/obs\.line-scdn\.net\/0hGH\d - reject
-^https?:\/\/online\.sptcc\.com:\d+\/handapp_app\/(?>ActivityGetServlet|queryWebUrlConfig) - reject
 ^https?:\/\/prom\.mobile\.gome\.com\.cn\/mobile\/promotion\/promscms\/\w+\.jsp - reject
 ^https?:\/\/c\.m\.163\.com\/nc\/gl\/ - reject
 ^https?:\/\/api\.wfdata\.club\/v\d\/yesfeng\/(?>infoCenterAd|yesList) - reject
@@ -1744,6 +1770,7 @@ DOMAIN-KEYWORD, wan.sogou.com, REJECT, extended-matching, pre-matching
 ^https?:\/\/api\.jr\.mi\.com\/v\d\/adv - reject
 ^https?:\/\/fmapp\.chinafamilymart\.com\.cn\/api\/app\/market\/start\/ad - reject
 ^https?:\/\/vip\d\.kuwo\.cn\/vip\/v\d\/sysinfo\?op=getRePayAndDoPayBox - reject
+^https?:\/\/api-hyper\.walmartmobile\.cn\/social-web\/app\/upgrade\/get - reject
 ^https?:\/\/g(.*)\.dushu365\.com\/fdtalk-orch\/newcomerzone\/v\d+\/guide - reject
 ^https?:\/\/api\.eudic\.net\/api\/v\d\/appsupport\/StartupConfig - reject
 ^https?:\/\/go\.babytree\.com\/go_pregnancy\/api\/cms_second_tab\/topic_tab_list - reject
@@ -1761,7 +1788,6 @@ DOMAIN-KEYWORD, wan.sogou.com, REJECT, extended-matching, pre-matching
 ^https?:\/\/daoyu\.sdo\.com\/api\/userCommon\/getAppStartAd - reject
 ^https?:\/\/mage(v\d)?\.if\.qidian\.com\/argus\/api\/v\d\/freshman\/bookshelfbtn - reject
 ^https?:\/\/venus\.yhd\.com\/memhome\/launchConfig - reject
-^https?:\/\/download1\.bankcomm\.com\/_cdn\/mobs\/home\/oss\/pub\/file\/file\/public\/config\/pageConfig - reject
 ^https?:\/\/yunmk\.feidee\.net\/cab-market-ws\/market\/v\d\/contents - reject
 ^https?:\/\/.*\.xima.*\.com\/discovery-feed\/focus\/queryF - reject
 ^https?:\/\/push\.it\.10086\.cn\/mc\/receipt\/iosBadge - reject
@@ -1793,6 +1819,7 @@ DOMAIN-KEYWORD, wan.sogou.com, REJECT, extended-matching, pre-matching
 ^https?:\/\/w\.meituan\.net\/v\d\/mss_\w+\/waimai-mach\/\d+\/\d+\/pt-im-(?>guider|coupon-card-stateful) - reject
 ^https?:\/\/mime\.baidu\.com\/v\d\/activity\/advertisement - reject
 ^https?:\/\/spamblocker-api\.zeekstudio\.com\/profile - reject
+^https?:\/\/app\.hnair\.com\/mapp\/webservice\/v1\/common\/news\/list - reject
 ^https?:\/\/gaia\.ch\.com\/ECPromotion\/appFlash - reject
 ^https?:\/\/snailsleep\.net\/snail\/v\d\/adTask\/ - reject
 ^https?:\/\/www\.zhihu\.com\/api\/v\d\/hot_recommendation - reject
@@ -1856,6 +1883,7 @@ DOMAIN-KEYWORD, wan.sogou.com, REJECT, extended-matching, pre-matching
 ^https?:\/\/gaia\.ch\.com\/ECProduct\/popupWindow - reject
 ^https?:\/\/creditcardapp\.bankcomm\.(com|cn)\/mappweb_interaction\/common\/globalNotify - reject
 ^https?:\/\/api\.boohee\.com\/app-interface\/v\d\/ad\/info - reject
+^https?:\/\/(?>download1|mobs\.dl)\.bankcomm\.com\/\w+(\/mobs)?\/home\/oss\/pub\/file\/.*\/page(Version)?Config - reject
 ^https?:\/\/pic\d\.ajkimg\.com\/mat\/\w+\?imageMogr\d\/format\/jpg\/thumbnail\/\d{3}x\d{4}$ - reject
 ^https?:\/\/wapi\.kuwo\.cn\/openapi\/v\d\/user\/freeMode - reject
 ^https?:\/\/cdn\.\w{3}\.chelaileapp\.cn\/(api\/)?adpub - reject
@@ -1956,12 +1984,12 @@ DOMAIN-KEYWORD, wan.sogou.com, REJECT, extended-matching, pre-matching
 ^https?:\/\/mobileapi\.chebada\.com\/publicv\d\/api\/v\d+\/infodeliver\/getmerchantad - reject
 ^https?:\/\/storage\.360buyimg\.com\/app\.m\.jd\.com\/lottie - reject
 ^https?:\/\/app\.dewu\.com\/api\/v\d\/app\/advertisement(?!\/new\/activity\/receiveCoupon) - reject
+^https?:\/\/acs-m\.alijk\.com\/gw\/mtop\.alihealth\.doctor\.llm\.splash - reject
 ^https?:\/\/.*\.xima.*\.com\/collector\/xl\/v\d - reject
 ^https?:\/\/api\.haohaozhu\.cn\/index\.php\/home\/AppInit\/getStartPhoto - reject
 ^https?:\/\/api\.caijingmobile\.com\/(ad|advert)\/ - reject
 ^https?:\/\/w\.line\.me\/adp\/api\/ad\/v\d\/ - reject
 ^https?:\/\/www\.xiaoxiongmeishu\.com\/api\/(home\/v\d\/config\/appInit|s\/v\d\/popup\/createCouponPopup) - reject
-^https?:\/\/download1\.bankcomm\.com\/mobs6-inner\/offline\/static\/releaseConf - reject
 ^https?:\/\/aiqicha\.baidu\.com\/app\/getPopConfigAjax - reject
 ^https?:\/\/catfront\.dianping\.com\/api\/metric\?v=\d&p=rn_gcbu_mrn-joy-poidetail - reject
 ^https?:\/\/182\.92\.244\.70\/d\/json - reject
@@ -1978,7 +2006,6 @@ DOMAIN-KEYWORD, wan.sogou.com, REJECT, extended-matching, pre-matching
 ^https?:\/\/.*\.xmcdn\.com\/\w{8}\/\w{4}-\w{16}\/.+gif$ - reject
 ^https?:\/\/waimai-guide\.ele\.me\/\w+\/mtop\.alsc\.wamai\.store\.detail\.miniapp\.popup - reject
 ^https?:\/\/api\.21jingji\.com\/ad\/ - reject
-^https?:\/\/gaia\.ch\.com\/ECProduct\/homePageRevision\/(queryRecommendInfo|findAllInfo) - reject
 ^https?:\/\/lban\.spdb\.com\.cn\/mspmk-web-component\/getAdvList\.ah$ - reject
 ^https?:\/\/m\.ctrip\.com\/restapi\/.*\/getAdsList - reject
 ^https?:\/\/(mkt-)?gateway\.tuhu\.cn(\/mkt)?\/mkt-scene-marketing-service\/api\/scene\/queryScheme - reject
@@ -1993,7 +2020,6 @@ DOMAIN-KEYWORD, wan.sogou.com, REJECT, extended-matching, pre-matching
 ^https?:\/\/api\.jr\.mi\.com\/jr\/api\/playScreen - reject
 ^https?:\/\/gw\.api\.ddxq\.mobi\/vip-app-service\/vip\/my\/page\/advertising - reject
 ^https?:\/\/staticsns\.cdn\.bcebos\.com\/amis\/.+/banner.png - reject
-^https?:\/\/img\.meituan\.net\/bizad - reject
 
 [Map Local]
 ^https?:\/\/dict\.youdao\.com\/dictusertask\/system data-type=json data="{}" status-code=200
@@ -2010,6 +2036,7 @@ DOMAIN-KEYWORD, wan.sogou.com, REJECT, extended-matching, pre-matching
 ^https?:\/\/recommend-dy\.miguvideo\.com\/recommend-dynamic\/dataSource\/v\d\/recommend\/merge data-type=json data="{}" status-code=200
 ^https?:\/\/ct\.xiaojukeji\.com\/agent\/v\d\/feeds data-type=json data="{}" status-code=200
 ^https?:\/\/cdn\.cmgadx\.com\/sdk\/pool\/\w+\.json data-type=text data="" status-code=200
+^https?:\/\/images\.cib\.com\.cn\/commons\/uploads\/commons\/[a-zA-Z0-9]{32}\.jpg\?ver=20221[1-2]{1} data-type=text data="" status-code=200
 ^https?:\/\/manga\.bilibili\.com\/twirp\/comic\.v\d\.PopUp\/GetAvailablePopUp data-type=json data="{}" status-code=200
 ^https?:\/\/api\.51credit\.com\/app\/popup\/appPopup data-type=json data="{}" status-code=200
 ^https?:\/\/zj\.haier\.net\/api-gw\/shpmResource\/servicePage\/start\/advertising\?approach data-type=text data="" status-code=200
@@ -2035,10 +2062,11 @@ DOMAIN-KEYWORD, wan.sogou.com, REJECT, extended-matching, pre-matching
 ^https?:\/\/display\.wting\.info\/.*.jpeg data-type=text data="" status-code=200
 ^https?:\/\/www\.didapinche\.com\/app\/adstat\/ data-type=text data="" status-code=200
 ^https?:\/\/business\.msstatic\.com\/advertiser data-type=text data="" status-code=200
-^https?:\/\/appmedia\.springairlines\.com\/cmsstatic\/.*\.gif data-type=tiny-gif status-code=200
+^https?:\/\/entry-gateway\.paas\.cmbchina\.com\/ccgateway\/api\/paas-entry\/ai-column data-type=json data="{}" status-code=200
 ^https?:\/\/dualstack-logs\.amap\.com\/ws\/log\/upload\?product data-type=text data="" status-code=200
 ^https?:\/\/t\d{2}\.baidu\.com data-type=tiny-gif status-code=200
 ^https?:\/\/api-mifit(-\w+)?\.zepp\.com\/discovery\/mi\/discovery\/.+?_ad data-type=text data="" status-code=200
+^https?:\/\/entry-gateway\.paas\.cmbchina\.com\/ccgateway\/api\/paas-entry\/recommend data-type=json data="{}" status-code=200
 ^https?:\/\/ih2\.ireader\.com\/zyapi\/bookstore\/ad\/ data-type=text data="" status-code=200
 ^https?:\/\/zj\.haier\.net\/api-gw\/shpmResource\/servicePage\/visualize\/recommend\?dataType data-type=text data="" status-code=200
 ^https?:\/\/waimai-guide\.ele\.me\/\w+\/mtop\.alsc\.eleme\.\w+\.trigger\.respond data-type=json data="{}" status-code=200
@@ -2062,17 +2090,17 @@ DOMAIN-KEYWORD, wan.sogou.com, REJECT, extended-matching, pre-matching
 ^https?:\/\/service\.4gtv\.tv\/4gtv\/Data\/(?>GetAD|ADLog) data-type=text data="" status-code=200
 ^https?:\/\/capis(-\w+)?\.didapinche\.com\/publish\/api\/upgrade data-type=json data="{}" status-code=200
 ^https?:\/\/ucmp\.sf-express\.com\/proxy\/esgcempcore\/memberGoods\/pointMallService\/goodsList data-type=json data="{}" status-code=200
+^https?:\/\/m\.hnair\.com\/cms\/config\/standard\/slider\/slider data-type=json data="{}" status-code=200
 ^https?:\/\/api\.xueqiu\.com\/recommend-proxy\/card\/portfolio_tab_symbol data-type=json data="{}" status-code=200
-^https?:\/\/www\.xiaohongshu\.com\/api\/sns\/v\d+\/(ads\/resource|hey\/\w+\/hey_gallery) data-type=json data="{}" status-code=200
 ^https?:\/\/wallet\.lakala\.com\/m\/a\/lama\/mgt\/activity\/biz\/query\/byMerInfo data-type=json data="{}" status-code=200
 ^https?:\/\/ebk\.17u\.cn\/tctrafficappversionadmin\/api\/getLatestVersionApp data-type=json data="{}" status-code=200
 ^https?:\/\/kano\.guahao\.cn\/.+?\?resize=\d{3}-\d{4} data-type=tiny-gif status-code=200
 ^https?:\/\/vv\.video\.qq\.com\/getvmind\? data-type=text data="" status-code=200
 ^https?:\/\/api\.taptapdada\.com\/startup-logo\/v\d\/combo data-type=json data="{}" status-code=200
 ^https?:\/\/cdn\.jlbank\.com\.cn\/jlstaticresource\/APPSTART data-type=text data="" status-code=200
-^https?:\/\/api-cslp-emt\.amazon\.cn\/gateway\/config\/getUpdatePopupConfig data-type=json data="{}" status-code=200
 ^https?:\/\/m\d\.amap\.com\/ws\/shield\/dsp\/app\/startup\/init\? data-type=json data="{}" status-code=200
-^https?:\/\/image\.spdbccc\.com\.cn\/group\d\/M00\/[A-Z0-9]{2}\/[A-Z0-9]{2}\/.+(?>4038|0571|M511|V-008|g549|b0628|fg817|5w501|Jo341|Z4583|oo845|i4905|MY245|YU472|Y401|w428|s000) data-type=json data="{}" status-code=200
+^https?:\/\/manga\.bilibili\.com\/twirp\/user\.v\d\.Read\/ActInfo data-type=json data="{}" status-code=200
+^https?:\/\/mall\.abchina\.com\.cn\/pips\/EbizccmClientServer\/PIPSPopupAdvertisement data-type=json data="{}" status-code=200
 ^https?:\/\/capi\.douyucdn\.cn\/api\/ios_app\/check_update data-type=tiny-gif status-code=200
 ^https?:\/\/mpaas1\.bosc\.cn(:\d+)?\/loggw data-type=text data="" status-code=200
 ^https?:\/\/gateway\.shouqiev\.com(:\d+)?\/app\/startUp data-type=json data="{}" status-code=200
@@ -2080,6 +2108,7 @@ DOMAIN-KEYWORD, wan.sogou.com, REJECT, extended-matching, pre-matching
 ^https?:\/\/hweb-hotel\.huazhu\.com\/{1,2}home\/(?>queryNewNotice|querySelectHotel|queryHotelBrand|queryMall|huazhuWorld) data-type=text data="" status-code=200
 ^https?:\/\/interface\d?\.music\.163\.com\/w?e?api\/(side-bar\/mini-program\/music-service\/account|delivery\/(?>batch-deliver|deliver)|moment\/tab\/info\/get|yunbei\/account\/entrance\/get) data-type=json data="{}" status-code=200
 ^https?:\/\/syt\.leshuazf\.com\/merchant\/merchant\/getBannerConfig$ data-type=json data="{}" status-code=200
+^https?:\/\/\w+\.juneyaoair\.com(\/server)?\/version data-type=text data="" status-code=200
 ^https?:\/\/us\.l\.qq\.com\/exapp data-type=text data="" status-code=200
 ^https?:\/\/learnywhere\.cn\/api\/activity\/23\/423dsj\/inapp\/bb\/promote data-type=json data="{}" status-code=200
 ^https?:\/\/mmgr\.gtimg\.com\/gjsmall\/qiantu\/upload\/ data-type=tiny-gif status-code=200
@@ -2112,6 +2141,7 @@ DOMAIN-KEYWORD, wan.sogou.com, REJECT, extended-matching, pre-matching
 ^https?:\/\/smart\.789\.image\.mucang\.cn\/advert data-type=tiny-gif status-code=200
 ^https?:\/\/api\.u51\.com\/generic-config-gateway\/api\/v\d\/creditpage-config data-type=file data="https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Data/u51.json"
 ^https?:\/\/interface\d?\.music\.163\.com\/w?e?api\/(?>ad|abtest|store|mlog) data-type=json data="{}" status-code=200
+^https?:\/\/cdns\.chinastock\.com\.cn\/cdn\/omc\/app\/app\/(startup|\w+_pop) data-type=json data="{}" status-code=200
 ^https?:\/\/y\.gtimg\.cn\/music\/common\/upload\/kg_ad data-type=tiny-gif status-code=200
 ^https?:\/\/api\.bwton\.com\/bff\/app\/index\/recommend data-type=json data="{}" status-code=200
 ^https?:\/\/static\.shihuocdn\.cn\/admin\/imgs/202[0-9]{5}\/[a-z0-9]{32}_(513x777|750x1624)\.png data-type=text data="" status-code=200
@@ -2120,6 +2150,7 @@ DOMAIN-KEYWORD, wan.sogou.com, REJECT, extended-matching, pre-matching
 ^https?:\/\/gouche\.ksedt\.com\/config\/popup\/ data-type=json data="{}" status-code=200
 ^https?:\/\/m\.aty\.sohu\.com\/openload? data-type=tiny-gif status-code=200
 ^https?:\/\/p\d\.meituan\.net\/nrpresourcevenus\/\w+\.gif data-type=tiny-gif status-code=200
+^https?:\/\/api-cfg\.wtzw\.com\/v\d\/operation\/index\?ad_personal_switch data-type=json data="{}" status-code=200
 ^https?:\/\/cn-app\.narwaltech\.com\/operate\/cactivity\/listByResourceIds\?resourceIds=user_center_banner data-type=json data="{}" status-code=200
 ^https?:\/\/operationapi\.fosunhanig\.com\/ad\/v\d\/(?>PopupAdList|ScreenAdList|BannerList) data-type=text data="" status-code=200
 ^https?:\/\/cheyouquan\.kakamobi\.com\/api\/open\/group\/recommend-subscribe-tag data-type=json data="{}" status-code=200
@@ -2132,6 +2163,7 @@ DOMAIN-KEYWORD, wan.sogou.com, REJECT, extended-matching, pre-matching
 ^https?:\/\/app\.58\.com\/api\/home\/invite\/popupAdv data-type=text data="" status-code=200
 ^https?:\/\/api\.zhihu\.com\/root\/window data-type=json data="{}" status-code=200
 ^https?:\/\/cdn\.api\.fotoable\.com\/Advertise\/ data-type=text data="" status-code=200
+^https?:\/\/(?>download1|mobs\.dl)\.bankcomm\.com\/chngweb\/CHNRCSP\/media data-type=text data="" status-code=200
 ^https?:\/\/bd-api\.kuwo\.cn\/api\/.*popup data-type=json data="{}" status-code=200
 ^https?:\/\/acs(\.|-)m\.(taobao|freshippo)\.com\/gw\/mtop\.wdk\.crm\.platform\.ma\.recommend data-type=json data="{}" status-code=200
 ^https?:\/\/www\.icourse163\.org\/.*?(Advertisement) data-type=tiny-gif status-code=200
@@ -2141,6 +2173,7 @@ DOMAIN-KEYWORD, wan.sogou.com, REJECT, extended-matching, pre-matching
 ^https?:\/\/webcdn\.m\.qq\.com\/qiantu\/upload\/202[0-9]{5}\/.*.(?>jpg|png) data-type=text data="" status-code=200
 ^https?:\/\/ztoread\.ziroom\.com\/foka-card-api\/popup\/v\d\/get data-type=json data="{}" status-code=200
 ^https?:\/\/entities\.caixin\.com\/api\/public\/push\/appIndex\?target=index data-type=json data="{}" status-code=200
+^https?:\/\/(?>api-cslp-emt|api\.globalstore)\.amazon\.cn\/gateway\/config\/getUpdatePopupConfig data-type=json data="{}" status-code=200
 ^https?:\/\/app\.yinxiang\.com\/ads\/ data-type=text data="" status-code=200
 ^https?:\/\/mps\.95508\.com\/mps\/club\/cardPortals\/adv\/\d{25}\.(?>png|jpg) data-type=tiny-gif status-code=200
 ^https?:\/\/api\.boohee\.com\/app-interface\/v\d\/search\/search\? data-type=json data="{}" status-code=200
@@ -2169,8 +2202,8 @@ DOMAIN-KEYWORD, wan.sogou.com, REJECT, extended-matching, pre-matching
 ^https?:\/\/j1\.pupuapi\.com\/client\/marketing\/advertisement\/ data-type=json data="{}" status-code=200
 ^https?:\/\/hweb-manager\.huazhu\.com\/bundle\/upgrade\/check data-type=json data="{}" status-code=200
 ^https?:\/\/api\.sodalife\.xyz\/v\d\/posters\?location=SODA_APP%3AHOME%3ACENTER data-type=json data="{}" status-code=200
-^https?:\/\/api-cslp-emt\.amazon\.cn\/gateway\/content\/widget\/(?>popup|floatingWindow) data-type=json data="{}" status-code=200
 ^https?:\/\/client-api-v\d\.oray\.com\/materials\/(?>SLCC_IOS_STARTUP|SLCC_IOS_DEVICE|SUNLOGIN_CLIENT_IOS_PROMOTION) data-type=json data="{}" status-code=200
+^https?:\/\/appkefu\.189\.cn(:\d+)?\/query\/myWallet\/ data-type=json data="{}" status-code=200
 ^https?:\/\/api\.weibo\.cn\/2\/video\/redpacket\? data-type=json data="{}" status-code=200
 ^https?:\/\/app-api\.niu\.com\/v\d\/advertisement data-type=text data="" status-code=200
 ^https?:\/\/dict\.youdao\.com\/course\/tab\/translateTab data-type=json data="{}" status-code=200
@@ -2184,9 +2217,9 @@ DOMAIN-KEYWORD, wan.sogou.com, REJECT, extended-matching, pre-matching
 ^https?:\/\/facade-api\.black-unique\.com\/advertise\/v\d\/get\?.* data-type=json data="{}" status-code=200
 ^https?:\/\/bgw\.xinyue\.qq\.com\/xyapi\.PageService\/GetIndexPopFlash data-type=text data="" status-code=200
 ^https?:\/\/ztoread\.ziroom\.com\/ymerApi\/v\d\/index\/open data-type=json data="{}" status-code=200
+^https?:\/\/www\.thaiairways\.com\/bin\/banner\/notification data-type=json data="{}" status-code=200
 ^https?:\/\/gateway(retry)?\.kugou\.com\/r\/v\d\/general\/putin\/midad data-type=json data="{}" status-code=200
 ^https?:\/\/api\.yonghuivip\.com\/web\/shensuan\/ad\/getAd data-type=text data="" status-code=200
-^https?:\/\/mall\.abchina\.com\.cn\/pips\/EbizccmClientServer\/PIPSPopupAdvertisement data-type=json data="{}" status-code=200
 ^https?:\/\/zone\.guiderank-app\.com\/guiderank-web\/app\/specialSale\/pageRecommendedItems data-type=json data="{}" status-code=200
 ^https?:\/\/bd-api\.kuwo\.cn\/api\/service\/finds\/module data-type=json data="{}" status-code=200
 ^https?:\/\/api\.u51\.com\/liabilitygateway\/api\/v\d\/homepage\/liabilityline data-type=json data="{}" status-code=200
@@ -2272,6 +2305,7 @@ DOMAIN-KEYWORD, wan.sogou.com, REJECT, extended-matching, pre-matching
 ^https?:\/\/www\.flyert(rip)?\.com(\.cn)?\/.*\.php\?module=advis data-type=json data="{}" status-code=200
 ^https?:\/\/(?>gae2-spclient|guc3-spclient|spclient\.wg)\.spotify\.com(:443)?\/pendragon\/ data-type=json data="{}" status-code=200
 ^https?:\/\/restapi\.iyunmai\.com\/behaviour\/ios\/recommend data-type=json data="{}" status-code=200
+^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.damai\.wireless\.home\.(?>welcome|float) data-type=text data="" status-code=200
 ^https?:\/\/interactivecc\.\w+\.cmbchina\.com\/Edge\/api\/atpcore\.api\.AccompanyingServiceControllerApi\/queryAccompanyingServiceUserConfForApp data-type=json data="{}" status-code=200
 ^https?:\/\/res\.kfc\.com\.cn\/CRM\/kfcad\/apphome data-type=text data="" status-code=200
 ^https?:\/\/(bdsp-x|dsp-x)\.jd\.com\/adx\/ data-type=text data="" status-code=200
@@ -2283,7 +2317,6 @@ DOMAIN-KEYWORD, wan.sogou.com, REJECT, extended-matching, pre-matching
 ^https?:\/\/api\.qbb6\.com\/commons\/testflight\/check\/update data-type=json data="{}" status-code=200
 ^https?:\/\/www\.iyingdi\.cn\/ad data-type=text data="" status-code=200
 ^https?:\/\/www\.upwork\.com\/api\/v\d\/client-app-config\/platform\/ios\/app\/freelancer\/version data-type=json data="{}" status-code=200
-^https?:\/\/hoapp\.juneyaoair\.com\/version data-type=text data="" status-code=200
 ^https?:\/\/jdread-api\.jd\.com\/jdread\/api\/popup data-type=text data="" status-code=200
 ^https?:\/\/img\.meituan\.net\/groceryimages\/\w+\.gif data-type=tiny-gif status-code=200
 ^https?:\/\/(?>csc|osg)-service\.sgcc\.com\.cn:\d+\/emss-pfa-homepage-front\/member data-type=json data="{}" status-code=200
@@ -2309,7 +2342,6 @@ DOMAIN-KEYWORD, wan.sogou.com, REJECT, extended-matching, pre-matching
 ^https?:\/\/homefront\.qunar\.com\/front\/splash\/ad data-type=json data="{}" status-code=200
 ^https?:\/\/tianqi\.2345\.com\/api\/content\/getContentFeeds data-type=json data="{}" status-code=200
 ^https?:\/\/helper\.2bulu\.com\/get(?>Version|AgreementUpdate)Info data-type=json data="{}" status-code=200
-^https?:\/\/api-cslp-emt\.amazon\.cn\/gateway\/recommend data-type=json data="{}" status-code=200
 ^https?:\/\/dss0\.bdstatic\.com\/-0U0bnSm1A5BphGlnYG\/ data-type=text data="" status-code=200
 ^https?:\/\/api\.xueqiu\.com\/snowpard\/launch_strategy\/query data-type=json data="{}" status-code=200
 ^https?:\/\/shcss\.suning\.com\/shcss-web\/api\/appImage\/queryAppImage data-type=text data="" status-code=200
@@ -2327,6 +2359,7 @@ DOMAIN-KEYWORD, wan.sogou.com, REJECT, extended-matching, pre-matching
 ^https?:\/\/m\.pvp\.xoyo\.com\/conf\/server-mapping data-type=json data="{}" status-code=200
 ^https?:\/\/api\.k\.sohu\.com\/api\/news\/adsense data-type=text data="" status-code=200
 ^https?:\/\/mada-travel\.17u\.cn\/mdapi\/config\/mine data-type=json data="{}" status-code=200
+^https?:\/\/wap\.cgbchina\.com\.cn\/mdpNativeApi\/cawp\/h5-wealth-app\/noSessionServlet\/cawp\/base\/getPersonalizedRecommendations data-type=json data="{}" status-code=200
 ^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.trip\.activity\.querytmsresources data-type=json data="{}" status-code=200
 ^https?:\/\/qde\.qunar\.com\/preload data-type=text data="" status-code=200
 ^https?:\/\/order-app-api\.lbdj\.com\/lbdj\/apporder\/ad\/ data-type=json data="{}" status-code=200
@@ -2349,6 +2382,7 @@ DOMAIN-KEYWORD, wan.sogou.com, REJECT, extended-matching, pre-matching
 ^https?:\/\/mobile-api2011\.elong\.com\/adgateway\/newad\/list data-type=json data="{}" status-code=200
 ^https?:\/\/app\.95598pay\.com\/debapi\/adsite\/ data-type=text data="" status-code=200
 ^https?:\/\/foodie-api\.yiruikecorp\.com\/v\d\/(banner|notice)\/overview data-type=text data="" status-code=200
+^https?:\/\/\w+\.eastmoney\.com\/busservice\/api\/api\/Config\/GetUpNoticeInfo data-type=json data="{}" status-code=200
 ^https?:\/\/lens\.leoao\.com\/lens\/conduct\/app\/rpc\/v\d\/com\.lefit\.dubbo\.cms\.api\.front\.AdvertiseConfigFrontService\/getAdvertiseConfigNew data-type=json data="{}" status-code=200
 ^https?:\/\/cdn\.kuaidi100\.com\/images\/open\/appads data-type=tiny-gif status-code=200
 ^https?:\/\/static\.95508\.com\/icppweb\/images\/modelMaterial\/(advertising|accurate)\/202\d{5}\/.*.(?>png|jpg) data-type=text data="" status-code=200
@@ -2405,7 +2439,6 @@ DOMAIN-KEYWORD, wan.sogou.com, REJECT, extended-matching, pre-matching
 ^https?:\/\/app\.mixcapp\.com\/mixc\/api\/v\d\/ad data-type=text data="" status-code=200
 ^https?:\/\/op\.ksedt\.com\/jxedtLive\/liveIntroduceResource data-type=json data="{}" status-code=200
 ^https?:\/\/mcmm\.caiyun\.feixin\.10086\.cn:\d+\/mcmm\/api\/(IAdvert|v\d\/getAdverts) data-type=text data="" status-code=200
-^https?:\/\/manga\.bilibili\.com\/twirp\/comic\.v\d\.Comic\/(?>MoreRecommend|(List)?Flash|GetActivityTab|GetOperaterBanner|SearchBanner|AppInit) data-type=text data="" status-code=200
 ^https?:\/\/images\.client\.vip\.xunlei\.com(\/.+)?\/advert\/ data-type=text data="" status-code=200
 ^https?:\/\/mob\.mddcloud\.com\.cn\/adApi\/advert\/(?>first|third)part\/advertList data-type=json data="{}" status-code=200
 ^https?:\/\/iobs\.pingan\.com\.cn\/download\/bweb-per-sf-prd\/bweb data-type=text data="" status-code=200
@@ -2447,9 +2480,9 @@ DOMAIN-KEYWORD, wan.sogou.com, REJECT, extended-matching, pre-matching
 ^https?:\/\/acs(\.|-)m\.(taobao|freshippo)\.com\/gw\/mtop\.wdk\.render\.querysinglepage data-type=text data="" status-code=200
 ^https?:\/\/api\.duitang\.com\/napi\/infra\/settings\/ data-type=json data="{}" status-code=200
 ^https?:\/\/oimage\w\d\.ydstatic\.com\.+adpublish data-type=tiny-gif status-code=200
+^https?:\/\/\w+\.eastmoney\.com\/ads\/ data-type=json data="{}" status-code=200
 ^https?:\/\/(cdn-)?topic\.kkmh\.com\/gamecard\/v\d\/activityText\/getUserActivityTextInfo\?activityTextConfigId data-type=json data="{}" status-code=200
 ^https?:\/\/api\.weibo\.cn\/2\/!\/chaohua\/discovery\/home_bottom\/switch\? data-type=json data="{}" status-code=200
-^https?:\/\/oss\.umetrip\.com\/fs\/advert\/polite data-type=json data="{}" status-code=200
 ^https?:\/\/www\.kuaiduizuoye\.com\/init\/ad\/ data-type=json data="{}" status-code=200
 ^https?:\/\/api\.bilibili\.com\/x\/v2\/dm\/qoe\/show\? data-type=json data="{}" status-code=200
 ^https?:\/\/cdn\.sdb\.com\.cn\/widget\/pb\/pb-plugins-rec-content-list data-type=json data="{}" status-code=200
@@ -2471,7 +2504,6 @@ DOMAIN-KEYWORD, wan.sogou.com, REJECT, extended-matching, pre-matching
 ^https?:\/\/rms\.meituan\.com\/api\/v\d\/rmsmina\/c\/queryWechatAdvertisement data-type=json data="{}" status-code=200
 ^https?:\/\/mbank\.grcbank\.com\/ydyh\/resources\/startpage\/.*.(?>jpg|png) data-type=text data="" status-code=200
 ^https?:\/\/mada-travel\.17u\.cn\/mdapi\/config\/tabAct data-type=json data="{}" status-code=200
-^https?:\/\/mars\.ccc\.cmbchina\.com\/MarsReceiver data-type=json data="{}" status-code=200
 ^https?:\/\/gss0\.bdstatic\.com\/.+?\/static\/wiseindex\/img\/bd_red_packet\.png data-type=tiny-gif status-code=200
 ^https?:\/\/cdn\.sdb\.com\.cn\/app_com\/adversdk data-type=text data="" status-code=200
 ^https?:\/\/3gimg\.qq\.com\/tencentMapTouch\/splash\/ data-type=text data="" status-code=200
@@ -2514,7 +2546,6 @@ DOMAIN-KEYWORD, wan.sogou.com, REJECT, extended-matching, pre-matching
 ^https?:\/\/dsp-impr2\.youdao\.com\/adload data-type=text data="" status-code=200
 ^https?:\/\/zone\.guiderank-app\.com\/guiderank-web\/app\/manualOperationGoods\/pageManualOperationGoods data-type=json data="{}" status-code=200
 ^https?:\/\/webappcfg\.paas\.cmbchina\.com\/v\d\/func\/getmarketconfig data-type=text data="" status-code=200
-^https?:\/\/marscc\.bcs\.cmbchina\.com\/MarsReceiver data-type=json data="{}" status-code=200
 ^https?:\/\/(cdn-)?topic\.kkmh\.com\/gamecard\/v\d\/activityModule\/userSignInInfo\?activitySignInConfigId data-type=json data="{}" status-code=200
 ^https?:\/\/api\.m\.jd\.com\/client\.action\?functionId=(?>searchBoxWord|xview2Config|stationPullService|getWidget|widget|hybrid|jdDiscoveryRedPoint|queryMaterialAdverts|apollo_style|jdaPreDownload|uniformRecommend7) data-type=text data="" status-code=200
 ^https?:\/\/iobs\.pingan\.com\.cn\/download\/icore-aops-base-dmz-prd\/(?>YourSystemName|icore-apps-ad) data-type=text data="" status-code=200
@@ -2533,6 +2564,7 @@ DOMAIN-KEYWORD, wan.sogou.com, REJECT, extended-matching, pre-matching
 ^https?:\/\/swdlcdn\.eastmoney\.com\/app\/adimg\/ data-type=json data="{}" status-code=200
 ^https?:\/\/static.xyzq.cn\/image\/splash\/ data-type=text data="" status-code=200
 ^https?:\/\/stock\.xueqiu\.com\/v\d\/stock\/group\/recommend\/default\/list data-type=json data="{}" status-code=200
+^https?:\/\/appmedia\.springairlines\.com\/cmsstatic\/.*(\.gif|homeAi) data-type=tiny-gif status-code=200
 ^https?:\/\/api\.cloud\.189\.cn\/guns\/(img\/recommendedPosition|getOpenscreenBanners) data-type=json data="{}" status-code=200
 ^https?:\/\/api\.boohee\.com\/shop-interface\/api\/v\d\/home\/index data-type=json data="{}" status-code=200
 ^https?:\/\/haojia\.m\.smzdm\.com\/detail_modul\/other_modul\? data-type=json data="{}" status-code=200
@@ -2545,6 +2577,7 @@ DOMAIN-KEYWORD, wan.sogou.com, REJECT, extended-matching, pre-matching
 ^https?:\/\/api\.51credit\.com\/ks\/a\/list\? data-type=json data="{}" status-code=200
 ^https?:\/\/c\.zhangle\.com\/pic\/mktg\/diversity\/.+\.jpg$ data-type=json data="{}" status-code=200
 ^https?:\/\/d\.socdm\.com\/adsv\/ data-type=json data="{}" status-code=200
+^https?:\/\/(?>api-cslp-emt|api\.globalstore)\.amazon\.cn\/gateway\/recommend data-type=json data="{}" status-code=200
 ^https?:\/\/api\.pinduoduo\.com\/api\/zaire_biz\/chat\/resource\/get_list_data data-type=json data="{}" status-code=200
 ^https?:\/\/p\d\.meituan\.net\/travelcube\/(?!1d4a663|52e9bfc|29a6227|412c4ac|6ee35c4|13bf0bf|ab8692e|6858b1d).+@100w_100h data-type=tiny-gif status-code=200
 ^https?:\/\/(cdn-)?api\.kkmh\.com\/v\d\/checkin\/api\/new_user\/tab_info data-type=json data="{}" status-code=200
@@ -2562,6 +2595,7 @@ DOMAIN-KEYWORD, wan.sogou.com, REJECT, extended-matching, pre-matching
 ^https?:\/\/apiproxy\.zuche\.com\/resource\/cardes\/toufang\/marketing data-type=json data="{}" status-code=200
 ^https?:\/\/pacdn\.m\.stock\.pingan\.com\/images\/ data-type=json data="{}" status-code=200
 ^https?:\/\/api\.zhihu\.com\/search\/preset_words data-type=json data="{}" status-code=200
+^https?:\/\/edith\.xiaohongshu\.com\/api\/sns\/v\d+\/system_service\/splash data-type=json data="{}" status-code=200
 ^https?:\/\/pcmx\.autohome\.com\.cn\/queryCreativeList data-type=json data="{}" status-code=200
 ^https?:\/\/xyst\.yuanfudao\.com\/iphone\/splashesV\d data-type=text data="" status-code=200
 ^https?:\/\/api\.pinduoduo\.com\/api\/caterham\/v\d\/query\/likes data-type=json data="{}" status-code=200
@@ -2589,10 +2623,10 @@ DOMAIN-KEYWORD, wan.sogou.com, REJECT, extended-matching, pre-matching
 ^https?:\/\/hwstore\.kugou\.com\/v\d\/get_store_data data-type=json data="{}" status-code=200
 ^https?:\/\/api\.map\.baidu\.com\/\?qt=verify data-type=json data="{}" status-code=200
 ^https?:\/\/gateway(retry)?\.kugou\.com\/searchnofocus\/v\d\/search_no_focus_word data-type=json data="{}" status-code=200
+^https?:\/\/manga\.bilibili\.com\/twirp\/comic\.v\d\.Comic\/(?>MoreRecommend|(List)?Flash|GetActivityTab|GetOperaterBanner|GetHookBanner|SearchBanner|AppInit) data-type=text data="" status-code=200
 ^https?:\/\/slugger\.qunar\.com\/slugger-proxy\?qrt=p_feedlist_recommend data-type=json data="{}" status-code=200
 ^https?:\/\/gateway\.shouqiev\.com(:\d+)?\/fsda\/app\/(?>bootImage|loadPic|appBannerList) data-type=json data="{}" status-code=200
 ^https?:\/\/www\.banyuetanapp\.com\/byt-api\/ad\/getAdvertList\?adSpaceId=100000002 data-type=text data="" status-code=200
-^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.damai\.wireless\.home\.welcome data-type=text data="" status-code=200
 ^https?:\/\/g\.alicdn\.com\/TBTakeout\/et-store\/(\d+.)*\/weex\/store-brand-popup data-type=json data="{}" status-code=200
 ^https?:\/\/(cdn-)?shop\.kkmh\.com\/mbff\/popup_administration data-type=json data="{}" status-code=200
 ^https?:\/\/qt\.qq\.com\/lua\/mengyou\/get_splash_screen_info data-type=text data="" status-code=200
@@ -2633,6 +2667,7 @@ DOMAIN-KEYWORD, wan.sogou.com, REJECT, extended-matching, pre-matching
 ^https?:\/\/mob\.mddcloud\.com\.cn\/api\/(ad|advert)\/ data-type=text data="" status-code=200
 ^https?:\/\/mobilehotelapi\.elong\.com\/appHotel\/adx\/advert\/getAdvert data-type=json data="{}" status-code=200
 ^https?:\/\/118\.178\.214\.118\/yyting\/advertclient\/ClientAdvertList\.action data-type=tiny-gif status-code=200
+^https?:\/\/edata\.bank\.ecitic\.com\/mobile\/collect\.do data-type=json data="{}" status-code=200
 ^https?:\/\/bd-api\.kuwo\.cn\/api\/service\/global\/config\/vipEnter data-type=json data="{}" status-code=200
 ^https?:\/\/api\.feng\.com\/v\d\/advertisement\/ data-type=text data="" status-code=200
 ^https?:\/\/bla\.gtimg\.com\/qqlive\/\d{6}.+?\.png data-type=tiny-gif status-code=200
@@ -2646,6 +2681,7 @@ DOMAIN-KEYWORD, wan.sogou.com, REJECT, extended-matching, pre-matching
 ^https?:\/\/rtbapi\.douyucdn\.cn\/japi\/sign\/app\/getinfo data-type=json data="{}" status-code=200
 ^https?:\/\/mime\.baidu\.com\/commer\/pocket_api\/enterprise_list data-type=json data="{}" status-code=200
 ^https?:\/\/ci\.xiaohongshu\.com\/system_config\/watermark data-type=tiny-gif status-code=200
+^https?:\/\/mars(cc)?\.\w+\.cmbchina\.com\/MarsReceiver data-type=json data="{}" status-code=200
 ^https?:\/\/szdmobile\.suzhou\.gov\.cn\/thirdapp-center\/appUpdate\/update data-type=json data="{}" status-code=200
 ^https?:\/\/api\.sogaha\.cn\/ssp\/ad\/get\?ip data-type=json data="{}" status-code=200
 ^https?:\/\/promote-trx\.helipay\.com\/promote-business-client\/pos\/appAdvertisement\/appAdvertisementList data-type=text data="" status-code=200
@@ -2659,7 +2695,6 @@ DOMAIN-KEYWORD, wan.sogou.com, REJECT, extended-matching, pre-matching
 ^https?:\/\/m\d\.amap\.com\/ws\/faas\/amap-navigation\/(?>main-page-assets|main-page-location|ridewalk-end-fc) data-type=json data="{}" status-code=200
 ^https?:\/\/api-ac\.liepin\.com\/api\/com\.liepin\.pupa\.discover\.click-tab data-type=json data="{}" status-code=200
 ^https?:\/\/api\.m\.mi\.com\/v\d\/app\/popup_info$ data-type=json data="{}" status-code=200
-^https?:\/\/images\.cib\.com\.cn\/commons\/uploads\/commons\/[a-zA-Z0-9]{32}\.jpg\?ver=20221[1-2]{1} data-type=text data="" status-code=200
 ^https?:\/\/images\.cib\.com\.cn\/commons\/uploads\/commons\/[a-zA-Z0-9]{32}\.jpg\?ver=20230[1-9]{1} data-type=text data="" status-code=200
 ^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.alimusic\.common\.mobileservice\.startinit data-type=json data="{}" status-code=200
 ^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.com\.cainiao\.cnactivitycenter data-type=json data="{}" status-code=200
@@ -2669,6 +2704,7 @@ DOMAIN-KEYWORD, wan.sogou.com, REJECT, extended-matching, pre-matching
 ^https?:\/\/adstatic\.peopleapp\.com\/upload\/AppLoad\/.*.(?>jpg|png) data-type=text data="" status-code=200
 ^https?:\/\/api-sams\.walmartmobile\.cn\/api\/v\d\/sams\/trade\/order\/getOftenBuyGoods data-type=json data="{}" status-code=200
 ^https?:\/\/hmbaby\.simshine\.cn\/admin\/filter\/crowdFunding\/getNewProductData data-type=json data="{}" status-code=200
+^https?:\/\/(?>api-cslp-emt|api\.globalstore)\.amazon\.cn\/gateway\/content\/widget\/(?>popup|floatingWindow) data-type=json data="{}" status-code=200
 ^https?:\/\/api5\.youonbike\.com\/ibike-rest-service\/user\/fun_IBF_GetAdvert data-type=json data="{}" status-code=200
 ^https?:\/\/discuz\.gtimg\.cn\/cloud\/scripts\/discuz_tips data-type=tiny-gif status-code=200
 ^https?:\/\/mobads-pre-config\.cdn\.bcebos\.com\/preload data-type=text data="" status-code=200
@@ -2680,7 +2716,6 @@ DOMAIN-KEYWORD, wan.sogou.com, REJECT, extended-matching, pre-matching
 ^https?:\/\/api\.gameplus\.qq\.com\/community\.OnloadSrv\/GetPreloadScreenInfo data-type=text data="" status-code=200
 ^https?:\/\/api\.qbb6\.com\/baby\/and\/litclass\/list\/get data-type=json data="{}" status-code=200
 ^https?:\/\/api\.sodalife\.xyz\/v\d\/goods data-type=json data="{}" status-code=200
-^https?:\/\/download1\.bankcomm\.com\/chngweb\/CHNRCSP\/media data-type=text data="" status-code=200
 ^https?:\/\/a\.line\.me\/er\/l.*\/v\d\/event\/image data-type=tiny-gif status-code=200
 ^https?:\/\/recite\.perfectlingo\.com\/api\/recite\/content-recommend\/v\d\/get-by-uid data-type=json data="{}" status-code=200
 ^https?:\/\/ams-cdn\.cdtft\.cn\/prod\/tft-ams data-type=json data="{}" status-code=200
@@ -2707,13 +2742,16 @@ DOMAIN-KEYWORD, wan.sogou.com, REJECT, extended-matching, pre-matching
 ^https?:\/\/\w+\.ys7\.com\/v\d\/videoclips\/square\/video\/query data-type=json data="{}" status-code=200
 ^https?:\/\/a\.line\.me\/er\/lads\/v\d\/ei\? data-type=tiny-gif status-code=200
 ^https?:\/\/api\.xiaoyuzhoufm\.com\/v\d\/ai-summary data-type=text data="" status-code=200
+^https?:\/\/api\.bilibili\.com\/pgc\/activity\/deliver data-type=json data="{}" status-code=200
 ^https?:\/\/api\.boohee\.com\/app-interface\/v\d\/record\/record_tool(_pop)?_ad data-type=json data="{}" status-code=200
 ^https?:\/\/djcapp\.game\.qq\.com\/daoju\/igw\/main\/\?_service=welink\.ad\.list&_ret_key=result&site_set data-type=text data="" status-code=200
+^https?:\/\/innovactivity\.eastmoney\.com\/api\/app\/activity\/start data-type=json data="{}" status-code=200
 ^https?:\/\/www\.onstar\.com\.cn\/mssos\/sos\/social\/v\d\/community\/article\/page data-type=json data="{}" status-code=200
 ^https?:\/\/tcmobileapi\.17usoft\.com\/userextend\/member\/myIndex data-type=text data="" status-code=200
 ^https?:\/\/ms\.jr\.jd\.com\/gw\/generic\/app\/(new)?na\/m\/getLaunchImageList data-type=json data="{}" status-code=200
 ^https?:\/\/cdke\.youdao\.com\/course\d\/recommend\/dict\/startup data-type=json data="{}" status-code=200
 ^https?:\/\/www\.linkedin\.com\/voyager\/api\/graphql\?queryId=voyagerAdstracking data-type=json data="{}" status-code=200
+^https?:\/\/app(\w+)?\.ddpai\.com(:\d+)?\/onroad\/api\/v\d\/(?>ad|banner|news)\/list data-type=json data="{}" status-code=200
 ^https?:\/\/apiproxy\.zuche\.com\/resource\/carrctapi\/order\/homeCommonTips data-type=json data="{}" status-code=200
 ^https?:\/\/yyfapi\.huatu\.com\/common\/ad\/resource\/home data-type=json data="{}" status-code=200
 ^https?:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.cainiao\.adx\.flyad\.getad data-type=json data="{}" status-code=200
@@ -2733,6 +2771,7 @@ DOMAIN-KEYWORD, wan.sogou.com, REJECT, extended-matching, pre-matching
 ^https?:\/\/l[0-9]{1}\.51fanli\.net\/app\/images\/splash\/2022\/1[0-2]{1}\/.*.jpg data-type=text data="" status-code=200
 ^https?:\/\/impservice\.dictapp\.youdao\.com\/imp\/request data-type=tiny-gif status-code=200
 ^https?:\/\/(?>csc|osg)-service\.sgcc\.com\.cn:\d+\/emss-pfa-appset-front\/bootpageoutter\/ data-type=json data="{}" status-code=200
+^https?:\/\/www\.xiaohongshu\.com\/api\/sns\/v\d+\/hey\/\w+\/hey_gallery data-type=json data="{}" status-code=200
 ^https?:\/\/v\d\.wufazhuce\.com:\w+\/api\/adpreloadlist data-type=json data="{}" status-code=200
 ^https?:\/\/wcprd\.hilton\.com\.cn\/app-middleware\/graphql\?type=splashAd data-type=text data="" status-code=200
 ^https?:\/\/support\.you\.163\.com\/xhr\/boot\/getBootMedia data-type=text data="" status-code=200
@@ -2797,10 +2836,12 @@ DOMAIN-KEYWORD, wan.sogou.com, REJECT, extended-matching, pre-matching
 ^https?:\/\/h5api\.sginput\.qq\.com\/v\d\/gcenter\/ios\/homepage data-type=json data="{}" status-code=200
 ^https?:\/\/cdn\.poizon\.com\/node-common\/.*.jpg data-type=text data="" status-code=200
 ^https?:\/\/res\.xiaojukeji\.com\/resapi\/activity\/(?>m|xp)get data-type=json data="{}" status-code=200
+^https?:\/\/yummy2web01-edge-dmz\.bcs\.cmbchina\.com\/Edge\/api\/cmscampaign\.api\.HomeActivityClientControllerApi\/activityClientPartake data-type=json data="{}" status-code=200
 ^https?:\/\/appapi\.51job(app)?\.com\/api\/util\/get_version data-type=json data="{}" status-code=200
 ^https?:\/\/hmbaby\.simshine\.cn\/admin\/filter\/advert\/getAdvertLists data-type=json data="{}" status-code=200
 ^https?:\/\/mapi\.appvipshop\.com\/vips-mobile\/rest\/layout\/productList\/eventData\/v data-type=text data="" status-code=200
 ^https?:\/\/mgesq\.api\.mgtv\.com\/v\d\/goods\/guess_you_like data-type=json data="{}" status-code=200
+^https?:\/\/m\.hnair\.com\/cms\/config\/standard\/act\/act data-type=json data="{}" status-code=200
 ^https?:\/\/fastbuyer\.zbj\.com\/configure\/screenAdConfig\/ data-type=text data="" status-code=200
 ^https?:\/\/zj\.haier\.net\/omsappapi\/resource\/v\d\/resBagList$ data-type=text data="" status-code=200
 ^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.com\.cainiao\.cncreditmarket\.hit\.getactivityhit data-type=json data="{}" status-code=200
@@ -2811,11 +2852,11 @@ DOMAIN-KEYWORD, wan.sogou.com, REJECT, extended-matching, pre-matching
 ^https?:\/\/iface2\.iqiyi\.com\/views_pop\/3\.0\/pop_control\? data-type=json data="{}" status-code=200
 ^https?:\/\/zlsdk\.1rtb\.net\/sdk\/req_ad\?sdk_version=\d+\.\d+\.\d+\.\d+&device_os=iOS&accept_ad_type=\d+&app_id=\d+&pid=\d+&sdk_version_code=\d+ data-type=json data="{}" status-code=200
 ^https?:\/\/(g-)?acs\.m\.goofish\.com\/gw\/mtop\.taobao\.wireless\.home\.xianyu(\.my)?\.awesome\.get data-type=json data="{}" status-code=200
+^https?:\/\/manga\.bilibili\.com\/twirp\/user\.v\d\.User\/GetMarketingCenterInfo data-type=json data="{}" status-code=200
 ^https?:\/\/lamb\.lakala\.com\/lamo\/adv\/access\/queryMaterialUrl data-type=json data="{}" status-code=200
 ^https?:\/\/api\.sodalife\.xyz\/v\d\/posters\?location=SODA_APP%3AREWARDS%3ACENTER data-type=json data="{}" status-code=200
 ^https?:\/\/app\.ceair\.com\/itinerary\/home\/trip\/advertisement data-type=json data="{}" status-code=200
 ^https?:\/\/gsp\.gacmotor\.com\/gateway\/app-api\/app\/version\/latestupdate\?flatform=2&innerVersion= data-type=json data="{}" status-code=200
-^https?:\/\/apphw\.ddpai\.com:\d+\/onroad\/api\/v\d\/\w+\/list data-type=json data="{}" status-code=200
 ^https?:\/\/api\.weibo\.cn\/2\/photo\/info\? data-type=json data="{}" status-code=200
 ;^https?:\/\/cdn\.sdb\.com\.cn\/widget\/magic-module-sprite\/four-rectangle-grid data-type=json data="{}" status-code=200
 ^https?:\/\/www\.cmbc\.com\.cn\/m\/image\/banner\/.*.png data-type=text data="" status-code=200
@@ -2835,6 +2876,7 @@ DOMAIN-KEYWORD, wan.sogou.com, REJECT, extended-matching, pre-matching
 ^https?:\/\/api\.qbb6\.com\/timeline\/item\/list\/get data-type=json data="{}" status-code=200
 ^https?:\/\/(?>app\.bilibili\.com|grpc\.biliapi\.net)\/bilibili\.app\.interface\.v\d\.Search\/DefaultWords data-type=json data="{}" status-code=200
 ^https?:\/\/www\.gaoding\.com\/api\/v\d\/oc\/v\d\/delivery-pits\/ios-splash\/modules$ data-type=json data="{}" status-code=200
+^https?:\/\/edith\.xiaohongshu\.com\/api\/nike\/v\d\/update\/check data-type=json data="{}" status-code=200
 ^https?:\/\/saas\.hpplay\.cn\/api\/lebo-desk\/endpoint\/app-resource\/app_home_tips data-type=json data="{}" status-code=200
 ^https?:\/\/mobile-api2011\.elong\.com\/ad(?>v|gateway) data-type=text data="" status-code=200
 ^https?:\/\/api-sams\.walmartmobile\.cn\/api\/v\d\/sams\/channel\/portal\/AdgroupData data-type=json data="{}" status-code=200
@@ -2888,6 +2930,7 @@ http-response-jq ^https?:\/\/api\.charmdeer\.com\/services\/render\/app\/lux\/ut
 http-response ^https?:\/\/manga\.bilibili\.com\/twirp\/comic\.v\d\.Comic\/Recommend data data0
 http-response ^https?:\/\/manga\.bilibili\.com\/twirp\/comic\.v\d\.Comic\/GetBubbles bubbles bubbles0
 http-response ^https?:\/\/ut\.xiaojukeji\.com\/ut\/kappa\/api\/owner\/index banner_items random_body
+http-response-jq ^https?:\/\/dorangesource\.alicdn\.com\/\w+\.json$ '(.mergedNamespaces[] | select(.name == "app_initialize") | .candidates) |= map(select(.match != "app_ver<9.0.13"))'
 http-response-jq ^https?:\/\/oneapp-api\.faw-vw\.com\/content\/(?>customize\/getCustomizePageName|recommend\/getRecommendInfoFlows|activity\/getSquareActivityList|theme\/getThemeList|post\/getPostsByTags|evaluate\/getEvaluateCards)\/v\d\? '. = { returnStatus: "SUCCEED", hasMore: false, data: [] }'
 http-response-jq ^https?:\/\/bd-api\.kuwo\.cn\/api\/service\/resource\/recommend '.data.resourceList[] |= del(.resource)'
 http-response ^https?:\/\/api\.swiftgram\.app\/v0\/settings announcements_data random_body
@@ -2903,6 +2946,7 @@ http-response ^https?:\/\/zone\.guiderank-app\.com\/guiderank-web\/app\/common\/
 http-response ^https?:\/\/waimai-guide\.ele\.me\/\w+\/mtop\.venus\.shopresourceservice\.getshopresource posterList random_body
 http-response ^https?:\/\/app\.zhuanzhuan\.com\/zz\/v\d\/zzinfoshow\/getchoicegoodsinfos infoData random_body
 http-response-jq ^https?:\/\/(?>a|s)\.ajmide\.com\/v\d\/index_tab 'if (.data|type=="array") then (.data = ([.data[] | select(((.tab_id|tostring)=="2") or (.tab_name=="听广播"))] | map(.position="1" | .fixed="1"))) else . end'
+http-response-jq ^https?:\/\/recommend\.10jqka\.com\.cn\/app\/discover\/api\/v\d\/recommend '.data |= map(select(.info.subject != "ad")) | .total = (.data | length)'
 http-response ^https?:\/\/zgrb\.epicc\.com\.cn\/G-HAPP\/headLine\/headLineInit data data0
 http-response-jq ^https?:\/\/bd-api\.kuwo\.cn\/api\/service\/music\/recommendList '.data.musicList[] |= del(.showAd)'
 http-response-jq ^https?:\/\/api\.xiaoyuzhoufm\.com\/v\d\/discovery-feed\/list '.data |= map(select(.type == "DISCOVERY_EPISODE_RECOMMEND" or .type == "EDITOR_PICK"))'
@@ -2910,10 +2954,10 @@ http-response-jq ^https?:\/\/starplucker\.cyapi\.cn\/v\d\/config 'del(.search_su
 http-response ^https?:\/\/beta-api\.crunchyroll\.com\/cms offset_ms":\d+ offset_ms":99999999999999
 http-response-jq ^https?:\/\/oneapp-api\.faw-vw\.com\/content\/collection\/getCollectionList\/v\d\? '. = { returnStatus: "SUCCEED", hasMore: false, data: {} }'
 http-response-jq ^https?:\/\/(?>a|s)\.ajmide\.com\/(?>v\d\/get_(?>radio_station|live_bocai)|index\.php\?r=program(%2F|\/)radio-station-top-list) 'if (.data? and (.data|type=="object") and (.data|has("radioList"))) then (.data={radioList:.data.radioList}) elif (.data? and (.data|type=="object") and (.data|has("img_path"))) then (.data.img_path="" | .data.schema="" | .data.title="" | .data.resource_id="" | .data.topicId=0) elif (.data? and (.data|type=="array")) then (.data=[]) else . end'
-http-response ^https?:\/\/manga\.bilibili\.com\/twirp\/user\.v\d\.Read\/ActInfo "is_show":true "is_show":false
 http-response ^https?:\/\/api\.boohee\.com\/meta-interface\/v\d\/index\/record_index articles random_body
 http-response-jq ^https?:\/\/(?>a|s)\.ajmide\.com\/v\d\/get_(?>search_keywords|search_home|bar_img) 'if (.data? and ((.data|has("hotImg")) or (.data|has("hotKeywords")) or (.data|has("hotPrograms")) or (.data|has("boCaiList")) or (.data|has("adInfo")))) then (del(.data.hotImg) | .data.hotKeywords=[] | .data.hotPrograms=[] | .data.boCaiList=[] | .data.adInfo=[]) elif (.data? and (.data|has("search_bar_banner"))) then del(.data.search_bar_banner) elif (.data? and (.data|has("list"))) then (.data.list=[]) else . end'
 http-response-jq ^https?:\/\/bd-api\.kuwo\.cn\/api\/service\/global\/config\/scene '.data.showShopEntry=false|.data.idolTabShow=true'
+http-response ^https?:\/\/shopping\.juneyaoair\.com\/mobile\/shop\/mobile\/app "index_pop_wap_enable":true "index_pop_wap_enable":false
 http-response ^https?:\/\/(h3\.)?open\.taou\.com\/maimai\/feed\/v\d\/detail_recommend_feeds feeds random_body
 http-response ^https?:\/\/www\.flyert(rip)?\.com(\.cn)?\/.*\.php\?.*module=basicdata&type=forumlist adv adv0
 http-response ^https?:\/\/lcen\.xiaote\.net\/api\/graphql screenSplashAd random-response
@@ -2940,6 +2984,7 @@ didi = type=http-response,pattern=^https?:\/\/common\.diditaxi\.com\.cn\/common\
 youku = type=http-response,pattern=^https?:\/\/acs\.youku\.com\/gw\/mtop\.youku\.columbus\.(gateway\.new\.execute|home\.feed|home\.query|uc\.query|ycp\.query),requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/cntv.859622cb9d.js
 sqkb = type=http-response,pattern=^https?:\/\/api\.17gwx\.com\/v\d\/history\/remind\/listV,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/sqkb.3a1a5d1278.js
 weibo = type=http-response,pattern=^https?:\/\/bootpreload\.uve\.weibo\.com\/v[12]\/ad\/preload,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/weibo.954df42dae.js
+umetrip = type=http-request,pattern=^https?:\/\/\w+\.umetrip\.com(\.cn){0,1}\/gateway\/api\/umetrip\/native,requires-body=0,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/umetrip.d3c37d0abb.js
 dushu365 = type=http-response,pattern=^https?:\/\/g(.*)\.dushu365\.com\/task-orchestration\/taskCenter\/api\/v101\/taskList,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/dushu365.a8b87f280f.js
 dushu365 = type=http-response,pattern=^https?:\/\/g(.*)\.dushu365\.com\/user-orchestration\/user\/api\/v101\/ceiltip,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/dushu365.a8b87f280f.js
 adrive = type=http-response,pattern=^https?:\/\/api\.alipan\.com\/apps\/v\d\/users\/home\/(?>news|widgets),requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/adrive.c0cdfd5c73.js
@@ -2948,7 +2993,6 @@ smzdm = type=http-response,pattern=^https?:\/\/haojia\.m\.smzdm\.com\/detail_mod
 taobao = type=http-response,pattern=^https?:\/\/poplayer\.template\.alibaba\.com\/\w+\.json,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/taobao.8d1706c249.js
 didi = type=http-response,pattern=^https?:\/\/conf\.diditaxi\.com\.cn\/ota\/na\/yuantu\/infoList,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/didi.aa88887921.js
 163news = type=http-response,pattern=^https?:\/\/gw\.m\.163\.com\/nc\/api\/v\d\/search\/hot-word,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/163news.c0d2558a9c.js
-juneyaoair = type=http-response,pattern=^https?:\/\/hoapp\.juneyaoair\.com\/data\/index\/getPictureList,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/juneyaoair.b636d67a31.js
 iqiyi = type=http-response,pattern=^https?:\/\/iface2\.iqiyi\.com\/aggregate\/3\.0\/getMyMenus\?,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/cntv.859622cb9d.js
 xiaohongshu = type=http-response,pattern=^https?:\/\/edith\.xiaohongshu\.com\/api\/sns\/v\d+\/interaction\/comment\/video\/download\?,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/xiaohongshu.c60673047e.js
 coolapk = type=http-response,pattern=^https?:\/\/api\.coolapk\.com\/v\d\/main\/(?>dataList|indexV|init),requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/coolapk.e79d9c1a0a.js
@@ -2979,6 +3023,7 @@ keep = type=http-response,pattern=^https?:\/\/api\.gotokeep\.com\/config\/v\d\/b
 picc = type=http-response,pattern=^https?:\/\/zgrb\.epicc\.com\.cn\/G-HAPP\/mpageconfig\/myPageConfigList,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/picc.c303a8c272.js
 xiaohongshu = type=http-response,pattern=^https?:\/\/edith\.xiaohongshu\.com\/api\/sns\/v\d+\/note\/comment\/(?>list|sub_comments)\?,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/xiaohongshu.c60673047e.js
 javdb = type=http-response,pattern=^https?:\/\/api(dd)?\.btyjscl\.com\/api\/v\d\/(?>ads|startup|users|movies),requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/javdb.54d39a00c5.js
+abc = type=http-response,pattern=^https?:\/\/mb-mbc\.cdn-static\.abchina\.com\.cn\/image-server\/getImage,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/abc.6e2565e1bf.js
 smzdm = type=http-response,pattern=^https?:\/\/app-api\.smzdm\.com\/util\/(loading|update),requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/smzdm.98f45b8929.js
 rrtv = type=http-response,pattern=^https?:\/\/api\.rr\.tv\/app\/config\/h5NativeBar,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/rrtv.6fd17ac55a.js
 cgbcc = type=http-response,pattern=^https?:\/\/8\.95508\.com\/creditbank\/mgs\/mgw\.htm$,requires-body=0,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/mgw.d74ddd56c5.js
@@ -2996,7 +3041,6 @@ bilibiliManga = type=http-response,pattern=^https?:\/\/manga\.bilibili\.com\/twi
 iqiyi = type=http-response,pattern=^https?:\/\/[\d\.]+\/3f1\/cards\.iqiyi\.com\/(views_home\/3\.0\/qy_home|waterfall\/3\.0\/feed)\?,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/cntv.859622cb9d.js
 kkmh = type=http-response,pattern=^https?:\/\/(cdn-)?api\.kkmh\.com\/v\d\/ironman\/comic\/recommend,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/kkmh.6ee746eb0d.js
 gaoding = type=http-response,pattern=^https?:\/\/www\.gaoding\.com\/api\/v\d\/oc\/exhibitions\/template\/resources$,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/gaoding.c02f9feb6c.js
-xiaohongshu = type=http-response,pattern=^https?:\/\/edith\.xiaohongshu\.com\/api\/sns\/v\d+\/system_service\/config\?,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/xiaohongshu.c60673047e.js
 kuwo = type=http-response,pattern=^https?:\/\/(mgxhtj|nmobi|searchrecterm)\.kuwo\.cn\/(mgxh|mobi|recterm)\.s,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/Unlock/kuwo.6ec97c2b18.js
 pdd = type=http-response,pattern=^https?:\/\/api\.pinduoduo\.com\/api\/oak\/integration\/render,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/pdd.75ca3816bc.js
 weibo = type=http-response,pattern=^https?:\/\/new\.vip\.weibo\.cn\/aj\/appicon\/list\?,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/weibo.954df42dae.js
@@ -3034,12 +3078,14 @@ bosclife = type=http-response,pattern=^https?:\/\/mgs1\.bosc\.cn(:\d+)?\/mgw,req
 iqiyi = type=http-response,pattern=^https?:\/\/cards\.iqiyi\.com\/(views_home\/3\.0\/qy_home|waterfall\/3\.0\/feed)\?,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/cntv.859622cb9d.js
 didi = type=http-response,pattern=^https?:\/\/conf\.diditaxi\.com\.cn\/homepage\/v\d\/core,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/didi.aa88887921.js
 keep = type=http-response,pattern=^https?:\/\/api\.gotokeep\.com\/sportpage\/sport\/v\d\/mysport,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/keep.8c11340eb4.js
+sptcc = type=http-response,pattern=^https?:\/\/online\.sptcc\.com(:\d+)?\/handapp_update\/AppInfo,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/sptcc.1e423ca09b.js
 mgtv = type=http-response,pattern=^https?:\/\/me\.bz\.mgtv\.com\/v\d\/module\/list\?,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/cntv.859622cb9d.js
 ;xiaoyuzhoufm = type=http-response,pattern=^https?:\/\/api\.xiaoyuzhoufm\.com\/v\d\/discovery-feed\/list,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/xiaoyuzhoufm.03629a5000.js
 rrtv = type=http-response,pattern=^https?:\/\/api\.rr\.tv\/user\/privilege\/list,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/rrtv.6fd17ac55a.js
 iqiyi = type=http-response,pattern=^https?:\/\/(kjp|t7z)\.cupid\.iqiyi\.com\/mixer\?,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/cntv.859622cb9d.js
 bilibili = type=http-response,pattern=^https?:\/\/app\.bilibili\.com\/x\/v\d\/(?>feed\/index(\/story)?|search\/square)\?,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/bilibiliJson.93489beb29.js
 keep = type=http-response,pattern=^https?:\/\/api\.gotokeep\.com\/athena\/v\d\/people\/my$,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/keep.8c11340eb4.js
+juneyaoair = type=http-response,pattern=^https?:\/\/\w+\.juneyaoair\.com(\/server)?\/data\/index\/getPictureList,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/juneyaoair.b636d67a31.js
 weibo = type=http-response,pattern=^https?:\/\/api\.weibo\.cn\/2\/(container\/asyn|flowlist|flowpage)\?,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/weibo.954df42dae.js
 chaoge = type=http-response,pattern=^https?:\/\/mapi\.chaogejiaoyu\.com\/api\/ad\/getPageAdList,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/chaoge.782967ae22.js
 txnews = type=http-response,pattern=^https?:\/\/r\.inews\.qq\.com\/gw\/page\/(?>event_detail|channel_feed),requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/txnews.480eb9ccde.js
@@ -3055,10 +3101,12 @@ dushu365 = type=http-response,pattern=^https?:\/\/g(.*)\.dushu365\.com\/abtest-f
 xmly = type=http-response,pattern=^https?:\/\/.*\.xima.*\.com\/discovery-category\/customCategories,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/xmly.6b364f8288.js
 soul = type=http-response,pattern=^https?:\/\/api-a\.soulapp\.cn\/official\/scene\/module,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/soul.1d04289250.js
 meituan = type=http-response,pattern=^https?:\/\/p\d\.meituan\.net\/linglong\/,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/meituan.5e21595321.js
+ecitic = type=http-request,pattern=^https?:\/\/autoload\.bank\.ecitic\.com\/imcslego\/cloud\/\w+\.jpg\?,requires-body=0,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/ecitic.16c0cdf9cb.js
 163news = type=http-response,pattern=^https?:\/\/gw\.m\.163\.com\/nc\/api\/v\d\/feed\/dynamic\/headline-list\?,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/163news.c0d2558a9c.js
 weibo = type=http-response,pattern=^https?:\/\/api\.weibo\.cn\/2\/statuses\/(container_timeline(?>_hot|_topic|_topicpage|_unread)?|unread_hot_timeline)\?,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/weibo.954df42dae.js
 mcloud = type=http-response,pattern=^https?:\/\/jzts\.cmpassport\.com\/personalized\/getPushContent,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/mcloud.0a038ecdc6.js
 reddit = type=http-response,pattern=^https?:\/\/gql(-fed)?\.reddit\.com,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/reddit.e4e2ca7c20.js
+spdbccc = type=http-response,pattern=^https?:\/\/image\.spdbccc\.com\.cn\/group\d\/.*\.JPG$,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/spdbccc.5ba7f94945.js
 boohee = type=http-response,pattern=^https?:\/\/api\.boohee\.com\/open-interface\/v\d\/string\/market_page\?title=metabolism_config$,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/boohee.e6e3ece1e4.js
 bilibiliManga = type=http-response,pattern=^https?:\/\/manga\.bilibili\.com\/twirp\/comic\.v\d\.Comic\/GetCommonBanner,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/bilibiliManga.0070c2314c.js
 360cam = type=http-response,pattern=^https?:\/\/jia\.360\.cn\/conf\/v\d\.json,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/360cam.d50f0d72d1.js
@@ -3068,6 +3116,7 @@ weibo = type=http-response,pattern=^https?:\/\/api\.weibo\.cn\/2\/search\/(conta
 1314zhilv = type=http-response,pattern=^https?:\/\/www\.1314zhilv\.com\/ltsstnew\/(common\/getJGQIconNew|city\/getAllBannelByCity),requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/ltsst.d0af4c993d.js
 youku = type=http-response,pattern=^https?:\/\/push\.m\.youku\.com\/collect-api\/get_push_interval_config_wx\?,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/cntv.859622cb9d.js
 peiyinxiu = type=http-response,pattern=^https?:\/\/iosapi\.peiyinxiu\.com\/api\/Union\/HomeData,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/peiyinxiu.cc003d5485.js
+inMotion = type=http-request,pattern=^https?:\/\/mgs\.cncbinternational\.com(:\d+)?\/mgw\.htm$,requires-body=0,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/mgw.d74ddd56c5.js
 adunion = type=http-response,pattern=^https?:\/\/g\.alicdn\.com\/.*o2o-ad,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/alicdn.d1f3d0cd36.js
 adunion = type=http-response,pattern=^https?:\/\/mi\.gdt\.qq\.com\/gdt_mview,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/adsense.cf6096e4c0.js
 adunion = type=http-response,pattern=^https?:\/\/is.snssdk.com/api/ad/union/sdk,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/adsense.cf6096e4c0.js
@@ -3081,7 +3130,6 @@ smzdm = type=http-response,pattern=^https?:\/\/article-api\.smzdm\.com\/publish\
 douyu = type=http-response,pattern=^https?:\/\/apiv2\.douyucdn\.cn\/japi\/entrance\/roomRes\/nc\/m\/list,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/douyu.f8fd7a0aba.js
 baidutieba = type=http-response,pattern=^https?:\/\/tiebac\.baidu\.com\/tiebaads\/commonbatch\?,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/tiebaJson.ec47dfd647.js
 bybutter = type=http-response,pattern=^https?:\/\/api\d\.bybutter\.com\/v\d,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/Unlock/bybutter.f551b21d81.js
-sptcc = type=http-response,pattern=^https?:\/\/online\.sptcc\.com:\d+\/handapp_update\/AppInfo,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/sptcc.1e423ca09b.js
 amap = type=http-response,pattern=^https?:\/\/m\d\.amap\.com\/ws\/bus\/plan\/integrate\?,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/amap.fffd8df4e1.js
 dushu365 = type=http-response,pattern=^https?:\/\/g(.*)\.dushu365\.com\/resource-orchestration-system\/book\/channel\/v100\/info,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/dushu365.a8b87f280f.js
 soul = type=http-response,pattern=^https?:\/\/api-a\.soulapp\.cn\/v\d\/post\/gift\/list,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/soul.1d04289250.js
@@ -3106,7 +3154,6 @@ douyu = type=http-response,pattern=^https?:\/\/venus\.douyucdn\.cn\/venus\/confi
 smzdm = type=http-response,pattern=^https?:\/\/haojia-api\.smzdm\.com\/(?>home\/list|ranking_list\/articles),requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/smzdm.98f45b8929.js
 adrive = type=http-response,pattern=^https?:\/\/member\.alipan\.com\/v\d\/users\/onboard_list,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/adrive.c0cdfd5c73.js
 xiaohongshu = type=http-response,pattern=^https?:\/\/edith\.xiaohongshu\.com\/api\/sns\/v\d+\/search\/(?>banner|hot)_list,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/xiaohongshu.c60673047e.js
-xiaohongshu = type=http-response,pattern=^https?:\/\/edith\.xiaohongshu\.com\/api\/sns\/v\d+\/system_service\/splash_config,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/xiaohongshu.c60673047e.js
 ppx = type=http-response,pattern=^https?:\/\/.+\.pipix\.com\/bds\/user\/check_in\/,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/ppx.3dae745a04.js
 peiyinxiu = type=http-response,pattern=^https?:\/\/iosapi\.peiyinxiu\.com\/Api\/Friend\/GetRecommendUsers,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/peiyinxiu.cc003d5485.js
 tuhu = type=http-response,pattern=^https?:\/\/(cl-)?gateway\.tuhu\.cn(\/cl)?\/cl-common-api\/api\/personalCenter\/getCmsModuleList,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/tuhu.8446c7172e.js
@@ -3120,7 +3167,6 @@ rrtv = type=http-response,pattern=^https?:\/\/api\.rr\.tv\/\w{3}\/level\/info,re
 amap = type=http-response,pattern=^https?:\/\/m\d\.amap\.com\/ws\/aos\/perception\/publicTravel\/beforeNavi\?,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/amap.fffd8df4e1.js
 gamer = type=http-response,pattern=^https?:\/\/api\.gamer\.com\.tw\/mobile_app\/anime\/v\d/(?>token|m3u8).php\?,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/NobyDa/Script/master/Bahamut/BahamutAnimeAds.59f0bc18c6.js
 163news = type=http-response,pattern=^https?:\/\/nex\.163\.com\/q,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/163news.c0d2558a9c.js
-abc = type=http-response,pattern=^https?:\/\/mobilepaas\.abchina\.com\.cn(:\d+)?\/mgw\.htm$,requires-body=0,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/mgw.d74ddd56c5.js
 rrtv = type=http-response,pattern=^https?:\/\/api\.rr\.tv\/ad\/getAll,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/rrtv.6fd17ac55a.js
 zhihu = type=http-response,pattern=^https?:\/\/m-cloud\.zhihu\.com\/api\/cloud\/config\/all\?,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/zhihu.fa8751e0a6.js
 weibo = type=http-response,pattern=^https?:\/\/api\.weibo\.cn\/2\/(checkin\/show|client\/publisher_list|push\/active)\?,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/weibo.954df42dae.js
@@ -3135,6 +3181,8 @@ weibo = type=http-response,pattern=^https?:\/\/api\.weibo\.cn\/2\/!\/huati\/disc
 bilibili = type=http-response,pattern=^https?:\/\/(?>app\.bilibili\.com|grpc\.biliapi\.net)\/bilibili\.app\.(?>view|viewunite)\.v\d\.View\/View,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/bilibiliProtoA.483790d43c.js
 amap = type=http-response,pattern=^https?:\/\/m\d-zb\.amap\.com\/ws\/promotion-web\/resource(\/home)?\?,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/amap.fffd8df4e1.js
 dushu365 = type=http-response,pattern=^https?:\/\/g(.*)\.dushu365\.com\/resource-orchestration-system\/book\/v101\/content,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/dushu365.a8b87f280f.js
+xiaohongshu = type=http-response,pattern=^https?:\/\/edith\.xiaohongshu\.com\/api\/sns\/v\d+\/system_service\/config\?,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/xiaohongshu.c60673047e.js
+freshippo = type=http-response,pattern=^https?:\/\/trade-acs\.m\.taobao\.com\/gw\/mtop\.trade\.query\.bag,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/freshippo.093e31e5b5.js
 163music = type=http-response,pattern=^https?:\/\/interface\d?\.music\.163\.com\/w?e?api\/link\/page\/discovery\/resource\/show,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/163music.4333c31c10.js
 amap = type=http-response,pattern=^https?:\/\/m\d\.amap\.com\/ws\/shield\/search_poi\/(homepage|mps|search\/sp|sug|tips_operation_location),requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/amap.fffd8df4e1.js
 guiderank = type=http-response,pattern=^https?:\/\/zone\.guiderank-app\.com\/guiderank-web\/app\/home\/getHomePageV,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/guiderank.2475dc5e15.js
@@ -3170,10 +3218,10 @@ amap = type=http-response,pattern=^https?:\/\/m\d\.amap\.com\/ws\/faas\/amap-nav
 zhihu = type=http-response,pattern=^https?:\/\/api\.zhihu\.com\/commercial_api\/app_float_layer,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/zhihu.fa8751e0a6.js
 ecny = type=http-response,pattern=^https?:\/\/mgs\.wallet\.pbcdci\.cn(:\d+)?\/mgw\.htm$,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/mgw.d74ddd56c5.js
 adunion = type=http-response,pattern=^https?:\/\/amdc\.m\.taobao\.com\/amdc\/mobileDispatch$,requires-body=0,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/amdc.dd698669da.js
-umetrip = type=http-response,pattern=^https?:\/\/(bkclient|umerp|home)\.umetrip\.com(\.cn){0,1}\/gateway\/api\/umetrip\/native,requires-body=0,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/umetrip.d3c37d0abb.js
 youku = type=http-response,pattern=^https?:\/\/acs\.youku\.com\/gw\/mtop\.youku\.soku\.yksearch,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/cntv.859622cb9d.js
 weibo = type=http-response,pattern=^https?:\/\/api\.weibo\.cn\/2\/comments\/build_comments\?,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/weibo.954df42dae.js
 ithome = type=http-response,pattern=^https?:\/\/napi\.ithome\.com\/api\/(news\/index|topmenu\/getfeeds),requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/ithome.c20aa56b53.js
+abc = type=http-response,pattern=^https?:\/\/midc\.cdn-static\.abchina\.com\.cn\/distributecenterimg\/file\/download,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/abc.6e2565e1bf.js
 youtube = type=http-response,pattern=^https?:\/\/youtubei\.googleapis\.com\/(youtubei\/v\d\/(browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|get_watch))(\?(.*))?$,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/youtube.1d929edf3d.js
 weibo = type=http-response,pattern=^https?:\/\/api\.weibo\.cn\/2\/friendships\/(create|destroy)\?,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/weibo.954df42dae.js
 ddxq = type=http-response,pattern=^https?:\/\/maicai\.api\.ddxq\.mobi\/homeApi\/(?>bottomNavi|homeFlowDetail),requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/ddxq.709a543ce2.js
@@ -3206,4 +3254,4 @@ zhihu = type=http-response,pattern=^https?:\/\/api\.zhihu\.com\/next-(bff|data|r
 freshippo = type=http-response,pattern=^https?:\/\/acs(\.|-)m\.(taobao|freshippo)\.com\/gw\/mtop\.wdk\.render\.query(?>indexpage|mypage|tabfeedstream),requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/freshippo.093e31e5b5.js
 
 [MITM]
-hostname= %APPEND% api.psy-1.com, mobile.12306.cn, fm.fenqile.com, gab.122.gov.cn, gql.reddit.com, gql-fed.reddit.com, res.hongyibo.com.cn, us.l.qq.com, www.xiaoxiongmeishu.com, api.xueqiu.com, xqimg.imedao.com, open.xueqiu.com, stock.xueqiu.com, promo.xueqiu.com, api.zhihu.com, www.zhihu.com, appcloud2.zhihu.com, m-cloud.zhihu.com, zhuanlan.zhihu.com, zhstatic.zhihu.com, shealthyapi.senssun.com, x.seeyouyima.com, axxd.xmseeyouyima.com, bgw.xinyue.qq.com, res.pizzahut.com.cn, games.mobileapi.hupu.com, goblin.hupu.com, du.hupucdn.com, i*.hoopchina.com.cn, business.msstatic.com, api.haohaozhu.cn, api.21jingji.com, static.95508.com, 8.95508.com, api.intsig.net, wallet.95516.com, 182.92.244.70, ad.myfriday.cn, api.pinduoduo.com, api.yangkeduo.com, mobile.yangkeduo.com, api.yonghuivip.com, info.mina.xiaoaisound.com, marketing-aibox.v.mitvos.com, m.airchina.com.cn, haojia.m.smzdm.com, user-api.smzdm.com, app-api.smzdm.com, haojia-api.smzdm.com, homepage-api.smzdm.com, article-api.smzdm.com, qianbao.smzdm.com, s-api.smzdm.com, post.m.smzdm.com, *mangaapi.manhuaren.*, www.oschina.net, api3.cls.cn, pmbservice.bosc.cn, pic*.chelaile.net.cn, api.chelaile.net.cn, atrace.chelaile.net.cn, web.chelaile.net.cn, cdn.*.chelaileapp.cn, api.jiahui.com, ecssmobile.e-chinalife.com, m.prod.app.hsbcfts.com.cn, mobileapi.xiamenair.com, booking.bestwehotel.com, foodie-api.yiruikecorp.com, api.ulife.group, api.wfdata.club, api.feng.com, god.gameyw.netease.com, ok.166.net, se-api.djiits.com, app.zhuanzhuan.com, m2.cmbwinglungbank.com, blog.nilbt.com, spamblocker-api.zeekstudio.com, api.xiaoyuzhoufm.com, client.app.coc.10086.cn, app.10086.cn, gateway.benewtech.cn, ntt-app.benewtech.cn, 180.76.76.112, aiqicha.baidu.com, b2baifanfan.baidu.com, *.bankcomm.com, *.bankcomm.cn, tagit.hyhuo.com, j1.pupuapi.com, *.pangolin-sdk-toutiao.*, *.pstatp.com, *.pstatp.com.*, *.pglstatp-toutiao.com.*, *.pglstatp-toutiao.com, gurd.snssdk.com, gurd.snssdk.com.*, *default.ixigua.com, lf-cdn-tos.bytescm.com, tnc3-alisc1.zijieapi.com, app-izz.zhengzhou.gov.cn, lamb.lakala.com, wallet.lakala.com, *.weibo.cn, *.weibo.com, api-mifit*.zepp.com, a.line.me, ad.line-scdn.net, gw.line.naver.jp, legy.line-apps.com, w.line.me, buy.line.me, crs-event.line.me, obs.line-scdn.net, d.line-scdn.net, cix.line-apps.com, scdn.line-apps.com, sch.line.me, uts-front.line-apps.com, static.line-scdn.net, nelo2-col.linecorp.com, jiguang.sptcc.com, online.sptcc.com, tg.feidee.com, yunmk.feidee.net, api.feidee.net, yun.feidee.net, mime.baidu.com, api.yikaobang.com.cn, awg.enmonster.com, api.gameplus.qq.com, www.banyuetanapp.com, img.jiemian.com, *.rsscc.com, cdn.133.cn, z.onewo.com, t1.market.xiaomi.com, api.jr.mi.com, sq.iyunmai.com, restapi.iyunmai.com, apisvr.iyunmai.com, issuecdn.baidupcs.com, air-matters.com, p0.pipi.cn, api.touker.com, daoyu.sdo.com, douyucdn.cn, rtbapi.douyucdn.cn, staticlive.douyucdn.cn, capi.douyucdn.cn, apiv2.douyucdn.cn, venus.douyucdn.cn, appapi.51job*.com, cupid.51job*.com, api*.futunn.com, l*.51fanli.net, ccsp-egmas.sf-express.com, ucmp.sf-express.com, fintechappdr.cgws.com, appwk.baidu.com, acs.m.taobao.com, edu.51cto.com, wanciwangdata.oss-cn-*.aliyuncs.com, recite.perfectlingo.com, go.babytree.com, api.babytree.com, plough.babytree.com, mapiweb.babytree.com, 103.37.155.60, *.dianping.com, img.meituan.net, p.meituan.com, rms.meituan.com, www.dpfile.com, awp-assets.meituan.net, s3plus.meituan.net, p*.meituan.net, ddplus.meituan.net, api.u51.com, base.mkzcdn.com, y.gtimg.cn, news.ssp.qq.com, sports3.gtimg.com, capi.mwee.cn, api.taptapdada.com, csc-service.sgcc.com.cn, osg-service.sgcc.com.cn, open.fitdays.cn, apis.lifeweek.com.cn, mapi.sichuanair.com, appdmkj.5idream.net, *.boohee.com, *.boohee.cn, bohe.sfo-tx-shanghai-01.saas.sensorsdata.cn, pages.trip.com, download.trip.com, m.trip.com, p*.pstatp.com, xyst.yuanfudao.com, peisongapi.meituan.com, portal.zjzwfw.gov.cn, *.mgtv.com, amap-aos-info-nogw.amap.com, m*.amap.com, oss.amap.com, sns.amap.com, wmapi.meituan.com, p*.meituan.net, s3plus.meituan.net, mobile.1qianbao.com, maicai.api.ddxq.mobi, gw.api.ddxq.mobi, user.api.ddxq.mobi, bd-api.kuwo.cn, app.peopleapp.com, stat.peopleapp.com, adstatic.peopleapp.com, i.ys7.com, api.ys7.com, api*.bybutter.com, ya-sdn.ysepay.com, us.l.qq.com, ossweb-img.qq.com, mlol.qt.qq.com, www.upwork.com, sfo.mddcloud.com.cn, mob.mddcloud.com.cn, mobads-pre-config.cdn.bcebos.com, tower.ubixioe.com, api.m.mi.com, shop-api.retail.mi.com, 500px.com.cn, gw-passenger.01zhuanche.com, img.yun.01zhuanche, sso.ifanr.com, fuwu.nhsa.gov.cn, dss0.bdstatic.com, tb1.bdstatic.com, tb2.bdstatic.com, ss0.bdstatic.com, gss0.bdstatic.com, newclient.map.baidu.com, file.cibfintech.com, webcast-open.douyin.com, lf-cdn-tos.bytescm.com, mres.aibank.com, operationapi.fosunhanig.com, ad.shunchangzhixing.com, api.bwton.com, lofter.lf127.net, capis*.didapinche.com, www.didapinche.com, images.cib.com.cn, mall.meituan.com, mobileapi.chebada.com, a.ajmide.com, s.ajmide.com, gha.ghac.cn, open.qyer.com, media.qyer.com, zone.guiderank-app.com, api.m.jd.com, *.jddebug.com, bdsp-x.jd.com, dsp-x.jd.com, storage.360buyimg.com, img*.360buyimg.com, storage.jd.com, api.charmdeer.com, iobs.pingan.com.cn, hcz-member.pingan.com.cn, maam.pingan.com.cn, app.badmintoncn.com, www.onstar.com.cn, api.shanghaionstar.com, gateway.36kr.com, api.mgzf.com, app.homeinns.com, oxadmin.cp.com.cn, *.pipix.com, learn.chaoxing.com, api.51credit.com, apimobile.meituan.com, img.meituan.net, p*.meituan.net, www.meituan.com, s3plus.meituan.net, w.meituan.net, flowplus.meituan.net, portal-portm.meituan.com, sqt.meituan.com, apps.teamair.cn, mobile-consumer-sapp.chery.cn, 118.178.214.118, dapis.mting.info, display.wting.info, static.xyzq.cn, b.appsimg.com, mapi.appvipshop.com, gateway.shouqiev.com, mapi.txcmapp.com, h5.m.goofish.com, dinamicx.alibabausercontent.com, g.alicdn.com, acs.m.goofish.com, g-acs.m.goofish.com, cdn.moji.com, api.ncarzone.com, gfp.veta.naver.com, api.hanju.koudaibaobao.com, ossgw.alicdn.com, zconfig.alibabausercontent.com, api.winbull8.com, qimg.cdnmama.com, cloud.189.cn, zt-app.go189.cn, cdn.jlbank.com.cn, syh.zybang.com, www.zybang.com, gw.aihuishou.com, app.missevan.com, e-static.aia.com.cn, c.zhangle.com, live.inst-service.htsc.com, geetest.htsc.com, ios.wps.cn, *.kingsoft-office-service.com, tiance.wps.cn, ovs-shopwindow-server*.wps.com, yunbusiness.ccb.com, waimai-guide.ele.me, xc.ccblife.ccb.com, api.sfacg.com, tk.lanjiyin.com.cn, app.yinxiang.com, cds.wifi188.com, pan-api.bitqiu.com, ext-svc.xiaopeng.com, nnapp.cloudbae.cn, ecloud.tppension.cntaiping.com, api.huachenjie.com, open.e.kuaishou.cn, ad.shunchangzhixing.com, zlsdk.1rtb.net, dl-cu-hz.lechange.cn, api.petkit.cn, cdn.sdb.com.cn, rsb.pingan.com.cn, b.pingan.com.cn, dl.wechat.com, payapp.weixin.qq.com, mp.weixin.qq.com, weixin110.qq.com, security.wechat.com, mkt-gateway.tuhu.cn, cl-gateway.tuhu.cn, gateway.tuhu.cn, jad-api.jin10.com, api.kkmh.com, cdn-api.kkmh.com, h5.kuaikanmanhua.com, cdn-h5.kuaikanmanhua.com, topic.kkmh.com, cdn-topic.kkmh.com, pay.kkmh.com, cdn-pay.kkmh.com, shop.kkmh.com, cdn-shop.kkmh.com, social.kkmh.com, cdn-social.kkmh.com, mapi.chaogejiaoyu.com, mada-travel.17u.cn, ebk.17u.cn, app.10099.com.cn, delivery-api.imdada.cn, mapi.mafengwo.cn, ih2.ireader.com, book.img.ireader.com, client.tujia.com, www.inoreader.com, stlib.qbb6.com, api.qbb6.com, apipt.qbb6.com, apicommunity.qbb6.com, webapi.qbb6.com, snailsleep.net, order-app-api.lbdj.com, api-miprint.hannto.com, api.indeedpower.com, ssp.soulapp.cn, api-account.soulapp.cn, api-a.soulapp.cn, api-chat.soulapp.cn, api-user.soulapp.cn, api-pay.soulapp.cn, post.soulapp.cn, gateway-mobile-gray.soulapp.cn, api-global.soulapp.me, zua.zhidiantianxia.cn, direct.z-bank.com, iphone.ac.qq.com, djcapp.game.qq.com, mars.ccc.cmbchina.com, marscc.bcs.cmbchina.com, contentcc.bcs.cmbchina.com, intellicc.b*s.cmbchina.com, *mbasecc.b*s.cmbchina.com, interactivecc.b*s.cmbchina.com, 7n.bczcdn.com, tv.qiaohuapp.com, lcen.xiaote.net, wcprd.hilton.com.cn, ztoread.ziroom.com, adpai.thepaper.cn, mbank.grcbank.com, client-api-v*.oray.com, slapi.oray.net, hd.xiaojukeji.com, ct.xiaojukeji.com, omgup*.xiaojukeji.com, res.xiaojukeji.com, as.xiaojukeji.com, freight.xiaojukeji.com, ut.xiaojukeji.com, api.udache.com, pt-starimg.didistatic.com, conf.diditaxi.com.cn, common.diditaxi.com.cn, static.frdic.com, static-main.frdic.com, api.eudic.net, tfsmy.chengdu.gov.cn, tft-app.cdtft.cn, api5.youonbike.com, static.creditcard.hxb.com.cn, explorer.tratao.com, tqt.weibo.cn, api2.helper.qq.com, imgcache.qq.com, mtteve.beacon.qq.com, vv.video.qq.com, qt.qq.com, y.gtimg.cn, splashqqlive.gtimg.com, qzonestyle.gtimg.cn, discuz.gtimg.cn, bla.gtimg.com, mmgr.gtimg.com, bk.bingo.qq.com, mi.gdt.qq.com, www.baidu.com, api.map.baidu.com, fcvbjbcebos.baidu.com, cover.baidu.com, afd.baidu.com, issuecdn.baidupcs.com, update.pan.baidu.com, video-dsp.pddpic.com, t-dsp.pinduoduo.com, images.pinduoduo.com, amdc.m.taobao.com, gw.alicdn.com, heic.alicdn.com, g.alicdn.com, yixiu-abtest.alicdn.com, img1.126.net, nex.163.com, g1.163.com, c.m.163.com, www.google.com, api*.musical.ly, api-access.pangolin-sdk-toutiao.com, is.snssdk.com, cdn.api.fotoable.com, cloud.bluecardsoft.com, static.95508.com, mps.95508.com, tiku.fenbi.com, market-api.fenbi.com, apiproxy.zuche.com, www.caixin.com, cxdata.caixin.com, entities.caixin.com, gateway.caixin.com, mediacloud.xiaohongshu.com, edith.xiaohongshu.com, www.xiaohongshu.com, rec.xiaohongshu.com, ci.xiaohongshu.com, manager.aiqiangua.com, api.xbxxhz.com, api.wmpvp.com, res.kfc.com.cn, cn-app.narwaltech.com, oneapp-api.faw-vw.com, hoapp.juneyaoair.com, www.1314zhilv.com, api.xiangji.qq.com, pss.txffp.com, api.tipsoon.com, a.sinopecsales.com, syt.leshuazf.com, m.fqfin.cn, d.psbc.com, emisdatacenterhk.hafoo.com.hk, pocketuni.net, cdnmobibank.bankofbeijing.com.cn, router-app-api.jdcloud.com, static1.keepcdn.com, api.gotokeep.com, kad.gotokeep.com, cstore-en-public-tx.seewo.com, adapi.izuiyou.com, wx.17u.cn, tcmobileapi.17usoft.com, m.ly.com, mobileapi.ly.com, mobile-api2011.elong.com, mobilehotelapi.elong.com, app.home.360.cn, vv.video.qq.com, apd-vlive.apdcdn.tc.qq.com, apd-*.v.smtcdns.com, ossgw.alicdn.com, rs.creditcard.cmbc.com.cn, cdn-xyk-app.bankofbeijing.com.cn, -i.vip.iqiyi.com, *.iqiyi.com, wapi.kuwo.cn, appi.kuwo.cn, audiobookpay.kuwo.cn, mgxhtj.kuwo.cn, nmobi.kuwo.cn, searchrecterm.kuwo.cn, musicpay.kuwo.cn, vip*.kuwo.cn, *tieba*.baidu.com, dict.youdao.com, api-overmind.youdao.com, cdke.youdao.com, dictvip-business.youdao.com, dsp-impr2.youdao.com, impservice.dictapp.youdao.com, oral.youdao.com, oimage*.ydstatic.com, c.kuaiduizuoye.com, www.kuaiduizuoye.com, apivip.kuaiduizuoye.com, cdn-evone-ceph.echargenet.com, tianqi.2345.com, wrapper.cyapi.cn, starplucker.cyapi.cn, mea.meitudata.com, h5.xiuxiu.meitu.com, api.xiuxiu.meitu.com, api-sub.meitu.com, api.posters.meitu.com, r6.mo.baidu.com, res.mi.baidu.com, mime.baidu.com, mbd.baidu.com, apicloud.zol.com.cn, api.mcd.cn, ios.jjwxc.com, appapi.huazhu.com, hweb-hotel.huazhu.com, hweb-manager.huazhu.com, fbchina.flipchina.cn, app.hbooker.com, easyreadfs.nosdn.127.net, p.du.163.com, *.58cdn.com, app.58.com, pic?.ajkimg.com, acs-m.alijk.com, img0*.benlailife.com, gae2-spclient.spotify.com, guc3-spclient.spotify.com, spclient.wg.spotify.com, lban.spdb.com.cn, wap.spdb.com.cn, api.club.lenovo.cn, www.icourse163.org, acs.m.taobao.com, guide-acs.m.taobao.com, poplayer.template.alibaba.com, app.bilibili.com, grpc.biliapi.net, api.bilibili.com, api.live.bilibili.com, upos-sz-static.bilivideo.com, www.haixue.com, shopapi.io.mi.com, helper.2bulu.com, backservice.offerxiansheng.com, upload-bbs.mihoyo.com, api.izuiyou.com, mercury-gateway.ixiaochuan.cn, dict-mobile.iciba.com, mobile-pic.cache.iciba.com, service.iciba.com, swdlcdn.eastmoney.com, cache.bydauto.com.cn, hfapp-service.qweather.net, zgrb.epicc.com.cn, venus.yhd.com, api*.sparke.cn, www.linkedin.com, ams-cdn.cdtft.cn, support.you.163.com, m.you.163.com, yanxuan.nosdn.127.net, qadx.qinlinad.com, member.alipan.com, api.alipan.com, api.flydigi.com, dsp.fcbox.com, external.fcbox.com, userpms-api.suh.cn, patient-api.suh.cn, oneapph5.dongfeng-nissan.com.cn, gw.xiaocantech.com, web2.realtech-inc.com, ssp.dzh.com.cn, pv.elife.icbc.com.cn, mgs.wallet.pbcdci.cn, fmapp.chinafamilymart.com.cn, api-marketing.zhinengxiyifang.cn, adsoss.zhinengxiyifang.cn, yyfapi.huatu.com, ocfapi.huatu.com, api.xiachufang.com, m.client.10010.com, res.mall.10010.cn, app.95598pay.com, lchttpapi.xczim.com, ecard.shenzhentong.com, ptmpcap.caocaokeji.cn, cap.caocaokeji.cn, api.taou.com, open.taou.com, h3.open.taou.com, mgesq.api.mgtv.com, beta-api.crunchyroll.com, service.busi.inke.cn, api.sodalife.xyz, thor.weidian.com, apigateway.gaodun.com, hmbaby.simshine.cn, rr*.googlevideo.com, youtubei.googleapis.com, ap*-ios.zhipin.com, app.chinahxzq.com.cn, napi.ithome.com, open.e.kuaishou.com, v*.wufazhuce.com, app.api.d3yuiw4.com, api.21ec74.com, api-sams.walmartmobile.cn, mpcs.suning.com, image.suning.com, luckman.suning.com, api.17gwx.com, e.dangdang.com, api.dangdang.com, mapi.dangdang.com, *.xima*.*.com, *.xmcdn.com, apiwz.midukanshu.com, ma-adx.ctrip.com, mbd.baidu.com, mcmm.caiyun.feixin.10086.cn, mrp.mcloud.139.com, middle.yun.139.com, jzts.cmpassport.com, dq.dxy.cn, saas.hpplay.cn, myusmile.online, wemallh5.usmile.com, www.myusmile.online, jiucaigongshe.oss-cn-beijing.aliyuncs.com, xxyx-client-api.xiaoxiaoyouxuan.com, m.tuniu.com, api.gongkaoleida.com, www.iyingdi.cn, webappcfg.paas.cmbchina.com, mobile.cmbchina.com, jdread-api.jd.com, japi.233.com, promote-trx.helipay.com, access.mypikpak.com, gaia.ch.com, appmedia.springairlines.com, cdn.kuaidi100.com, p.kuaidi100.com, kano.guahao.cn, app.wy.guahao.com, api.laifeng.com, pan.baidu.com, ndstatic.cdn.bcebos.com, staticsns.cdn.bcebos.com, issuecdn.baidupcs.com, update.pan.baidu.com, fc-video.cdn.bcebos.com, rp.hpplay.cn, cili.xfuse.fun, compus.xiaofubao.com, cdn.wup.huya.com, business.msstatic.com, cdnfile1.msstatic.com, ut2.shuqistat.com, dsp.toutiao.com, sf3-be-pack.pglstatp-toutiao.com, api-access.pangolin-sdk-toutiao.com, sq.sljkj.com, ocean.shuqireader.com, img-tailor.11222.cn, message.shuqireader.com, feedback.uc.cn, *.shuqireader.com, 101.91.69.26, admin.hydlight.com, cdn.cmgadx.com, images.client.vip.xunlei.com, api-shoulei-ssl.xunlei.com, conf-m-ssl.xunlei.com, nam.veta.naver.com, www.okx.com, *.kakamobi.cn, cheyouquan.kakamobi.com, mcbd.maiche.com, smart.789.image.mucang.cn, api.duitang.com, www.duitang.com, social.blued.cn, pacdn.m.stock.pingan.com, acs.m.taobao.com, amdc.m.taobao.com, mbs.boc.cn, cdn1.mbs.boc.cn, list-app-m.i4.cn, y.gtimg.cn, music.y.qq.com, quanguo.mygolbs.com, fastbuyer.zbj.com, jia.360.cn, mpaas1.bosc.cn, dfg.bosc.cn, gdlf.bosc.cn, mgs1.bosc.cn, www.ahzs10000.com, m.ibuscloud.com, top-widgets-api.xiaozujian.com, g*.dushu365.com, api.zcool.com.cn, api.internetofcity.cn, api.cloud.189.cn, new-app-api.ylyk.com, appgw.ddpai.com, apphw.ddpai.com, prom.mobile.gome.com.cn, push.it.10086.cn, oss.jegotrip.com.cn, www.gaoding.com, mrobot.pconline.com.cn, mrobot.pcauto.com.cn, agent-count.pconline.com.cn, agent-count.pcauto.com.cn, edit.sinaapp.com, api.xiaoheihe.cn, app.dewu.com, cdn.poizon.com, 3g.csair.com, szdmobile.suzhou.gov.cn, app.xinpianchang.com, www.skyscanner.com, dsa-mfp.fengshows.cn, api.fengshows.com, api-c.liepin.com, api-ac.liepin.com, api-wanda.liepin.com, app.api.versa-ai.com, static01.versa-ai.com, c.m.163.com, gw.m.163.com, nex.163.com, alt-r.my.com, imgx.jampp.com, 4gimg.map.qq.com, 3gimg.qq.com, dxy.com, interface*.music.163.com, m.pvp.xoyo.com, acs.youku.com, push.m.youku.com, un-acs.youku.com, www.gcores.com, dualstack*.amap.com, oss-zjrs.haier.net, zj.haier.net, img*.10101111cdn.com, image.spdbccc.com.cn, app.flymodem.com.cn, www.flyert.com, www.flyert.com.cn, www.flyertrip.com, www.flyertrip.com.cn, *.i18n-pglstatp.com, qde.qunar.com, homefront.qunar.com, client.qunar.com, qimgs.qunarzz.com, slugger.qunar.com, api.jxedt.com, gouche.ksedt.com, op.ksedt.com, guanyu.longfor.com, ios.sspai.com, i*.hdslb.com, manga.bilibili.com, dispatcher.camera360.com, download1.bankcomm.com, facade-api.black-unique.com, r.inews.qq.com, interface.aomiapp.com, api-ad-product.huxiu.com, www.cmbc.com.cn, ios.sogou.com, android.sogou.com, h5api.sginput.qq.com, sec.sginput.qq.com, dili.bdatu.com, wap.ngchina.cn, fx.service.kugou.com, gateway.kugou.com, gatewayretry.kugou.com, gzacshow.kugou.com, m1fxgroup.kugou.com, hwstore.kugou.com, ep.kugou.com, mobile-api2011.elong.com, webboot.zhangyue.com, saad.ms.zhangyue.net, umerp.umetrip.com, umerp.umetrip.com.cn, home.umetrip.com, bkclient.umetrip.com.cn, oss.umetrip.com, portal-xunyou.qingcdn.com, app-api.niu.com, api.m.jd.com, capi.lkcoffee.com, ecapi.lkcoffee.com, m.lkcoffee.com, img*.lkcoffee.com, api.catchtable.net, jz.wacaijizhang.com, api.vistopia.com.cn, app-gw.csdn.net, gw.csdn.net, image1.ccb.com, imageadv.ccb.com, cy.cloud.ccb.com, open3.vistastory.com, api.btyjscl.com, apidd.btyjscl.com, vapp.tmuyun.com, api-one-wscn.awtmt.com, api.wallstreetcn.com, api.wallstcn.com, app-cdn.2q10.com, iqushangwang.8quan.com, iosapi.peiyinxiu.com, api.sogaha.cn, www.shihuo.cn, sh-gateway.shihuo.cn, static.shihuocdn.cn, pic.edaijia.cn, api-cslp-emt.amazon.cn, api.nj.nbtv.cn, gsp.gacmotor.com, api.ycapp.yiche.com, cheyouapi.ycapp.yiche.com, api.gamer.com.tw, ggc.miguvideo.com, public-deliver*.miguvideo.com, recommend-dy.miguvideo.com, app-sc.miguvideo.com, common-sc.miguvideo.com, ggic*.miguvideo.com, api.swiftgram.app, hwimg.beingfine.cn, learnywhere.cn, lens.leoao.com, home.mi.com, cn-acs.m.cainiao.com, guide-acs.m.taobao.com, netflow-mtop.cainiao.com, api.caijingmobile.com, m.caijing.com.cn, api.17kjs.com, cgbank.oss-cn-shenzhen.aliyuncs.com, online.aicarmap.com, st7niu.aicarmap.com, d.socdm.com, app-api.pixiv.net, api-release.wuta-cam.com, res-release.wuta-cam.com, huichuan.sm.cn, stars.shuqireader.com, open-cms-api.quark.cn, api.coolapk.com, e.jparking.cn, sytgate.jslife.com.cn, *.souhu.com, appconf.mail.163.com, client.mail.163.com, support.you.163.com, gw.chuangkit.com, pcmx.autohome.com.cn, app2.autoimg.cn, j5.dfcfw.com, appactive.1234567.com.cn, www.tailgdd.com, shcss.suning.com, www.bodivis.com.cn, lanfanapp.com, service.4gtv.tv, api.douban.com, api.zhuishushenqi.com, b.zhuishushenqi.com, aes.acfun.cn, api-new.app.acfun.cn, tiku.zhan.com, app.meruki.cn, api.cdmcaac.com, app.variflight.com, app.mixcapp.com, mall.abchina.com.cn, mobilepaas.abchina.com.cn, mlife.jf365.boc.cn, amdc.m.ele.me, g.alicdn.com, nr-op.elemecdn.com, cube.elemecdn.com, mage.if.qidian.com, magev*.if.qidian.com, webcdn.m.qq.com, api.00bang.cn, apapia-sqk.manmanbuy.com, app.ceair.com, preprod.cdzghome.com, ump.sz.creditcard.ecitic.com, m.creditcard.ecitic.com, smkmp.96225.com, ap.dongqiudi.com, ap.dongdianqiu.com, apps.api.ke.com, xhtz.oss-cn-guangzhou.aliyuncs.com, m.360buyimg.com, ms.jr.jd.com, m.hnair.com, b-api.ins.miaopai.com, amdc.m.taobao.com, acs.m.taobao.com, acs-m.freshippo.com, bp-api.bestv.com.cn, api.rr.tv
+hostname= %APPEND% -icbc.com.cn, -*.icbc.com.cn, -ccb.com, -*.ccb.com, -ccb.com.cn, -*.ccb.com.cn, -abchina.com, -*.abchina.com, -abchina.com.cn, -*.abchina.com.cn, -boc.cn, -*.boc.cn, -bankofchina.com, -*.bankofchina.com, -bankcomm.com, -*.bankcomm.com, -cmbchina.com, -*.cmbchina.com, -psbc.com, -*.psbc.com, -spdb.com.cn, -*.spdb.com.cn, -cib.com.cn, -*.cib.com.cn, -cmbc.com.cn, -*.cmbc.com.cn, -hxb.com.cn, -*.hxb.com.cn, -pab.com, -*.pab.com, -pingan.com, -*.pingan.com, -cgbchina.com.cn, -*.cgbchina.com.cn, -cebbank.com, -*.cebbank.com, -citicbank.com, -*.citicbank.com, -bankofbeijing.com.cn, -*.bankofbeijing.com.cn, -nbcb.com.cn, -*.nbcb.com.cn, -jsbchina.cn, -*.jsbchina.cn, -hzbank.com.cn, -*.hzbank.com.cn, -srcb.com, -*.srcb.com, -alipay.com, -*.alipay.com, -tenpay.com, -*.tenpay.com, -unionpay.com, -*.unionpay.com, -unionpayintl.com, -*.unionpayintl.com, -95516.com, -*.95516.com, api.psy-1.com, fm.fenqile.com, gab.122.gov.cn, gql.reddit.com, gql-fed.reddit.com, res.hongyibo.com.cn, us.l.qq.com, www.xiaoxiongmeishu.com, api.xueqiu.com, xqimg.imedao.com, open.xueqiu.com, stock.xueqiu.com, promo.xueqiu.com, api.zhihu.com, www.zhihu.com, appcloud2.zhihu.com, m-cloud.zhihu.com, zhuanlan.zhihu.com, zhstatic.zhihu.com, shealthyapi.senssun.com, x.seeyouyima.com, axxd.xmseeyouyima.com, api-hyper.walmartmobile.cn, bgw.xinyue.qq.com, res.pizzahut.com.cn, games.mobileapi.hupu.com, goblin.hupu.com, du.hupucdn.com, i*.hoopchina.com.cn, business.msstatic.com, api.haohaozhu.cn, api.21jingji.com, api.intsig.net, wallet.95516.com, 182.92.244.70, ad.myfriday.cn, api.pinduoduo.com, api.yangkeduo.com, mobile.yangkeduo.com, api.yonghuivip.com, info.mina.xiaoaisound.com, marketing-aibox.v.mitvos.com, m.airchina.com.cn, haojia.m.smzdm.com, user-api.smzdm.com, app-api.smzdm.com, haojia-api.smzdm.com, homepage-api.smzdm.com, article-api.smzdm.com, qianbao.smzdm.com, s-api.smzdm.com, post.m.smzdm.com, *mangaapi.manhuaren.*, www.oschina.net, api3.cls.cn, pmbservice.bosc.cn, pic*.chelaile.net.cn, api.chelaile.net.cn, atrace.chelaile.net.cn, web.chelaile.net.cn, cdn.*.chelaileapp.cn, api.jiahui.com, ecssmobile.e-chinalife.com, m.prod.app.hsbcfts.com.cn, mobileapi.xiamenair.com, booking.bestwehotel.com, foodie-api.yiruikecorp.com, api.ulife.group, api.wfdata.club, api.feng.com, god.gameyw.netease.com, ok.166.net, se-api.djiits.com, app.zhuanzhuan.com, m2.cmbwinglungbank.com, blog.nilbt.com, spamblocker-api.zeekstudio.com, api.xiaoyuzhoufm.com, client.app.coc.10086.cn, app.10086.cn, gateway.benewtech.cn, ntt-app.benewtech.cn, 180.76.76.112, aiqicha.baidu.com, b2baifanfan.baidu.com, *.bankcomm.com, *.bankcomm.cn, tagit.hyhuo.com, j1.pupuapi.com, *.pangolin-sdk-toutiao.*, *.pstatp.com, *.pstatp.com.*, *.pglstatp-toutiao.com.*, *.pglstatp-toutiao.com, gurd.snssdk.com, gurd.snssdk.com.*, *default.ixigua.com, lf-cdn-tos.bytescm.com, tnc3-alisc1.zijieapi.com, app-izz.zhengzhou.gov.cn, lamb.lakala.com, wallet.lakala.com, *.weibo.cn, *.weibo.com, api-mifit*.zepp.com, a.line.me, ad.line-scdn.net, gw.line.naver.jp, legy.line-apps.com, w.line.me, buy.line.me, crs-event.line.me, obs.line-scdn.net, d.line-scdn.net, cix.line-apps.com, scdn.line-apps.com, sch.line.me, uts-front.line-apps.com, static.line-scdn.net, nelo2-col.linecorp.com, jiguang.sptcc.com, online.sptcc.com, tg.feidee.com, yunmk.feidee.net, api.feidee.net, yun.feidee.net, mime.baidu.com, api.yikaobang.com.cn, awg.enmonster.com, api.gameplus.qq.com, www.banyuetanapp.com, img.jiemian.com, *.rsscc.com, cdn.133.cn, z.onewo.com, t1.market.xiaomi.com, api.jr.mi.com, sq.iyunmai.com, restapi.iyunmai.com, apisvr.iyunmai.com, issuecdn.baidupcs.com, air-matters.com, p0.pipi.cn, api.touker.com, daoyu.sdo.com, douyucdn.cn, rtbapi.douyucdn.cn, staticlive.douyucdn.cn, capi.douyucdn.cn, apiv2.douyucdn.cn, venus.douyucdn.cn, appapi.51job*.com, cupid.51job*.com, api*.futunn.com, l*.51fanli.net, ccsp-egmas.sf-express.com, ucmp.sf-express.com, fintechappdr.cgws.com, edata.bank.ecitic.com, autoload.bank.ecitic.com, appwk.baidu.com, acs.m.taobao.com, edu.51cto.com, wanciwangdata.oss-cn-*.aliyuncs.com, recite.perfectlingo.com, go.babytree.com, api.babytree.com, plough.babytree.com, mapiweb.babytree.com, 103.37.155.60, *.dianping.com, img.meituan.net, p.meituan.com, rms.meituan.com, www.dpfile.com, awp-assets.meituan.net, s3plus.meituan.net, p*.meituan.net, ddplus.meituan.net, api.u51.com, download1.bankcomm.com, mobs.dl.bankcomm.com, base.mkzcdn.com, y.gtimg.cn, news.ssp.qq.com, sports3.gtimg.com, capi.mwee.cn, api.taptapdada.com, csc-service.sgcc.com.cn, osg-service.sgcc.com.cn, open.fitdays.cn, apis.lifeweek.com.cn, mapi.sichuanair.com, appdmkj.5idream.net, *.boohee.com, *.boohee.cn, bohe.sfo-tx-shanghai-01.saas.sensorsdata.cn, pages.trip.com, download.trip.com, m.trip.com, p*.pstatp.com, xyst.yuanfudao.com, peisongapi.meituan.com, portal.zjzwfw.gov.cn, *.mgtv.com, amap-aos-info-nogw.amap.com, m*.amap.com, oss.amap.com, sns.amap.com, wmapi.meituan.com, p*.meituan.net, s3plus.meituan.net, mobile.1qianbao.com, maicai.api.ddxq.mobi, gw.api.ddxq.mobi, user.api.ddxq.mobi, bd-api.kuwo.cn, app.peopleapp.com, stat.peopleapp.com, adstatic.peopleapp.com, i.ys7.com, api.ys7.com, api*.bybutter.com, ya-sdn.ysepay.com, amdc.m.taobao.com, acs.m.taobao.com, acs-m.freshippo.com, trade-acs.m.taobao.com, us.l.qq.com, ossweb-img.qq.com, mlol.qt.qq.com, www.upwork.com, sfo.mddcloud.com.cn, mob.mddcloud.com.cn, mobads-pre-config.cdn.bcebos.com, tower.ubixioe.com, api.m.mi.com, shop-api.retail.mi.com, 500px.com.cn, gw-passenger.01zhuanche.com, img.yun.01zhuanche, sso.ifanr.com, fuwu.nhsa.gov.cn, dss0.bdstatic.com, tb1.bdstatic.com, tb2.bdstatic.com, ss0.bdstatic.com, gss0.bdstatic.com, newclient.map.baidu.com, file.cibfintech.com, mgs.cncbinternational.com, webcast-open.douyin.com, lf-cdn-tos.bytescm.com, mres.aibank.com, operationapi.fosunhanig.com, ad.shunchangzhixing.com, api.bwton.com, lofter.lf127.net, capis*.didapinche.com, www.didapinche.com, mall.meituan.com, mobileapi.chebada.com, a.ajmide.com, s.ajmide.com, gha.ghac.cn, open.qyer.com, media.qyer.com, zone.guiderank-app.com, api.m.jd.com, *.jddebug.com, bdsp-x.jd.com, dsp-x.jd.com, storage.360buyimg.com, img*.360buyimg.com, storage.jd.com, api.charmdeer.com, iobs.pingan.com.cn, hcz-member.pingan.com.cn, maam.pingan.com.cn, app.badmintoncn.com, www.onstar.com.cn, api.shanghaionstar.com, gateway.36kr.com, api.mgzf.com, app.homeinns.com, oxadmin.cp.com.cn, *.pipix.com, learn.chaoxing.com, api.51credit.com, apimobile.meituan.com, img.meituan.net, p*.meituan.net, www.meituan.com, s3plus.meituan.net, w.meituan.net, flowplus.meituan.net, portal-portm.meituan.com, sqt.meituan.com, apps.teamair.cn, mobile-consumer-sapp.chery.cn, 118.178.214.118, dapis.mting.info, display.wting.info, static.xyzq.cn, b.appsimg.com, mapi.appvipshop.com, gateway.shouqiev.com, mapi.txcmapp.com, h5.m.goofish.com, dinamicx.alibabausercontent.com, g.alicdn.com, acs.m.goofish.com, g-acs.m.goofish.com, cdn.moji.com, api.ncarzone.com, gfp.veta.naver.com, api.hanju.koudaibaobao.com, ossgw.alicdn.com, zconfig.alibabausercontent.com, api.winbull8.com, qimg.cdnmama.com, cdn.jlbank.com.cn, syh.zybang.com, www.zybang.com, gw.aihuishou.com, app.missevan.com, e-static.aia.com.cn, c.zhangle.com, live.inst-service.htsc.com, geetest.htsc.com, ios.wps.cn, *.kingsoft-office-service.com, tiance.wps.cn, ovs-shopwindow-server*.wps.com, yunbusiness.ccb.com, waimai-guide.ele.me, xc.ccblife.ccb.com, api.sfacg.com, tk.lanjiyin.com.cn, app.yinxiang.com, cds.wifi188.com, pan-api.bitqiu.com, ext-svc.xiaopeng.com, nnapp.cloudbae.cn, ecloud.tppension.cntaiping.com, api.huachenjie.com, open.e.kuaishou.cn, ad.shunchangzhixing.com, zlsdk.1rtb.net, dl-cu-hz.lechange.cn, api.petkit.cn, static.95508.com, 8.95508.com, wap.cgbchina.com.cn, cdn.sdb.com.cn, rsb.pingan.com.cn, b.pingan.com.cn, dl.wechat.com, payapp.weixin.qq.com, mp.weixin.qq.com, weixin110.qq.com, security.wechat.com, mkt-gateway.tuhu.cn, cl-gateway.tuhu.cn, gateway.tuhu.cn, jad-api.jin10.com, api.kkmh.com, cdn-api.kkmh.com, h5.kuaikanmanhua.com, cdn-h5.kuaikanmanhua.com, topic.kkmh.com, cdn-topic.kkmh.com, pay.kkmh.com, cdn-pay.kkmh.com, shop.kkmh.com, cdn-shop.kkmh.com, social.kkmh.com, cdn-social.kkmh.com, cdns.chinastock.com.cn, mars.ccc.cmbchina.com, marscc.bcs.cmbchina.com, contentcc.bcs.cmbchina.com, intellicc.b*s.cmbchina.com, *mbasecc.b*s.cmbchina.com, interactivecc.b*s.cmbchina.com, yummy2web01-edge-dmz.bcs.cmbchina.com, mapi.chaogejiaoyu.com, mada-travel.17u.cn, ebk.17u.cn, app.10099.com.cn, delivery-api.imdada.cn, mapi.mafengwo.cn, ih2.ireader.com, book.img.ireader.com, recommend.10jqka.com.cn, client.tujia.com, www.inoreader.com, stlib.qbb6.com, api.qbb6.com, apipt.qbb6.com, apicommunity.qbb6.com, webapi.qbb6.com, snailsleep.net, order-app-api.lbdj.com, api-miprint.hannto.com, api.indeedpower.com, ssp.soulapp.cn, api-account.soulapp.cn, api-a.soulapp.cn, api-chat.soulapp.cn, api-user.soulapp.cn, api-pay.soulapp.cn, post.soulapp.cn, gateway-mobile-gray.soulapp.cn, api-global.soulapp.me, zua.zhidiantianxia.cn, direct.z-bank.com, djcapp.game.qq.com, mall.abchina.com.cn, midc.cdn-static.abchina.com.cn, mb-mbc.cdn-static.abchina.com.cn, 7n.bczcdn.com, tv.qiaohuapp.com, lcen.xiaote.net, wcprd.hilton.com.cn, ztoread.ziroom.com, adpai.thepaper.cn, mbank.grcbank.com, client-api-v*.oray.com, slapi.oray.net, hd.xiaojukeji.com, ct.xiaojukeji.com, omgup*.xiaojukeji.com, res.xiaojukeji.com, as.xiaojukeji.com, freight.xiaojukeji.com, ut.xiaojukeji.com, api.udache.com, pt-starimg.didistatic.com, conf.diditaxi.com.cn, common.diditaxi.com.cn, static.frdic.com, static-main.frdic.com, api.eudic.net, tfsmy.chengdu.gov.cn, tft-app.cdtft.cn, api5.youonbike.com, static.creditcard.hxb.com.cn, explorer.tratao.com, tqt.weibo.cn, api2.helper.qq.com, imgcache.qq.com, mtteve.beacon.qq.com, vv.video.qq.com, qt.qq.com, y.gtimg.cn, splashqqlive.gtimg.com, qzonestyle.gtimg.cn, discuz.gtimg.cn, bla.gtimg.com, mmgr.gtimg.com, bk.bingo.qq.com, mi.gdt.qq.com, www.baidu.com, api.map.baidu.com, fcvbjbcebos.baidu.com, cover.baidu.com, afd.baidu.com, issuecdn.baidupcs.com, update.pan.baidu.com, video-dsp.pddpic.com, t-dsp.pinduoduo.com, images.pinduoduo.com, amdc.m.taobao.com, gw.alicdn.com, heic.alicdn.com, g.alicdn.com, yixiu-abtest.alicdn.com, img1.126.net, nex.163.com, g1.163.com, c.m.163.com, www.google.com, api*.musical.ly, api-access.pangolin-sdk-toutiao.com, is.snssdk.com, cdn.api.fotoable.com, cloud.bluecardsoft.com, static.95508.com, mps.95508.com, tiku.fenbi.com, market-api.fenbi.com, apiproxy.zuche.com, www.caixin.com, cxdata.caixin.com, entities.caixin.com, gateway.caixin.com, mediacloud.xiaohongshu.com, edith.xiaohongshu.com, www.xiaohongshu.com, rec.xiaohongshu.com, ci.xiaohongshu.com, manager.aiqiangua.com, api.xbxxhz.com, api.wmpvp.com, res.kfc.com.cn, cn-app.narwaltech.com, oneapp-api.faw-vw.com, www.1314zhilv.com, api.xiangji.qq.com, pss.txffp.com, api.tipsoon.com, a.sinopecsales.com, acs.m.taobao.com, dorangesource.alicdn.com, amdc.m.taobao.com, syt.leshuazf.com, m.fqfin.cn, d.psbc.com, emisdatacenterhk.hafoo.com.hk, pocketuni.net, cdnmobibank.bankofbeijing.com.cn, router-app-api.jdcloud.com, static1.keepcdn.com, api.gotokeep.com, kad.gotokeep.com, cstore-en-public-tx.seewo.com, adapi.izuiyou.com, wx.17u.cn, tcmobileapi.17usoft.com, m.ly.com, mobileapi.ly.com, mobile-api2011.elong.com, mobilehotelapi.elong.com, app.home.360.cn, vv.video.qq.com, apd-vlive.apdcdn.tc.qq.com, apd-*.v.smtcdns.com, ossgw.alicdn.com, rs.creditcard.cmbc.com.cn, cdn-xyk-app.bankofbeijing.com.cn, -i.vip.iqiyi.com, *.iqiyi.com, wapi.kuwo.cn, appi.kuwo.cn, audiobookpay.kuwo.cn, mgxhtj.kuwo.cn, nmobi.kuwo.cn, searchrecterm.kuwo.cn, musicpay.kuwo.cn, vip*.kuwo.cn, *tieba*.baidu.com, dict.youdao.com, api-overmind.youdao.com, cdke.youdao.com, dictvip-business.youdao.com, dsp-impr2.youdao.com, impservice.dictapp.youdao.com, oral.youdao.com, oimage*.ydstatic.com, c.kuaiduizuoye.com, www.kuaiduizuoye.com, apivip.kuaiduizuoye.com, cdn-evone-ceph.echargenet.com, tianqi.2345.com, wrapper.cyapi.cn, starplucker.cyapi.cn, mea.meitudata.com, h5.xiuxiu.meitu.com, api.xiuxiu.meitu.com, api-sub.meitu.com, api.posters.meitu.com, r6.mo.baidu.com, res.mi.baidu.com, mime.baidu.com, mbd.baidu.com, apicloud.zol.com.cn, api.mcd.cn, ios.jjwxc.com, appapi.huazhu.com, hweb-hotel.huazhu.com, hweb-manager.huazhu.com, fbchina.flipchina.cn, app.hbooker.com, easyreadfs.nosdn.127.net, p.du.163.com, *.58cdn.com, app.58.com, pic?.ajkimg.com, acs-m.alijk.com, img0*.benlailife.com, gae2-spclient.spotify.com, guc3-spclient.spotify.com, spclient.wg.spotify.com, www.thaiairways.com, lban.spdb.com.cn, wap.spdb.com.cn, api.club.lenovo.cn, www.icourse163.org, acs.m.taobao.com, guide-acs.m.taobao.com, poplayer.template.alibaba.com, app.bilibili.com, grpc.biliapi.net, api.bilibili.com, api.live.bilibili.com, upos-sz-static.bilivideo.com, www.haixue.com, shopapi.io.mi.com, helper.2bulu.com, backservice.offerxiansheng.com, upload-bbs.mihoyo.com, api.izuiyou.com, mercury-gateway.ixiaochuan.cn, dict-mobile.iciba.com, mobile-pic.cache.iciba.com, service.iciba.com, swdlcdn.eastmoney.com, cache.bydauto.com.cn, hfapp-service.qweather.net, zgrb.epicc.com.cn, venus.yhd.com, api*.sparke.cn, www.linkedin.com, ams-cdn.cdtft.cn, support.you.163.com, m.you.163.com, yanxuan.nosdn.127.net, qadx.qinlinad.com, member.alipan.com, api.alipan.com, api.flydigi.com, dsp.fcbox.com, external.fcbox.com, userpms-api.suh.cn, patient-api.suh.cn, oneapph5.dongfeng-nissan.com.cn, gw.xiaocantech.com, web2.realtech-inc.com, ssp.dzh.com.cn, pv.elife.icbc.com.cn, mgs.wallet.pbcdci.cn, fmapp.chinafamilymart.com.cn, api-marketing.zhinengxiyifang.cn, adsoss.zhinengxiyifang.cn, yyfapi.huatu.com, ocfapi.huatu.com, api.xiachufang.com, m.client.10010.com, res.mall.10010.cn, app.95598pay.com, lchttpapi.xczim.com, ecard.shenzhentong.com, ptmpcap.caocaokeji.cn, cap.caocaokeji.cn, api.taou.com, open.taou.com, h3.open.taou.com, mgesq.api.mgtv.com, beta-api.crunchyroll.com, service.busi.inke.cn, api.sodalife.xyz, thor.weidian.com, apigateway.gaodun.com, hmbaby.simshine.cn, rr*.googlevideo.com, youtubei.googleapis.com, ap*-ios.zhipin.com, app.chinahxzq.com.cn, napi.ithome.com, open.e.kuaishou.com, v*.wufazhuce.com, app.api.d3yuiw4.com, api.21ec74.com, api-sams.walmartmobile.cn, mpcs.suning.com, image.suning.com, luckman.suning.com, api.17gwx.com, e.dangdang.com, api.dangdang.com, mapi.dangdang.com, *.xima*.*.com, *.xmcdn.com, apiwz.midukanshu.com, ma-adx.ctrip.com, mbd.baidu.com, mcmm.caiyun.feixin.10086.cn, mrp.mcloud.139.com, middle.yun.139.com, jzts.cmpassport.com, dq.dxy.cn, saas.hpplay.cn, myusmile.online, wemallh5.usmile.com, www.myusmile.online, jiucaigongshe.oss-cn-beijing.aliyuncs.com, xxyx-client-api.xiaoxiaoyouxuan.com, m.tuniu.com, api.gongkaoleida.com, www.iyingdi.cn, jdread-api.jd.com, japi.233.com, promote-trx.helipay.com, access.mypikpak.com, gaia.ch.com, appmedia.springairlines.com, cdn.kuaidi100.com, p.kuaidi100.com, kano.guahao.cn, app.wy.guahao.com, api.laifeng.com, pan.baidu.com, ndstatic.cdn.bcebos.com, staticsns.cdn.bcebos.com, issuecdn.baidupcs.com, update.pan.baidu.com, fc-video.cdn.bcebos.com, rp.hpplay.cn, cili.xfuse.fun, compus.xiaofubao.com, cdn.wup.huya.com, business.msstatic.com, cdnfile1.msstatic.com, ut2.shuqistat.com, dsp.toutiao.com, sf3-be-pack.pglstatp-toutiao.com, api-access.pangolin-sdk-toutiao.com, sq.sljkj.com, ocean.shuqireader.com, img-tailor.11222.cn, message.shuqireader.com, feedback.uc.cn, *.shuqireader.com, 101.91.69.26, admin.hydlight.com, cdn.cmgadx.com, images.client.vip.xunlei.com, api-shoulei-ssl.xunlei.com, conf-m-ssl.xunlei.com, nam.veta.naver.com, www.okx.com, *.kakamobi.cn, cheyouquan.kakamobi.com, mcbd.maiche.com, smart.789.image.mucang.cn, api.duitang.com, www.duitang.com, social.blued.cn, pacdn.m.stock.pingan.com, mbs.boc.cn, cdn1.mbs.boc.cn, list-app-m.i4.cn, choicegw.eastmoney.com, choicegw2.eastmoney.com, innovactivity.eastmoney.com, hoapp.juneyaoair.com, m.juneyaoair.com, shopping.juneyaoair.com, y.gtimg.cn, music.y.qq.com, quanguo.mygolbs.com, fastbuyer.zbj.com, jia.360.cn, mpaas1.bosc.cn, dfg.bosc.cn, gdlf.bosc.cn, mgs1.bosc.cn, www.ahzs10000.com, api-cfg.wtzw.com, m.ibuscloud.com, umerp.umetrip.com, umerp.umetrip.com.cn, home.umetrip.com, bkclient.umetrip.com.cn, sns.umetrip.com, activity.umetrip.com, top-widgets-api.xiaozujian.com, g*.dushu365.com, cloud.189.cn, zt-app.go189.cn, appkefu.189.cn, api.zcool.com.cn, api.internetofcity.cn, api.cloud.189.cn, new-app-api.ylyk.com, prom.mobile.gome.com.cn, push.it.10086.cn, oss.jegotrip.com.cn, www.gaoding.com, mrobot.pconline.com.cn, mrobot.pcauto.com.cn, agent-count.pconline.com.cn, agent-count.pcauto.com.cn, edit.sinaapp.com, mobile.cmbchina.com, webappcfg.paas.cmbchina.com, entry-gateway.paas.cmbchina.com, api.xiaoheihe.cn, app.dewu.com, cdn.poizon.com, 3g.csair.com, szdmobile.suzhou.gov.cn, app.xinpianchang.com, www.skyscanner.com, dsa-mfp.fengshows.cn, api.fengshows.com, api-c.liepin.com, api-ac.liepin.com, api-wanda.liepin.com, app.api.versa-ai.com, static01.versa-ai.com, c.m.163.com, gw.m.163.com, nex.163.com, alt-r.my.com, imgx.jampp.com, 4gimg.map.qq.com, 3gimg.qq.com, dxy.com, interface*.music.163.com, m.pvp.xoyo.com, acs.youku.com, push.m.youku.com, un-acs.youku.com, www.gcores.com, dualstack*.amap.com, oss-zjrs.haier.net, zj.haier.net, img*.10101111cdn.com, image.spdbccc.com.cn, app.flymodem.com.cn, www.flyert.com, www.flyert.com.cn, www.flyertrip.com, www.flyertrip.com.cn, *.i18n-pglstatp.com, qde.qunar.com, homefront.qunar.com, client.qunar.com, qimgs.qunarzz.com, slugger.qunar.com, api.jxedt.com, gouche.ksedt.com, op.ksedt.com, guanyu.longfor.com, ios.sspai.com, i*.hdslb.com, manga.bilibili.com, dispatcher.camera360.com, facade-api.black-unique.com, r.inews.qq.com, interface.aomiapp.com, api-ad-product.huxiu.com, www.cmbc.com.cn, ios.sogou.com, android.sogou.com, h5api.sginput.qq.com, sec.sginput.qq.com, dili.bdatu.com, wap.ngchina.cn, fx.service.kugou.com, gateway.kugou.com, gatewayretry.kugou.com, gzacshow.kugou.com, m1fxgroup.kugou.com, hwstore.kugou.com, ep.kugou.com, mobile-api2011.elong.com, webboot.zhangyue.com, saad.ms.zhangyue.net, portal-xunyou.qingcdn.com, app-api.niu.com, api.m.jd.com, capi.lkcoffee.com, ecapi.lkcoffee.com, m.lkcoffee.com, img*.lkcoffee.com, api.catchtable.net, jz.wacaijizhang.com, api.vistopia.com.cn, app-gw.csdn.net, gw.csdn.net, image1.ccb.com, imageadv.ccb.com, cy.cloud.ccb.com, open3.vistastory.com, api.btyjscl.com, apidd.btyjscl.com, vapp.tmuyun.com, api-one-wscn.awtmt.com, api.wallstreetcn.com, api.wallstcn.com, app-cdn.2q10.com, iqushangwang.8quan.com, iosapi.peiyinxiu.com, api.sogaha.cn, www.shihuo.cn, sh-gateway.shihuo.cn, static.shihuocdn.cn, m.hnair.com, app.hnair.com, pic.edaijia.cn, api-cslp-emt.amazon.cn, api.globalstore.amazon.cn, api.nj.nbtv.cn, gsp.gacmotor.com, api.ycapp.yiche.com, cheyouapi.ycapp.yiche.com, api.gamer.com.tw, ggc.miguvideo.com, public-deliver*.miguvideo.com, recommend-dy.miguvideo.com, app-sc.miguvideo.com, common-sc.miguvideo.com, ggic*.miguvideo.com, api.swiftgram.app, hwimg.beingfine.cn, learnywhere.cn, lens.leoao.com, home.mi.com, cn-acs.m.cainiao.com, guide-acs.m.taobao.com, netflow-mtop.cainiao.com, api.caijingmobile.com, m.caijing.com.cn, api.17kjs.com, cgbank.oss-cn-shenzhen.aliyuncs.com, app*.ddpai.com, online.aicarmap.com, st7niu.aicarmap.com, d.socdm.com, app-api.pixiv.net, api-release.wuta-cam.com, res-release.wuta-cam.com, huichuan.sm.cn, stars.shuqireader.com, open-cms-api.quark.cn, api.coolapk.com, e.jparking.cn, sytgate.jslife.com.cn, *.souhu.com, appconf.mail.163.com, client.mail.163.com, support.you.163.com, gw.chuangkit.com, pcmx.autohome.com.cn, app2.autoimg.cn, j5.dfcfw.com, appactive.1234567.com.cn, www.tailgdd.com, shcss.suning.com, www.bodivis.com.cn, lanfanapp.com, service.4gtv.tv, api.douban.com, api.zhuishushenqi.com, b.zhuishushenqi.com, aes.acfun.cn, api-new.app.acfun.cn, tiku.zhan.com, app.meruki.cn, api.cdmcaac.com, app.variflight.com, app.mixcapp.com, mlife.jf365.boc.cn, amdc.m.ele.me, g.alicdn.com, nr-op.elemecdn.com, cube.elemecdn.com, mage.if.qidian.com, magev*.if.qidian.com, webcdn.m.qq.com, api.00bang.cn, apapia-sqk.manmanbuy.com, app.ceair.com, preprod.cdzghome.com, ump.sz.creditcard.ecitic.com, m.creditcard.ecitic.com, smkmp.96225.com, ap.dongqiudi.com, ap.dongdianqiu.com, apps.api.ke.com, xhtz.oss-cn-guangzhou.aliyuncs.com, m.360buyimg.com, ms.jr.jd.com, b-api.ins.miaopai.com, bp-api.bestv.com.cn, api.rr.tv

@@ -396,8 +396,18 @@ def collect_dns_outputs(text: str, *, ignore: set[str] | None = None) -> DnsOutp
     return outputs
 
 
-def _write_rule_set(path: Path, header: str, outputs: DnsOutputs) -> int:
+def _write_rule_set(
+    path: Path,
+    header: str,
+    outputs: DnsOutputs,
+    extra_lines: list[str] | None = None,
+) -> int:
     lines = rule_set_lines(outputs)
+    seen = set(lines)
+    for line in extra_lines or []:
+        if line not in seen:
+            lines.append(line)
+            seen.add(line)
     body = header.rstrip('\n') + '\n' + '\n'.join(lines) + '\n'
     atomic_write(path, body)
     return len(lines)
@@ -420,6 +430,9 @@ def _write_host_wildcard_set(path: Path, header: str, outputs: DnsOutputs) -> in
 
 def build() -> dict:
     outputs = collect_dns_outputs(fetch_cats_team_dns())
+    from httpdns import extra_rule_set_lines_from_outputs
+
+    extra_lines, httpdns_stats = extra_rule_set_lines_from_outputs(outputs)
     stamp = time.strftime('%Y-%m-%d %H:%M:%S')
     header_common = (
         f'# Cats-Team AdRules dns.txt @ {stamp}\n'
@@ -429,8 +442,10 @@ def build() -> dict:
     rule_count = _write_rule_set(
         RESULTANT_DIR / 'ad.rule-set',
         header_common
-        + '\n# ||domain^→DOMAIN-SUFFIX | hosts→DOMAIN | ||.^→DOMAIN-WILDCARD',
+        + '\n# ||domain^→DOMAIN-SUFFIX | hosts→DOMAIN | ||.^→DOMAIN-WILDCARD'
+        + '\n# BlockHttpDNS IP-CIDR 与 Cats-Team 未覆盖域名附于文末',
         outputs,
+        extra_lines,
     )
     # 兼容统计：纯域名列表
     write_list(
@@ -468,7 +483,9 @@ def build() -> dict:
         f'{st.get("ip_hosts", 0)} IP, {st.get("subdomain_only", 0)} ||.^ wildcard, '
         f'{st.get("wildcard_hosts", 0)} ||* wildcard), '
         f'{st.get("exceptions", 0)} @@ exceptions, '
-        f'{keyword_count} keywords, {outputs.idna_skipped} idna-skipped'
+        f'{keyword_count} keywords, {outputs.idna_skipped} idna-skipped, '
+        f'httpdns +{httpdns_stats.get("ip", 0)} IP / '
+        f'+{httpdns_stats.get("domain", 0)} domain'
     )
     pipe_eligible = st.get('pipe_eligible', 0)
     coverage_gap = max(
@@ -494,6 +511,8 @@ def build() -> dict:
         'subdomain_only': st.get('subdomain_only', 0),
         'wildcard_hosts': st.get('wildcard_hosts', 0),
         'exceptions': st.get('exceptions', 0),
+        'httpdns_ip': httpdns_stats.get('ip', 0),
+        'httpdns_domain': httpdns_stats.get('domain', 0),
     }
 
 

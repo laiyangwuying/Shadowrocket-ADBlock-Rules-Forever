@@ -7,6 +7,7 @@ import re
 from pathlib import Path
 
 from build_util import FACTORY_ROOT, atomic_write, log
+from mitm_exclude import prepend_mitm_excludes
 
 REPO_ROOT = FACTORY_ROOT.parent
 MODULE_ROOT = REPO_ROOT / 'module'
@@ -50,6 +51,7 @@ DROP_RULE_VALUES = frozenset(
 DROP_REWRITE_NEEDLES = (
     'httpdns.bilivideo.com',
     'mediacloud.xiaohongshu.com/api/httpdns',
+    'mobile.12306.cn',
 )
 
 # 已确认会误伤正常功能的第三方脚本：这些脚本的拦截条件与其目标接口的正常用途
@@ -75,7 +77,13 @@ DROP_MITM_HOSTS = frozenset(
         'api.github.com',
         'doh.pub',
         'httpdns.bilivideo.com',
+        'mobile.12306.cn',
     }
+)
+
+_IP_CIDR6_RE = re.compile(r'^IP-CIDR6\s*,', re.I)
+_REWRITE_SECTIONS = frozenset(
+    {'url rewrite', 'map local', 'body rewrite', 'header rewrite', 'script'}
 )
 
 _RULE_RE = re.compile(
@@ -108,10 +116,14 @@ def sanitize_module_text(text: str) -> tuple[str, dict[str, int]]:
             if m and m.group(2).strip().lower() in DROP_RULE_VALUES:
                 stats['rules'] += 1
                 continue
+            if _IP_CIDR6_RE.match(s):
+                out.append(_IP_CIDR6_RE.sub('IP-CIDR,', raw, count=1))
+                stats['rules'] += 1
+                continue
             out.append(raw)
             continue
 
-        if section == 'url rewrite':
+        if section in _REWRITE_SECTIONS:
             if s and not s.startswith('#') and _needle_hit(s, DROP_REWRITE_NEEDLES):
                 stats['rewrites'] += 1
                 continue
@@ -129,10 +141,12 @@ def sanitize_module_text(text: str) -> tuple[str, dict[str, int]]:
                 for host in (h.strip() for h in rest.split(',')):
                     if not host:
                         continue
-                    if host.lower() in DROP_MITM_HOSTS:
+                    bare = host.lower().lstrip('-').lstrip('*.')
+                    if host.lower() in DROP_MITM_HOSTS or bare in DROP_MITM_HOSTS:
                         stats['mitm_hosts'] += 1
                         continue
                     keep.append(host)
+                keep = prepend_mitm_excludes(keep)
                 out.append(prefix + ', '.join(keep))
                 continue
             out.append(raw)
@@ -164,9 +178,9 @@ def build() -> dict:
         new, st = sanitize_module_text(old)
         for k in totals:
             totals[k] += st[k]
-        dropped = st['rules'] + st['rewrites'] + st['mitm_hosts'] + st['scripts']
-        # 无剔除时不写盘，避免仅因换行符规范化产生无意义 diff
-        if dropped and new != old:
+        old_norm = old.replace('\r\n', '\n').replace('\r', '\n')
+        # 无实质变化时不写盘，避免仅因换行符规范化产生无意义 diff
+        if new != old_norm:
             atomic_write(path, new)
             changed += 1
             log(

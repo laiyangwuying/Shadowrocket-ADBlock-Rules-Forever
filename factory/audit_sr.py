@@ -94,6 +94,10 @@ def _issues_from_modules() -> list[str]:
         mitm = text.split('[MITM]', 1)[1].split('[', 1)[0]
         if 'hostname' in mitm.lower() and '%APPEND%' not in mitm.upper():
             issues.append(f'{path.name}: [MITM] hostname 未使用 %APPEND%，可能覆盖其他模块')
+        for raw in text.splitlines():
+            if raw.strip().upper().startswith('IP-CIDR6'):
+                issues.append(f'{path.name}: 不支持 IP-CIDR6，应改为 IP-CIDR: {raw.strip()[:80]}')
+                break
     return issues
 
 

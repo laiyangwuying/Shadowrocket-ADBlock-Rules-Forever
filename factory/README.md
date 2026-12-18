@@ -55,17 +55,19 @@ GFWList 不能无损转换为 SR 规则，所以这里是对 GFWList 的补充�
 
 **resultant/ad.rule-set**
 
-广告规则集，由 `ad.py` 从 Cats-Team dns.txt 生成；每行含规则类型，conf 通过 `RULE-SET` 引用。
+广告规则集，由 `ad.py` 从 Cats-Team dns.txt 生成；每行含规则类型，conf 通过 `RULE-SET` 引用。文末追加 blackmatrix7 `BlockHttpDNS` 中 Cats-Team 尚未覆盖的 IP / 域名（主要是按 IP 直连的 HTTPDNS）。拉取失败时回退 `template/block_httpdns.list`。
 
 **resultant/cats_team_rewrite.list → AdBlock.module**
 
 `ad_cats_team.py` 从 Cats-Team `adblock.txt`（国际 ABP 列表）转成 URL Rewrite，**只保留 MITM 名单能覆盖的目标**：rewrite 必须解密 HTTPS 才生效，目标域名不在 `[MITM] hostname` 里的规则永不命中。实测 8.5 万条里 99.98% 属于这类，过滤后仅剩约 24 条，`AdBlock.module` 从 4.4MB 降到 29KB。
 
-真正干活的是 `template/adblock_rewrite_static.txt`（人工维护，261 条 / 161 个 App，按 App + 路径精确匹配）。新增 App 支持时改这个文件，不要指望自动拉取的那部分。
+真正干活的是 `template/adblock_rewrite_static.txt`（人工维护，按 App + 路径精确匹配）。可莉 `blockAds` 里当前 MITM 已覆盖的 Map Local / Body Rewrite 分别放在 `template/adblock_map_local.txt` 与 `template/adblock_body_rewrite.txt`，由 `ad_module.py` 写入 `AdBlock.module`。新增 App 支持时改这些模板，不要指望自动拉取的那部分。
 
 **MITM 必须与规则同步**：`template/adblock_mitm_hosts.txt` 里的 hostname 决定哪些域名能被解密。曾发现 52 个域名有精确规则但不在 MITM 名单（贴吧 `c.tieba.baidu.com`、爱奇艺 `iface.iqiyi.com`、腾讯视频 `vv.video.qq.com`、美团 `wmapi.meituan.com` 等），这些规则全部空转。补齐后静态模板生效数从 166 提到 217（83%）。
 
 加规则前先确认目标域名已在 MITM 名单里，否则规则永远不会命中。例外：`*.apple.com` / `*.icloud.com` 绝不能加 MITM（iOS 证书策略严格），相关规则只能删除。
+
+银行 / 支付域名写在 `template/mitm_exclude_hosts.txt`，构建时以 `-domain,-*.domain` 插到各模块 `[MITM] hostname` 列表前面（Shadowrocket 2.2.76 起排除项需靠前）。雪球 / 富途 / 国泰君安 / WPS 仍由 AdBlock 解密去广告，不进排除名单。
 
 **resultant/ad.set**
 
@@ -165,10 +167,11 @@ legacy 镜像，与 `ad.set` 内容一致。
 |------|------------------|------|
 | `AdBlock.module` | **会** | `ad_module.py` 从 Cats-Team 重建 |
 | `YouTubeNoAd` / `DiDiClean` / `RedBook` | **会** | `module_urls.txt` → `fetch_vendor_modules.py` 拉取 iab0x00 |
-| `wechatAdBlock` / `appAdBlock` / `adultraplus` / `aqc` | **否**（策略正文不重拉） | 仓库内嵌；`sanitize_modules.py` 每次构建剔除易误伤规则；`vendor_scripts.py` 镜像 `.js` |
+| `appAdBlock` | **会** | `module_urls.txt` 拉取 zirawell；随后 `sanitize_modules.py` 去掉 12306 `mobile.12306.cn`、改写 `IP-CIDR6`、前置银行/支付 MITM 排除 |
+| `wechatAdBlock` / `adultraplus` / `aqc` | **否**（策略正文不重拉） | 仓库内嵌；`sanitize_modules.py` 每次构建剔除易误伤规则；`vendor_scripts.py` 镜像 `.js` |
 | `scripts/` 下镜像 JS | **会尝试** | 按模块内 URL 重新下载；失败则保留本地 |
 
-误拦截清洗（`sanitize_modules.py`）：在拉取远端模块之后、脚本镜像之前执行。黑名单含 HTTPDNS/DoH、`wxs.qq.com`、腾讯推送/视频 CDN、safebrowsing/Firebase、过宽 KEYWORD，以及 `doh.pub` / GitHub 的 MITM 主机。以后改名单只改该脚本，不必手改 `module/` 成品。
+误拦截清洗（`sanitize_modules.py`）：在拉取远端模块之后、脚本镜像之前执行。黑名单含 HTTPDNS/DoH、`wxs.qq.com`、腾讯推送/视频 CDN、safebrowsing/Firebase、过宽 KEYWORD、`mobile.12306.cn`，以及 `doh.pub` / GitHub 的 MITM 主机。以后改名单只改该脚本，不必手改 `module/` 成品。
 
 ### 已剔除的脚本（`DROP_SCRIPT_NAMES`）
 
@@ -193,8 +196,8 @@ legacy 镜像，与 `ad.set` 内容一致。
 | 来源 | 模块 | 处理 |
 |------|------|------|
 | 构建生成 | `AdBlock.module` | `ad_module.py` |
-| 构建拉取 | `YouTubeNoAd`、`DiDiClean`、`RedBook` | `module_urls.txt` |
-| 仓库内嵌 | `wechatAdBlock`、`appAdBlock`、`adultraplus`、`aqc` | 手工维护；构建只镜像脚本 |
+| 构建拉取 | `YouTubeNoAd`、`DiDiClean`、`RedBook`、`appAdBlock` | `module_urls.txt` |
+| 仓库内嵌 | `wechatAdBlock`、`adultraplus`、`aqc` | 手工维护；构建只镜像脚本 |
 
 **策略：不在 CI 接入 Script-Hub 批量转换**（Surge→SR）。
 
