@@ -106,12 +106,27 @@ legacy 镜像，与 `ad.set` 内容一致。
 - 每日广告增量写在 `factory/resultant/ad.rule-set`，**不会**让 conf 策略数跟着涨
 - 看是否更新：打开 conf 头部注释 `# build … | ad.rule-set=… | gfw=…`，或对比 `build_summary.txt`
 
-定时构建：`main.yml` schedule 挂在默认分支 `release` 上。若仓库长期只有 bot 提交，GitHub 可能停用 schedule（约 60 天）；需在 Actions 页重新启用，或手动 Run workflow。
+定时构建实测（2026-06-14 → 12-17，168 次 schedule）：
+
+- **漏跑 22%**（应 215 次，实到 168）；排除 10-15→11-13 黑屏后仍缺 9%
+- **整点 cron 延迟严重**：`0 0`/`0 12` 的中位延迟 6.2 小时、最长 11.7 小时，只有 9% 在 1 小时内跑
+- **2026-10-15 → 11-13 连续 30 天完全停用**：`closeIssues.yml` 那条独立 cron 也在同一窗口断掉，是仓库级 schedule 停用，不是某个 workflow 写错
+
+对应措施：
+
+| 措施 | 位置 | 作用 |
+|------|------|------|
+| cron 改 `17 0` / `17 12` | `main.yml` | 避开整点高峰，降低排队延迟 |
+| `watchdog.yml` 每 6 小时巡检 | `.github/workflows/watchdog.yml` | 读 `last_build_utc.txt`，超 14h 就 `workflow_dispatch` 补跑 |
+| `concurrency.group: build` 固定分组 | `main.yml` | schedule 的 `github.ref` 是 `release`、push 是 `build`，不固定会两组并行抢推 |
+| `dispatch-release` 用 `!= 'push'` | `main.yml` | watchdog 派发的构建同样需要同步 release |
+
+`watchdog.yml` 在仓库长期无活动、schedule 被停用时也会一起停——那种情况仍需人工 push 或到 Actions 页 Enable。
 
 **Release 同步**：`release.yml` 把 Build 产物拷到 `release`。触发有两条路：
 
 - 人工推 `build` → Build 的 `push` run 成功 → `workflow_run` 正常唤醒 Release
-- 定时 Build → 完成后由 `main.yml` 的 `dispatch-release` 作业显式 `workflow_dispatch`
+- 定时 / watchdog 派发的 Build → 完成后由 `main.yml` 的 `dispatch-release` 作业显式 `workflow_dispatch`
 
 定时那条不能只靠 `workflow_run`：调度器以 `github-actions[bot]` 身份触发上游 run，这种 run 完成后不会派发 `workflow_run`（防递归门禁）。实测 2026-06→12 的 168 次定时构建，0 次唤醒 Release，订阅源因此停在旧数据。另外不要对 `workflow_run` 写 `branches: [build]`——定时 Build 的 `head_branch` 是 `release`，会再过滤掉一批。
 

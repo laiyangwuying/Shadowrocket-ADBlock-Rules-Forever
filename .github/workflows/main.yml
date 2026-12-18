@@ -2,11 +2,11 @@ name: Build Shadowrocket Rules
 
 on:
   schedule:
-    # 每日北京时间 8:00（UTC 00:00）。GitHub 对仅 bot 提交的仓库可能在约 60 天后停用 schedule，
-    # 若 Actions 里看不到定时运行，需在仓库 Actions 页重新 Enable schedule，或手动 Run workflow。
-    - cron: '0 0 * * *'
-    # 备用：北京时间 20:00，降低单次漏跑影响
-    - cron: '0 12 * * *'
+    # 北京时间 08:17 / 20:17。刻意避开整点：GitHub 在每小时整点负载最高，
+    # 整点的 cron 实测中位延迟 6.2h、最长 11.7h（见 factory/README.md）。
+    - cron: '17 0 * * *'
+    # 备用：北京时间 20:17，降低单次漏跑影响
+    - cron: '17 12 * * *'
 
   push:
     branches:
@@ -18,7 +18,9 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: build-${{ github.ref }}
+  # 固定分组：schedule 的 github.ref 是默认分支 release，push 与 watchdog 派发是 build，
+  # 用 ${{ github.ref }} 会分成两组同时跑，随后互相抢推 build。统一成一组串行。
+  group: build
   cancel-in-progress: true
 
 permissions:
@@ -58,12 +60,14 @@ jobs:
           git pull --rebase origin build || true
           git push
 
-  # 定时构建由 GitHub 调度器以 github-actions[bot] 身份触发，这种上游 run 完成后不会
-  # 派发 workflow_run（防递归门禁），Release 因此从未被每日构建唤醒。workflow_dispatch
-  # 是 GITHUB_TOKEN 可以真正创建 run 的例外，这里显式派发，保证产物按序同步到 release。
+  # 显式派发 Release。三条触发路径都要覆盖：
+  #   schedule       → 调度器以 bot 身份触发，上游完成后不派发 workflow_run
+  #   workflow_dispatch（watchdog 兜底）→ 同上，bot 触发
+  #   push（人工推 build）→ workflow_run 能正常唤醒，不必重复派发
+  # 用 != 'push' 而不是 == 'schedule'，否则 watchdog 补跑的构建不会同步 release。
   dispatch-release:
     needs: build
-    if: github.event_name == 'schedule'
+    if: github.event_name != 'push'
     runs-on: ubuntu-latest
     permissions:
       actions: write
