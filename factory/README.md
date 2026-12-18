@@ -160,6 +160,22 @@ legacy 镜像，与 `ad.set` 内容一致。
 
 误拦截清洗（`sanitize_modules.py`）：在拉取远端模块之后、脚本镜像之前执行。黑名单含 HTTPDNS/DoH、`wxs.qq.com`、腾讯推送/视频 CDN、safebrowsing/Firebase、过宽 KEYWORD，以及 `doh.pub` / GitHub 的 MITM 主机。以后改名单只改该脚本，不必手改 `module/` 成品。
 
+### 已剔除的脚本（`DROP_SCRIPT_NAMES`）
+
+对 205 个镜像脚本做过一次全量排查，找出「整段响应置空但条件与广告无关」的三类，已从 `appAdBlock` / `adultraplus` 移除并加入黑名单：
+
+| 脚本 | 拦截条件 | 为什么会误伤 |
+|------|----------|--------------|
+| `sdb.bc66e01272.js` | 所有 `>100KB` 的 JPEG | 不区分广告图与正常大图，平安口袋银行图片会加载失败 |
+| `usmile.b8434c0486.js` | 请求头含任意 `tok*` 字段 | 与是否广告无关，已登录请求全被 204 |
+| `dianping.287750f472.js` | 有 `m-traceid` 而无 `ai/dt/al/u` | 与是否广告无关，点评图片接口会 404 |
+
+另外 `mgw.js`（12306 等 6 家共用）的 12306 重写已移除：它拦 `newHomePage.initData`（首页初始化），脚本本身仍被银行类规则使用，故只删单条引用。
+
+排查方法：扫脚本里的 `body:""` / `status: 204` / `404` 等整段置空写法，再看触发条件是否只针对广告特征。只做字段级删除（`delete xx.ad`）的脚本属正常，不计入。
+
+误伤域名侧的白名单是 `factory/resultant/ad_ignore.list`，支持 `*.example.com` 后缀写法；`audit_sr` 会校验白名单域名没有残留在 `ad.rule-set` / `ad_host_wildcard` 中。
+
 说明：`release` 同步 `module/`，但脚本 raw 地址指向 **`build` 分支**的 `scripts/`（见 `vendor_scripts.py`）。conf 里的 `RULE-SET` 广告库与 module 无关，随 `ad.rule-set` 日更。
 
 ### 来源与 Script-Hub

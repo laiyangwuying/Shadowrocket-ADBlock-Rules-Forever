@@ -52,6 +52,20 @@ DROP_REWRITE_NEEDLES = (
     'mediacloud.xiaohongshu.com/api/httpdns',
 )
 
+# 已确认会误伤正常功能的第三方脚本：这些脚本的拦截条件与其目标接口的正常用途
+# 冲突（不是按「是不是广告」判断），会导致图片/数据加载失败。
+# 逐条依据见 factory/README.md「已剔除的脚本」。
+DROP_SCRIPT_NAMES = frozenset(
+    {
+        # 把所有 >100KB 的 JPEG 直接 204，不区分广告图与正常大图
+        'sdb.bc66e01272.js',
+        # 只要请求头有 tok* 字段就 204，与是否广告无关
+        'usmile.b8434c0486.js',
+        # 只要带 m-traceid 而无 ai/dt/al/u 就 404，与是否广告无关
+        'dianping.287750f472.js',
+    }
+)
+
 # [MITM] hostname 列表中剔除
 DROP_MITM_HOSTS = frozenset(
     {
@@ -78,7 +92,7 @@ def _needle_hit(line: str, needles: tuple[str, ...]) -> bool:
 
 
 def sanitize_module_text(text: str) -> tuple[str, dict[str, int]]:
-    stats = {'rules': 0, 'rewrites': 0, 'mitm_hosts': 0}
+    stats = {'rules': 0, 'rewrites': 0, 'mitm_hosts': 0, 'scripts': 0}
     out: list[str] = []
     section = ''
 
@@ -100,6 +114,9 @@ def sanitize_module_text(text: str) -> tuple[str, dict[str, int]]:
         if section == 'url rewrite':
             if s and not s.startswith('#') and _needle_hit(s, DROP_REWRITE_NEEDLES):
                 stats['rewrites'] += 1
+                continue
+            if s and not s.startswith('#') and any(n in s for n in DROP_SCRIPT_NAMES):
+                stats['scripts'] += 1
                 continue
             out.append(raw)
             continue
@@ -139,7 +156,7 @@ def build() -> dict:
         files.extend(sorted(MODULE_ROOT.glob(pattern)))
 
     changed = 0
-    totals = {'rules': 0, 'rewrites': 0, 'mitm_hosts': 0}
+    totals = {'rules': 0, 'rewrites': 0, 'mitm_hosts': 0, 'scripts': 0}
     for path in files:
         if path.name == 'AdBlock.module':
             continue  # 构建生成，不含此类误伤规则
@@ -147,20 +164,21 @@ def build() -> dict:
         new, st = sanitize_module_text(old)
         for k in totals:
             totals[k] += st[k]
-        dropped = st['rules'] + st['rewrites'] + st['mitm_hosts']
+        dropped = st['rules'] + st['rewrites'] + st['mitm_hosts'] + st['scripts']
         # 无剔除时不写盘，避免仅因换行符规范化产生无意义 diff
         if dropped and new != old:
             atomic_write(path, new)
             changed += 1
             log(
                 f'sanitize_modules: {path.name} '
-                f'rules={st["rules"]} rewrites={st["rewrites"]} mitm={st["mitm_hosts"]}'
+                f'rules={st["rules"]} rewrites={st["rewrites"]} mitm={st["mitm_hosts"]} '
+                f'scripts={st["scripts"]}'
             )
 
     log(
         f'sanitize_modules: scanned {len(files)} files, changed {changed}, '
         f'dropped rules={totals["rules"]} rewrites={totals["rewrites"]} '
-        f'mitm_hosts={totals["mitm_hosts"]}'
+        f'mitm_hosts={totals["mitm_hosts"]} scripts={totals["scripts"]}'
     )
     return {
         'files': len(files),
