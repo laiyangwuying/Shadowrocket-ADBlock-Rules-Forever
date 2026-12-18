@@ -149,7 +149,7 @@ def sanitize_module_text(text: str) -> tuple[str, dict[str, int]]:
 def build() -> dict:
     if not MODULE_ROOT.is_dir():
         log('sanitize_modules: module/ missing — skip')
-        return {'files': 0, 'changed': 0, 'rules': 0, 'rewrites': 0, 'mitm_hosts': 0}
+        return {'files': 0, 'changed': 0, 'rules': 0, 'rewrites': 0, 'mitm_hosts': 0, 'scripts': 0}
 
     files: list[Path] = []
     for pattern in MODULE_GLOBS:
