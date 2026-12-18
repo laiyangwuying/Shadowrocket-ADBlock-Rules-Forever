@@ -3,7 +3,7 @@
 #!homepage=https://github.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever
 #!author= Tartarus2014 + build
 #!icon= https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Advertising.png
-#!date= 2026-12-18 13:55:37
+#!date= 2026-12-18 14:02:55
 
 [URL Rewrite]
 # Block Ads Start
@@ -782,6 +782,488 @@
 ^https?:\/\/saad\.ms\.zhangyue\.net\/ad - reject
 
 # Block Ads End
+
+# === 以下规则并入自 yfamilys/adultramax（2026-12）===
+# 全部已确认目标域名在 MITM 名单内；保留上游的 reject-200/dict/img 类型
+# （比裸 reject 更温和，App 不会因空响应报错）
+
+# > 01zhuanche.com（并入）
+^https?://gw-passenger\.01zhuanche\.com/gw-passenger/zhuanche-passengerController/notk/passenger/recommendADs - reject
+^https?:\/\/gw-passenger\.01zhuanche\.com\/gw-passenger\/car-rest\/webservice\/passenger\/recommendADs - reject-200
+
+# > 10010.com（并入）
+^https?://m\.client\.10010\.com/uniAdmsInterface/getWelcomeAd - reject
+^https?:\/\/m\.client\.10010\.com\/mobileService\/(activity|customer)\/(accountListData|get_client_adv|get_startadv) - reject-img
+^https?:\/\/m\.client\.10010\.com\/uniAdmsInterface\/(getHomePageAd|getWelcomeAd) - reject-img
+
+# > 10101111cdn.com（并入）
+^https?://img\d+\.10101111cdn\.com/adpos/ - reject
+^https?:\/\/img01\.10101111cdn\.com\/adpos\/share\/ - reject-img
+
+# > 163.com（并入）
+^https?://appconf\.mail\.163\.com/mmad/ - reject
+^https?://interface(\d)?.music.163.com/eapi/ad/ - reject
+^https?://p\.du\.163\.com/ad/ - reject
+^https?:\/\/appconf\.mail\.163\.com\/mmad\/ - reject-200
+^https?:\/\/appconf\.mail\.163\.com\/mmad\/get\.do - reject-200
+^https?:\/\/client\.mail\.163.com\/apptrack\/confinfo\/(searchMultiAds.do|showAds.do) - reject-200
+^https?:\/\/client\.mail\.163\.com\/apptrack\/confinfo\/(searchMultiAds|showAds) - reject
+^https?:\/\/client\.mail\.163\.com\/apptrack\/confinfo\/searchMultiAds - reject-200
+^https?:\/\/interface(\d)?\.music\.163\.com\/e?api\/sp\/flow\/popup\/query - reject-200
+^https?:\/\/interface3?\.music\.163\.com/eapi/(ad|abtest|sp|hot|store|mlog|search/(specialkeyword|defaultkeyword|hot)) - reject-img
+^https?:\/\/p\.du\.163\.com\/ad\/ - reject-200
+
+# > 189.cn（并入）
+^https?://cloud\.189\.cn/include/splash/ - reject
+^https?:\/\/api\.cloud\.189\.cn\/guns\/(img\/recommendedPosition|getOpenscreenBanners) - reject-dict
+^https?:\/\/api\.cloud\.189\.cn\/guns\/getOpenscreenBanners - reject-200
+
+# > 4gtv.tv（并入）
+^https?://service\.4gtv\.tv/4gtv/Data/(GetAD|ADLog) - reject
+^https?:\/\/service\.4gtv\.tv\/4gtv\/Data\/(?>GetAD|ADLog) - reject-200
+
+# > 58.com（并入）
+^https?://app\.58\.com/api/home/(advertising|appadv)/ - reject
+^https?://app\.58\.com/api/home/invite/popupAdv - reject
+^https?:\/\/app\.58\.com\/api\/home\/(advertising|appadv) - reject-200
+^https?:\/\/app\.58\.com\/api\/home\/invite\/popupAdv - reject-200
+
+# > 96225.com（并入）
+^https?://smkmp\.96225.com/smkcenter/ad/ - reject
+^https?:\/\/smkmp\.96225\.com\/smkcenter\/ad/ - reject
+
+# > amap.com（并入）
+^https?://m\d\.amap\.com/ws/shield/(scene/recommend|search/new_hotword)\? - reject-dict
+^https?://m\d\.amap\.com/ws/valueadded/alimama/splash_screen? - reject-200
+^https?:\/\/m5\.amap\.com\/ws\/valueadded\/ - reject
+
+# > applovefrom.com（并入）
+^https?://api\.applovefrom\.com/api/v\d/splash/ - reject
+
+# > baidu.com（并入）
+^https?://c\.tieba\.baidu\.com/c/f/forum/getAdInfo - reject
+^https?://mime\.baidu\.com/v\d/activity/advertisement - reject
+^https?://newclient\.map\.baidu\.com/client/crossmarketing - reject
+^https?://newclient\.map\.baidu\.com/client/phpui2/\?(?:[^#?&]+&)*qt=ads - reject
+^https?://pan\.baidu\.com/rest/\d\.\d/pcs/ad - reject
+^https?:\/\/mime\.baidu\.com\/v5\/activity\/advertisementnonrealtime - reject
+^https?:\/\/mime\.baidu\.com\/v5\/start_screen_ads/list - reject-dict
+^https?:\/\/mime\.baidu\.com\/v5\/start_screen_ads\/list - reject
+^https?:\/\/mime\.baidu\.com\/v\d\/activity\/advertisement - reject-200
+^https?:\/\/pan\.baidu\.com\/rest\/.*\/pcs\/ad - reject-200
+^https?:\/\/pan\.baidu\.com\/rest\/.+\/pcs\/adx - reject
+^https?:\/\/pan\.baidu\.com\/rest\/2\.0\/pcs\/ad - reject-200
+
+# > baidupcs.com（并入）
+^https?:\/\/issuecdn\.baidupcs\.com\/issue\/netdisk\/ts_ad\/ - reject-200
+
+# > bdatu.com（并入）
+^https?://dili\.bdatu\.com/jiekou/ad/ - reject
+^https?:\/\/dili\.bdatu\.com\/jiekou\/ad - reject-200
+
+# > bilibili.com（并入）
+^https?:\/\/manga\.bilibili\.com\/twirp\/comic\.v\d\.Comic\/(?>Recommend|MoreRecommend|Flash|ListFlash|GetBubbles|GetActivityTab|GetCommonBanner|GetComicConfigPicList|SearchBanner|AppInit) - reject-200
+^https?:\/\/manga\.bilibili\.com\/twirp\/novel\.v\d\.Novel\/MoreRecommend - reject-dict
+^https?:\/\/manga\.bilibili\.com\/twirp\/user\.v\d\.Read\/ActInfo - reject-200
+
+# > bishijie.com（并入）
+^https?:\/\/iapi\.bishijie\.com\/actopen\/advertising\/ - reject
+
+# > bjxkhc.com（并入）
+^https?://api\.bjxkhc\.com/index\.php/app/ios/ads/ - reject
+
+# > caijingmobile.com（并入）
+^https?://api\.caijingmobile\.com/(ad|advert)/ - reject
+^https?:\/\/api\.caijingmobile\.com\/(ad|advert)\/ - reject-200
+
+# > caocaokeji.cn（并入）
+^https?://cap\.caocaokeji\.cn/advert-bss/ - reject
+
+# > cdmcaac.com（并入）
+^https?://api\.cdmcaac\.com/ad/ - reject
+
+# > cloudbae.cn（并入）
+^https?:\/\/nnapp\.cloudbae\.cn\/mc\/api\/advert/ - reject
+
+# > cntv.cn（并入）
+^https?:\/\/www\.cntv\.cn\/nettv\/adp\/ - reject-200
+
+# > com.cn（并入）
+^https?://api\.vistopia\.com\.cn/api/v\d/home/advertisement - reject
+^https?://m\.caijing\.com\.cn/startup_ad_ios\.html$ - reject
+^https?://mob\.mddcloud\.com\.cn/api/(ad|advert)/ - reject
+^https?://mrobot\.pcauto\.com\.cn/xsp/s/auto/info/(ad|preload) - reject
+^https?://mrobot\.pconline\.com\.cn/s/onlineinfo/ad/ - reject
+^https?://www\.bodivis\.com\.cn/app/splashAdvertise - reject
+^https?:\/\/mob\.mddcloud\.com\.cn\/adApi\/advert - reject-200
+^https?:\/\/mob\.mddcloud\.com\.cn\/adApi\/advert\/(first|third)part\/advertList - reject-dict
+^https?:\/\/mrobot\.pcauto\.com\.cn\/xsp\/s\/auto\/info\/(ad|preload) - reject
+^https?:\/\/mrobot\.pconline\.com\.cn\/s-900\/onlineinfo\/cms\/launch - reject-200
+^https?:\/\/mrobot\.pconline\.com\.cn\/s\/onlineinfo\/ad\/ - reject-200
+
+# > ctrip.com（并入）
+^https?://m\.ctrip\.com/restapi/[\w/]+tripAds - reject
+^https?:\/\/m\.ctrip\.com\/restapi\/soa2\/13916\/json\/tripAds - reject-200
+^https?:\/\/m\.ctrip\.com\/restapi\/soa2\/13916\/scjson\/tripAds - reject-dict
+^https?:\/\/m\.ctrip\.com\/restapi\/soa2\/\d+\/scjson\/tripAds - reject-200
+
+# > ddxq.mobi（并入）
+^https?://maicai\.api\.ddxq\.mobi/advert/ - reject
+^https?:\/\/maicai\.api\.ddxq\.mobi\/advert\/startUpScreen - reject-200
+^https?:\/\/maicai\.api\.ddxq\.mobi\/cart\/vipGuide - reject-dict
+^https?:\/\/maicai\.api\.ddxq\.mobi\/homeApi\/getHomeAdPop - reject
+^https?:\/\/maicai\.api\.ddxq\.mobi\/vip\/getVipAd - reject-dict
+
+# > dianshihome.com（并入）
+^https?://cdn\.dianshihome\.com/static/ad/ - reject
+^https?:\/\/cdn\.dianshihome\.com\/static\/ad\/ - reject-200
+
+# > didapinche.com（并入）
+^https?://www\.didapinche\.com/app/adstat/ - reject
+^https?:\/\/www\.didapinche\.com\/app\/adstat\/ - reject-200
+
+# > douban.com（并入）
+^https?://api\.douban\.com/v\d/app_ads/ - reject
+^https?:\/\/api\.douban\.com\/b.*\/common_ads\?.* - reject-dict
+^https?:\/\/api\.douban\.com\/v2\/app_ads\/splash - reject-200
+^https?:\/\/api\.douban\.com\/v\d\/app_ads\/ - reject-dict
+
+# > drcuiyutao.com（并入）
+^https?://yxyapi\d\.drcuiyutao\.com/yxy-api-gateway/api/json/advert/ - reject
+
+# > edaijia.cn（并入）
+^https?://pic\.edaijia\.cn/adsplash/ - reject
+^https?:\/\/pic\.edaijia\.cn\/adsplash\/ - reject-200
+
+# > elong.com（并入）
+^https?://mobileapi-v6\.elong\.com/adgateway/ - reject
+
+# > fengshows.cn（并入）
+^https?://dsa-mfp\.fengshows\.cn/mfp/mfpMultipleDelivery\.do\?.+adunitid - reject
+^https?:\/\/dsa-mfp\.fengshows\.cn\/mfp\/mfpMultipleDelivery\.do\?.+?adunitid - reject
+
+# > flyertea.com（并入）
+^https?://www\.flyertea\.com/source/plugin/mobile/mobile\.php\?(?:[^#?&]+&)*module=advis - reject
+
+# > fotoable.com（并入）
+^https?://cdn\.api\.fotoable\.com/Advertise/ - reject
+
+# > futunn.com（并入）
+^https?://api\.futunn\.com/v\d/ad/ - reject
+^https?://api\d\.futunn\.com/ad/ - reject
+^https?:\/\/api\.futunn\.com\/(v\d\/)?ad\/ - reject-200
+
+# > gaoqingdianshi.com（并入）
+^https?://api\.gaoqingdianshi\.com/api/v\d/ad/ - reject
+^https?:\/\/api\.gaoqingdianshi\.com\/api\/v\d\/ad\/ - reject-200
+
+# > gotokeep.com（并入）
+^https?://api\.gotokeep\.com/ads - reject
+^https?://api\.gotokeep\.com/op-engine-webapp/v\d/ad - reject
+^https?:\/\/api\.gotokeep\.com\/ads\/v\d\/ads\/preload - reject-200
+^https?:\/\/api\.gotokeep\.com\/guide-webapp\/v\d\/popup\/getPopUp - reject-200
+^https?:\/\/api\.gotokeep\.com\/kprime\/v\d\/popups\/primeGuide - reject-200
+^https?:\/\/api\.gotokeep\.com\/op-engine-webapp\/v\d\/ad - reject-200
+
+# > gtimg.cn（并入）
+^https?:\/\/y\.gtimg\.cn\/music\/.*?_Ad/\d+\.png - reject-img
+^https?:\/\/y\.gtimg\.cn\/music\/common\/\/upload\/kg_ad/.*?\d{4}\.jpg - reject-img
+^https?:\/\/y\.gtimg\.cn\/music\/common\/\/upload\/kg_ad\/.+?\d{3,4}x\d{4} - reject-200
+^https?:\/\/y\.gtimg\.cn\/music\/common\/upload\/targeted_ads - reject-img
+
+# > i4.cn（并入）
+^https?://list-app-m\.i4\.cn/getopfstadinfo\.xhtml - reject
+^https?:\/\/list-app-m\.i4\.cn\/(adclickcb|getHotSearchList|getopfstadinfo)\.xhtml - reject
+
+# > ib-soft.net（并入）
+^https?://ib-soft\.net/icleaner/txt/ad_priority\.txt$ - reject
+
+# > iciba.com（并入）
+^https?://service\.iciba\.com/popo/open/screens/v\d\?(?:[^#?&]+&)*adjson - reject
+^https?:\/\/dict-mobile\.iciba\.com\/interface\/index\.php\?.+(c=ad|collectFeedsAdShowCount|KSFeedsAdCardViewController) - reject
+^https?:\/\/mobile-pic\.cache\.iciba\.com\/feeds_ad\/ - reject-200
+^https?:\/\/service\.iciba\.com\/popo\/open\/screens\/v\d\?(?:[^#?&]+&)*adjson - reject-200
+
+# > inoreader.com（并入）
+^https?://www\.inoreader\.com/adv/ - reject
+
+# > iqiyi.com（并入）
+^https?://iface\.iqiyi\.com/api/getNewAdInfo - reject
+^https?://intl\.iqiyi\.com/ad_external/ - reject
+^https?://intl\.iqiyi\.com/video/advertise - reject
+
+# > ireader.com（并入）
+^https?:\/\/ih2\.ireader\.com\/zyapi\/bookstore\/ad - reject-200
+^https?:\/\/ih2\.ireader\.com\/zyapi\/bookstore\/ad\/ - reject-200
+^https?:\/\/ih2\.ireader\.com\/zyapi\/self\/screen\/ad - reject-200
+^https?:\/\/ih2\.ireader\.com\/zycl\/api\/ad - reject-200
+^https?:\/\/ih2\.ireader\.com\/zycl\/api\/ad\/ - reject-200
+
+# > iyunmai.com（并入）
+^https?:\/\/restapi\.iyunmai\.com\/ad-api\/ - reject-200
+^https?:\/\/restapi\.iyunmai\.com\/api\/ios\/ad\/ - reject-200
+
+# > izuiyou.com（并入）
+^https?://api\.izuiyou\.com/ad/ - reject
+^https?:\/\/api\.izuiyou\.com\/ad\/ - reject-200
+
+# > jd.com（并入）
+^https?://api\.m\.jd.com/client\.action\?(?:[^#?&]+&)*functionId=(start|queryMaterialAdverts) - reject
+^https?://api\.m\.jd.com/client\.action\?(?:[^#?&]+&)*functionId=home_launchConfig - reject
+^https?:\/\/api\.m\.jd\.com\/client\.action\?(?:[^#?&]+&)*functionId=(start|queryMaterialAdverts) - reject-200
+^https?:\/\/api\.m\.jd\.com\/client\.action\?(?:[^#?&]+&)*functionId=home_launchConfig - reject-200
+
+# > jxedt.com（并入）
+^https?://api\.jxedt\.com/ad/ - reject
+^https?:\/\/api\.jxedt\.com\/ad\/ - reject-200
+
+# > kakamobi.cn（并入）
+^https?://\w+\.kakamobi\.cn/api/open/v\d/advert-sdk/ - reject
+^https?:\/\/789\.kakamobi\.cn\/.+adver - reject-img
+^https?:\/\/\w+\.kakamobi\.cn\/api\/open\/v\d\/advert-sdk\/ - reject-200
+
+# > kaola.com（并入）
+^https?:\/\/sp\.kaola\.com\/api\/openad - reject-200
+
+# > kingsoft-office-service.com（并入）
+^https?://\w+\.kingsoft-office-service\.com/ad - reject
+^https?:\/\/\w+?\.kingsoft-office-service\.com\/ad - reject-200
+
+# > kkmh.com（并入）
+^https?://api\.kkmh\.com/v\d+/(ad|advertisement)/ - reject
+^https?:\/\/api.kkmh.com\/v\d\/(ad|advertisement)\/ - reject-200
+^https?:\/\/api\.kkmh\.com\/v\d\/ad\/show - reject-200
+^https?:\/\/api\.kkmh\.com\/v\d\/advertisement\/ - reject-200
+
+# > laifeng.com（并入）
+^https?://api\.laifeng\.com/v\d/start/ads - reject
+
+# > lenovo.cn（并入）
+^https?://api\.club\.lenovo\.cn/common/open_ad - reject
+
+# > mafengwo.cn（并入）
+^https?://mapi\.mafengwo\.cn/(travelguide/)?ad/ - reject
+^https?:\/\/mapi\.mafengwo\.cn\/(travelguide\/)?ad - reject
+
+# > manhuaren.com（并入）
+^https?://mangaapi\.manhuaren\.com/v\d/public/getStartPageAds - reject
+
+# > meituan.com（并入）
+^https?://wmapi\.meituan\.com/api/v\d/startpicture - reject
+^https?:\/\/wmapi\.meituan\.com\/api\/v7\/(loadInfo|openscreen|startpicture)\? - reject-dict
+
+# > meituan.net（并入）
+^https?:\/\/img\.meituan\.net\/(adunion|display|midas)\/\w+\.(gif|jpg|jpg\.webp)$ - reject-200
+^https?:\/\/img\.meituan\.net\/(bizad|brandCpt)\/\w+\.(png|jpg) - reject-200
+^https?:\/\/img\.meituan\.net\/bizad\/bizad_brandCpt_\d+\.jpg - reject-img
+^https?:\/\/p\d\.meituan\.net\/(bizad|wmbanner)\/\w+\.jpg - reject-200
+
+# > mi.com（并入）
+^https?://api\.jr\.mi\.com/jr/api/splashScreen - reject
+^https?://home\.mi\.com/cgi-op/api/v\d/recommendation/(banner|myTab|openingBanner) - reject-dict
+^https?:\/\/api\.jr\.mi\.com\/v\d\/adv\/ - reject-200
+^https?:\/\/home\.mi\.com\/cgi-op\/api\/v1\/recommendation\/(banner|carousel\/banners|myTab|openingBanner) - reject-dict
+^https?:\/\/home\.mi\.com\/cgi-op\/api\/v1\/resource\/realtime\/openingBanner - reject-dict
+^https?:\/\/home\.mi\.com\/cgi-op\/api\/v\d\/recommendation - reject-200
+
+# > mixcapp.com（并入）
+^https?://app\.mixcapp\.com/mixc/api/v\d/ad - reject
+
+# > msstatic.com（并入）
+^https?://business\.msstatic\.com/advertiser/ - reject
+^https?:\/\/business\.msstatic\.com\/advertiser\/material - reject-200
+
+# > mwee.cn（并入）
+^https?://capi\.mwee\.cn/app-api/V\d+/app/(ad|getstartad) - reject
+^https?:\/\/capi.mwee.cn\/app-api\/V12\/app\/getstartad - reject-200
+^https?:\/\/capi\.mwee\.cn\/app-api\/V\d{2}\/app\/(ad|getstartad) - reject
+
+# > naver.com（并入）
+^https?://gfp\.veta\.naver\.com/adcall\? - reject
+
+# > net.cn（并入）
+^https?://api\.chelaile\.net\.cn/adpub/ - reject
+^https?://api\.chelaile\.net\.cn/goocity/advert/ - reject
+^https?://web\.chelaile\.net\.cn/api/adpub/ - reject
+^https?:\/\/web\.chelaile\.net\.cn\/api\/adpub\/ad - reject
+
+# > ngchina.cn（并入）
+^https?://wap\.ngchina\.cn/news/adverts/ - reject
+^https?:\/\/wap\.ngchina\.cn\/news\/adverts - reject-200
+
+# > niu.com（并入）
+^https?://app-api\.niu\.com/v\d/advertisement/ - reject
+
+# > openspeech.cn（并入）
+^https?://imeclient\.openspeech\.cn/adservice/ - reject
+^https?:\/\/imeclient\.openspeech\.cn\/adservice\/ - reject-200
+
+# > oray.net（并入）
+^https?://slapi\.oray\.net/adver - reject
+^https?://slapi\.oray\.net/client/ad - reject
+^https?:\/\/slapi\.oray\.net\/adver - reject-200
+^https?:\/\/slapi\.oray\.net\/client\/ad - reject-200
+
+# > qbb6.com（并入）
+^https?://api\.qbb6\.com/ad/ - reject
+^https?:\/\/api\.qbb6\.com\/ad\/ - reject-200
+
+# > qingcdn.com（并入）
+^https?:\/\/portal-xunyou\.qingcdn\.com\/api\/v\d\/ios\/ads\/ - reject-200
+
+# > qiuduoduo.cn（并入）
+^https?://api\.qiuduoduo\.cn/guideimage - reject
+
+# > qq.com（并入）
+^https?://4gimg\.map\.qq\.com/mwaSplash/ - reject
+^https?://qt\.qq\.com/lua/mengyou/get_splash_screen_info - reject
+^https?://r\.inews\.qq\.com/(adsBlacklist|getFullScreenPic|getQQNewsRemoteConfig) - reject
+^https?:\/\/4gimg\.map\.qq\.com\/mwaSplash\/ - reject-200
+^https?:\/\/mlol\.qt\.qq\.com\/go\/recommend\/(?!v) - reject-200
+^https?:\/\/mlol\.qt\.qq\.com\/go\/recommend\/(?!v2\/platactivity.*) - reject
+^https?:\/\/qt\.qq\.com\/lua\/mengyou\/get_splash_screen_info - reject-200
+^https?:\/\/r\.inews\.qq\.com\/(adsBlacklist|getFullScreenPic|getQQNewsRemoteConfig) - reject-200
+^https?:\/\/r\.inews\.qq\.com\/(getBannerAds|getNewsRemoteConfig|getSplash|searchHotCatList|upLoadLoc) - reject-200
+
+# > qyer.com（并入）
+^https?://media\.qyer\.com/ad/ - reject
+
+# > rr.tv（并入）
+^https?://api\.rr\.tv/ad/ - reject
+
+# > sdo.com（并入）
+^https?://daoyu\.sdo\.com/api/userCommon/getAppStartAd - reject
+^https?:\/\/daoyu\.sdo\.com\/api\/userCommon\/getAppStartAd - reject-200
+
+# > sf-express.com（并入）
+^https?://ccsp-egmas\.sf-express\.com/cx-app-base/base/app/ad/ - reject
+^https?:\/\/ccsp-egmas\.sf-express\.com\/cx-app-base\/base\/app\/ad\/queryInfoFlow - reject-dict
+^https?:\/\/ccsp-egmas\.sf-express\.com\/cx-app-base\/base\/app\/bms\/queryRecommend - reject-dict
+
+# > smzdm.com（并入）
+^https?://api\.smzdm\.com/v\d/util/loading - reject
+^https?://app-api\.smzdm\.com/util/loading - reject
+
+# > sohu.com（并入）
+^https?://api\.k\.sohu\.com/api/news/adsense - reject
+^https?:\/\/api\.k\.sohu\.com\/api\/channel\/ad\/ - reject-img
+^https?:\/\/api\.k\.sohu\.com\/api\/news\/adsense - reject-200
+
+# > suning.cn（并入）
+^https?://image\.suning\.cn/uimg/ma/ad/ - reject
+^https?:\/\/image\.suning\.cn\/uimg\/ma\/ad\/ - reject-200
+
+# > taobao.com（并入）
+^https?://acs\.m\.taobao\.com/gw/mtop\.alibaba\.advertisementservice\.getadv/ - reject-200
+^https?://acs\.m\.taobao\.com/gw/mtop\.alimama\.etao\.config\.query/.+?etao_advertise - reject-200
+^https?://acs\.m\.taobao\.com/gw/mtop\.damai\.wireless\.home\.welcome/ - reject-200
+^https?://acs\.m\.taobao\.com/gw/mtop\.etao\.noah\.query/.+tao_splash - reject-200
+^https?://acs\.m\.taobao\.com/gw/mtop\.film\.mtopadvertiseapi\.(queryadvertise|queryloadingbanner)/ - reject-200
+^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.alibaba\.advertisementservice\.getadv - reject-dict
+^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.alibaba\.advertisementservice\.getadv\/ - reject-200
+^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.alibaba\.aicloud\.splash - reject-200
+^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.alibaba\.mos\.app\.homepage\.launch - reject-200
+^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.alimama\.etao\.config\.query\/.+?etao_advertise - reject-dict
+^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.damai\.mec\.popup\.get - reject-200
+^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.damai\.wireless\.home\.welcome - reject-200
+^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.etao\.noah\.query.*etao_splash - reject-200
+^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.etao\.noah\.query\/.+tao_splash - reject-dict
+^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.film\.mtopadvertiseapi\.(queryadvertise|queryloadingbanner)\/ - reject
+^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.film\.mtopadvertiseapi\.queryadvertise - reject-dict
+^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.film\.mtopadvertiseapi\.queryadvertise\/ - reject-200
+^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.o2o\.ad\.gateway\.get - reject-dict
+^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.taobao\.idle\.home\.welcome - reject-dict
+
+# > toutiao.com（并入）
+^https?:\/\/dsp\.toutiao\.com\/api\/xunfei\/ads\/ - reject-200
+
+# > tuniu.com（并入）
+^https?://m\.tuniu\.com/api/operation/splash/ - reject
+^https?:\/\/m\.tuniu\.com\/api\/operation\/splash\/ - reject-200
+
+# > txffp.com（并入）
+^https?://pss\.txffp\.com/piaogen/images/launchScreen/ - reject
+^https?:\/\/pss\.txffp\.com\/piaogen\/images\/launchScreen/ - reject-200
+
+# > variflight.com（并入）
+^https?://app\.variflight\.com/ad/ - reject
+^https?://app\.variflight\.com/v\d/advert/ - reject
+
+# > vuevideo.net（并入）
+^https?://api\.vuevideo\.net/api/v\d/ad/ - reject
+
+# > weibo.cn（并入）
+^https?://tqt\.weibo\.cn/.+advert\.index - reject
+^https?://tqt\.weibo\.cn/api/advert/ - reject
+^https?://tqt\.weibo\.cn/overall/redirect\.php\?(?:[^#?&]+&)*r=tqtad - reject
+^https?://tqt\.weibo\.cn/overall/redirect\.php\?.+?tqt_sdkad - reject
+^https?://weibointl\.api\.weibo\.cn/portal\.php\?(?:[^#?&]+&)*a=get_coopen_ads - reject
+
+# > weibo.com（并入）
+^https?:\/\/(preload-click|preload-impression)\.uve\.weibo\.com\/(interface\/wbpullad\/wbpullad_click\.php|wbapplua\/get_wbpullad_log\.lua) - reject
+
+# > weico.cc（并入）
+^https?:\/\/overseas.weico.cc\/portal.php\?(?:[^#?&]+&)*a=get_coopen_ads - reject-200
+^https?:\/\/overseas\.weico\.cc\/portal\.php\?(?:[^#?&]+&)*a=get_coopen_ads - reject-200
+
+# > weidian.com（并入）
+^https?://thor\.weidian\.com/ares/home\.splash/ - reject
+^https?:\/\/thor\.weidian\.com\/ares\/home\.splash - reject-200
+
+# > wifi8.com（并入）
+^https?://cmsapi\.wifi8\.com/v\d/(emptyAd|adNew)/ - reject
+
+# > wuta-cam.com（并入）
+^https?://api-release\.wuta-cam\.com/ad_tree - reject
+^https?://res-release\.wuta-cam\.com/json/ads_component_cache\.json - reject
+^https?:\/\/api-release\.wuta-cam\.com\/ad_tree - reject-200
+
+# > xiachufang.com（并入）
+^https?://api\.xiachufang\.com/v\d/ad/ - reject
+
+# > xueqiu.com（并入）
+^https?://api\.xueqiu\.com/snowpard/launch_strategy/query\.json - reject
+^https?:\/\/api\.xueqiu\.com\/snowpard\/launch_strategy\/query\.json - reject-200
+
+# > yinxiang.com（并入）
+^https?://app\.yinxiang\.com/ads/ - reject
+^https?:\/\/app\.yinxiang\.com\/ads\/ - reject-200
+
+# > yiruikecorp.com（并入）
+^https?://foodie-api\.yiruikecorp\.com/v\d/(banner|notice)/overview - reject
+
+# > ys7.com（并入）
+^https?://i\.ys7\.com/api/ads - reject
+^https?:\/\/i\.ys7\.com\/api\/ads\/ - reject-200
+
+# > zhan.com（并入）
+^https?://tiku\.zhan\.com/Common/newAd/ - reject
+
+# > zhangyue.com（并入）
+^https?://webboot\.zhangyue\.com/zyapi/bookstore/ad/ - reject
+^https?://webboot\.zhangyue\.com/zycl/api/ad/ - reject
+
+# > zhangyue.net（并入）
+^https?:\/\/saad\.ms\.zhangyue\.net\/ad\/ - reject-200
+
+# > zhihu.com（并入）
+^https?://api\.zhihu\.com/\w+/\d+/comments/featured-comment-ad - reject
+^https?://api\.zhihu\.com/ad - reject
+^https?://api\.zhihu\.com/appview/api/v\d/answers/\d+/recommendations - reject
+^https?://api\.zhihu\.com/commercial_api/ - reject
+^https?://api\.zhihu\.com/fringe/ad - reject
+^https?://www\.zhihu\.com/api/v\d/answers/\d+/recommendations - reject
+^https?:\/\/api\.zhihu\.com\/bazaar\/float_window - reject-dict
+^https?:\/\/api\.zhihu\.com\/bazaar\/vip_tab\/header - reject-dict
+^https?:\/\/api\.zhihu\.com\/commercial_api - reject-dict
+^https?:\/\/api\.zhihu\.com\/commercial_api\/answer/\d+/bottom-v2 - reject-dict
+^https?:\/\/api\.zhihu\.com\/guide_center\/strategy - reject-dict
+^https?:\/\/api\.zhihu\.com\/me\/guides - reject-dict
+^https?:\/\/api\.zhihu\.com\/metrics\/report - reject-dict
+
+# > zhuishushenqi.com（并入）
+^https?://(api|b)\.zhuishushenqi\.com/advert - reject
+^https?://api\.zhuishushenqi\.com/splashes/ios - reject
 
 # --- Cats-Team AdRules（自动生成）---
 # https://github.com/Cats-Team/AdRules/blob/main/adblock.txt
