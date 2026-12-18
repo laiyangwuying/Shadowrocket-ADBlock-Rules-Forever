@@ -58,9 +58,20 @@ def _tpl(name: str) -> str:
     return (TEMPLATE_DIR / name).read_text(encoding='utf-8')
 
 
+def _general_section() -> str:
+    """从主模板截出 [General] 段（含 update-url 与 always-reject-url-rewrite）。"""
+    head = _tpl('sr_head.txt')
+    return head[: head.index('[Host]')]
+
+
 def _assemble_prefix(conf_name: str) -> str:
     if conf_name == 'sr_ad_only':
-        return _tpl('sr_head_ad_only.txt').replace('{{ad_host}}', _ad_host_string())
+        # sr_ad_only 的模板只有 [Host]/[Rule]，但 [Rule]/[URL Rewrite]/[MITM]
+        # 都依赖 [General] 里的 always-reject-url-rewrite 与 update-url，
+        # 缺了会自动更新失效、REJECT 在非全局路由模式下也不生效。
+        return _general_section() + _tpl('sr_head_ad_only.txt').replace(
+            '{{ad_host}}', _ad_host_string()
+        )
     parts = [_tpl('sr_head.txt')]
     if conf_name in AD_FOOT_CONFS:
         parts[0] = parts[0].replace('{{ad_host}}', _ad_host_string())

@@ -39,8 +39,14 @@ def _issues_from_conf(path: Path) -> list[str]:
         if s.startswith('DOMAIN-KEYWORD,') and ',REJECT' in s.upper():
             if REJECT_EXTS not in s:
                 issues.append(f'{path.name}: DOMAIN-KEYWORD REJECT 缺少 pre-matching: {s[:80]}')
-    if '[General]' in text and 'always-reject-url-rewrite = true' not in text:
+    # 段必须独占一行（避免 `# [General]` 之类被误判为存在）
+    sections = {line.strip() for line in text.splitlines() if line.strip().startswith('[')}
+    if '[General]' not in sections:
+        issues.append(f'{path.name}: 缺少 [General] 段（update-url / 全局开关均失效）')
+    elif 'always-reject-url-rewrite = true' not in text:
         issues.append(f'{path.name}: 缺少 always-reject-url-rewrite（模块 REJECT 需配置模式外生效）')
+    if '[General]' in sections and 'update-url' not in text:
+        issues.append(f'{path.name}: 缺少 update-url（客户端无法自动更新）')
     return issues
 
 
