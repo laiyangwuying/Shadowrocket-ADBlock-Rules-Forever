@@ -57,6 +57,12 @@ GFWList 不能无损转换为 SR 规则，所以这里是对 GFWList 的补充�
 
 广告规则集，由 `ad.py` 从 Cats-Team dns.txt 生成；每行含规则类型，conf 通过 `RULE-SET` 引用。
 
+**resultant/cats_team_rewrite.list → AdBlock.module**
+
+`ad_cats_team.py` 从 Cats-Team `adblock.txt`（国际 ABP 列表）转成 URL Rewrite，**只保留 MITM 名单能覆盖的目标**：rewrite 必须解密 HTTPS 才生效，目标域名不在 `[MITM] hostname` 里的规则永不命中。实测 8.5 万条里 99.98% 属于这类，过滤后仅剩约 24 条，`AdBlock.module` 从 4.4MB 降到 29KB。
+
+真正干活的是 `template/adblock_rewrite_static.txt`（人工维护，261 条 / 161 个 App，按 App + 路径精确匹配）。新增 App 支持时改这个文件，不要指望自动拉取的那部分。
+
 **resultant/ad.set**
 
 legacy 域名列表（纯域名，无规则类型），仅供统计与旧引用。
