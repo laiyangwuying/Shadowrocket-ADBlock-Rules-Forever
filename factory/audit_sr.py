@@ -39,6 +39,8 @@ def _issues_from_conf(path: Path) -> list[str]:
         if s.startswith('DOMAIN-KEYWORD,') and ',REJECT' in s.upper():
             if REJECT_EXTS not in s:
                 issues.append(f'{path.name}: DOMAIN-KEYWORD REJECT 缺少 pre-matching: {s[:80]}')
+        if s.startswith('IP-CIDR6'):
+            issues.append(f'{path.name}: 不支持 IP-CIDR6，应改为 IP-CIDR: {s[:80]}')
     # 段必须独占一行（避免 `# [General]` 之类被误判为存在）
     sections = {line.strip() for line in text.splitlines() if line.strip().startswith('[')}
     if '[General]' not in sections:
@@ -59,6 +61,10 @@ def _issues_from_rule_set(path: Path) -> list[str]:
     for raw in path.read_text(encoding='utf-8').splitlines():
         line = raw.strip()
         if not line or line.startswith('#'):
+            continue
+        if line.startswith('IP-CIDR6'):
+            # Shadowrocket 不认 IP-CIDR6（见 build_confs 注释），写了也会被丢弃
+            issues.append(f'ad.rule-set: 不支持 IP-CIDR6，应改为 IP-CIDR: {line[:80]}')
             continue
         if line.startswith('.') or not line.startswith('DOMAIN'):
             if not line.startswith('IP-CIDR'):

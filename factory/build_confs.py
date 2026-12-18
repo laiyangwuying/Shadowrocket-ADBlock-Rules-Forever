@@ -166,8 +166,8 @@ def _rule_line_from_plain_entry(content: str, kind: str) -> str | None:
         # 无点条目（如 apple、google）是顶级域，按后缀匹配；写成关键词会吞掉 apple.com 等直连域名
         content = content.lower()
 
-    if prefix == 'IP-CIDR' and ':' in content.split('/')[0]:
-        prefix = 'IP-CIDR6'
+    # Shadowrocket 只认 IP-CIDR（同时匹配 IPv4/IPv6）；IP-CIDR6 不在其规则类型表中，
+    # 实测会因识别不出而被丢弃，故这里不再生成。
     return f'{prefix},{content},{policy}{extras}\n'
 
 

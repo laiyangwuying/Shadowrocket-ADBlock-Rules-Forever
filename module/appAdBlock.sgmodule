@@ -97,8 +97,8 @@ IP-CIDR, 81.69.105.56/32, REJECT, no-resolve, pre-matching
 IP-CIDR, 81.69.130.131/32, REJECT, no-resolve, pre-matching
 IP-CIDR, 81.69.208.12/32, REJECT, no-resolve, pre-matching
 IP-CIDR, 81.71.61.216/32, REJECT, no-resolve, pre-matching
-IP-CIDR6, 2402:4e00:1200:ed00:0:9089:6dac:96b6/128, REJECT, no-resolve, pre-matching
-IP-CIDR6, 2402:db40:5100:1011::5/128, REJECT, no-resolve, pre-matching
+IP-CIDR, 2402:4e00:1200:ed00:0:9089:6dac:96b6/128, REJECT, no-resolve, pre-matching
+IP-CIDR, 2402:db40:5100:1011::5/128, REJECT, no-resolve, pre-matching
 DOMAIN, a.cpic.com.cn, REJECT, extended-matching, pre-matching
 DOMAIN, aaid.uyunad.com, REJECT, extended-matching, pre-matching
 DOMAIN, abtest3-misc.zijieapi.com, REJECT, extended-matching, pre-matching
