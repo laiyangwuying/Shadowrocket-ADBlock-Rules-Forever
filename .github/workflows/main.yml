@@ -1,0 +1,81 @@
+name: Build Shadowrocket Rules
+
+on:
+  schedule:
+    # 每日北京时间 8:00（UTC 00:00）。GitHub 对仅 bot 提交的仓库可能在约 60 天后停用 schedule，
+    # 若 Actions 里看不到定时运行，需在仓库 Actions 页重新 Enable schedule，或手动 Run workflow。
+    - cron: '0 0 * * *'
+    # 备用：北京时间 20:00，降低单次漏跑影响
+    - cron: '0 12 * * *'
+
+  push:
+    branches:
+      - build
+    paths-ignore:
+      - '**.md'
+      - 'LICENSE'
+
+  workflow_dispatch:
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+    steps:
+      # 仓库默认分支为 release（无 factory/），定时任务须 checkout build 源码
+      - uses: actions/checkout@v6
+        with:
+          ref: build
+          fetch-depth: 0
+
+      - name: Install requirements
+        run: pip3 install -r requirements.txt
+
+      - name: Run build
+        run: ./factory/auto_build.sh
+
+      - name: Commit and push to build
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          # 即使上游无变动，build_summary / conf 头时间戳也会变，保证每日有提交以维持 Actions 活跃
+          date -u '+%Y-%m-%dT%H:%M:%SZ' > factory/resultant/last_build_utc.txt
+          git add -A
+          if git diff --staged --quiet; then
+            echo "No changes to commit"
+            exit 0
+          fi
+          git commit -m "Nightly build"
+          git pull --rebase origin build || true
+          git push
+
+  # 定时构建由 GitHub 调度器以 github-actions[bot] 身份触发，这种上游 run 完成后不会
+  # 派发 workflow_run（防递归门禁），Release 因此从未被每日构建唤醒。workflow_dispatch
+  # 是 GITHUB_TOKEN 可以真正创建 run 的例外，这里显式派发，保证产物按序同步到 release。
+  dispatch-release:
+    needs: build
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Dispatch Release workflow
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          curl -fsS -X POST \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/workflows/release.yml/dispatches" \
+            -d '{"ref":"release"}'

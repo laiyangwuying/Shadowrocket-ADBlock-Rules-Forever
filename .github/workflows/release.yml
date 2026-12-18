@@ -1,0 +1,106 @@
+name: Release Shadowrocket Rules
+
+on:
+  workflow_run:
+    workflows: ['Build Shadowrocket Rules']
+    types: [completed]
+    # 不能写 branches: [build]：定时构建的 head_branch 是默认分支 release，
+    # 限制成 build 会导致每日 schedule 成功后永远不触发 Release（订阅源停更）。
+
+  workflow_dispatch:
+
+concurrency:
+  group: release-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  Release:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: build
+          path: build
+
+      - uses: actions/checkout@v6
+        with:
+          ref: release
+          path: release
+
+      - name: Move files
+        run: |
+          set -euo pipefail
+          cd build || exit 1
+          cp *.conf ../release/
+          cp -r figure ../release/
+          rm -rf ../release/module
+          cp -r module ../release/
+          mkdir -p ../release/factory/resultant
+          test -f factory/resultant/ad.rule-set
+          test -f factory/resultant/ad.set
+          cp -f factory/resultant/ad.rule-set factory/resultant/ad.set ../release/factory/resultant/
+          test -s ../release/factory/resultant/ad.rule-set
+          test -s ../release/factory/resultant/ad.set
+          cp LICENSE ../release/
+          cp readme.md ../release/
+          cp -r .github ../release/
+
+      - name: Update lazy rules
+        run: |
+          cd release || exit 1
+          rm -f lazy.conf lazy_group.conf
+          cp ../build/factory/lazy/lazy.conf ../build/factory/lazy/lazy_group.conf .
+
+      - name: Remove commits
+        run: |
+          set -euo pipefail
+          cd release || exit 1
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          test -f factory/resultant/ad.rule-set
+          test -s factory/resultant/ad.rule-set
+          test -f factory/resultant/ad.set
+          git checkout --orphan latest_branch
+          git add -A
+          git status --short
+          test -f factory/resultant/ad.rule-set || (echo 'FATAL: ad.rule-set missing before commit' && exit 1)
+          git commit -m "Nightly build"
+          git branch -D release
+          git branch -m release
+          git push -f origin release
+
+      # release 分支每次 orphan 重写 + force-push，旧 tag 会指向不在历史里的孤儿提交。
+      # 但删 release 会连带删掉全部附件——一旦后续步骤失败，订阅者连旧版都拿不到。
+      # 所以这里不删任何东西：用 gh CLI 顺序上传 + --clobber 覆盖同名附件，
+      # 避开 action-gh-release 并行上传触发的 release-asset 404 竞态。
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          cd release || exit 1
+          # *.conf 已覆盖 lazy.conf / lazy_group.conf，勿重复列出（同名附件会冲突）
+          files=( *.conf module/*.module module/*.sgmodule module/*.srmodule \
+                  figure/*.png factory/resultant/ad.rule-set factory/resultant/ad.set \
+                  LICENSE readme.md )
+          for f in "${files[@]}"; do
+            test -s "$f" || { echo "FATAL: missing or empty $f"; exit 1; }
+          done
+          echo "assets: ${#files[@]}"
+          notes=../build/factory/resultant/build_summary.txt
+          test -s "$notes" || { echo 'FATAL: build_summary.txt missing'; exit 1; }
+          if gh release view nightly >/dev/null 2>&1; then
+            gh release edit nightly --title 'Nightly build' --notes-file "$notes"
+          else
+            gh release create nightly --target release --title 'Nightly build' --notes-file "$notes" --latest
+          fi
+          # gh 逐个上传并等待，不会撞上并行 metadata 竞态
+          gh release upload nightly "${files[@]}" --clobber
