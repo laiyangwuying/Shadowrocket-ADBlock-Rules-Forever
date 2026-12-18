@@ -1,8 +1,8 @@
-# build time: 2026-12-18 13:38:06
-total_sec: 27.2
-vendor_sec: 0.3
-vendor_scripts_sec: 0.1
-parallel_sec: 2.5
+# build time: 2026-12-18 13:53:32
+total_sec: 79.5
+vendor_sec: 1.5
+vendor_scripts_sec: 1.9
+parallel_sec: 7.7
 confs: 12
 ad entries: 228563
 ad host wildcards: 406
@@ -15,7 +15,7 @@ ad coverage gap: 9
 ad dns audit missing: 0
 sr compliance issues: 0
 manual_reject skipped (in rule-set): 176
-cats-team rewrite: 24
+cats-team rewrite: 25
 gfw entries: 26624
 vendor_scripts mapped: 3
 vendor_scripts modules rewritten: 2

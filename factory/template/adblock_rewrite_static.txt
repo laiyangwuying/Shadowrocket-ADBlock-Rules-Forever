@@ -765,7 +765,8 @@
 
 ^https?:\/\/api\.zhuishushenqi\.com\/user\/bookshelf-updated - reject
 
-^https?:\/\/itunes\.apple\.com\/lookup\?id=575826903 - reject
+# itunes.apple.com 属苹果域名，iOS 对其证书策略严格，不可加入 MITM；
+# 原 `^https?:\/\/itunes\.apple\.com\/lookup\?id=575826903` 规则因无法解密已删除。
 
 # > Zuoyebang - www.zybang.com
 ^https?:\/\/www\.zybang\.com\/adx\/ - reject

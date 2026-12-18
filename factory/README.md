@@ -63,6 +63,10 @@ GFWList 不能无损转换为 SR 规则，所以这里是对 GFWList 的补充�
 
 真正干活的是 `template/adblock_rewrite_static.txt`（人工维护，261 条 / 161 个 App，按 App + 路径精确匹配）。新增 App 支持时改这个文件，不要指望自动拉取的那部分。
 
+**MITM 必须与规则同步**：`template/adblock_mitm_hosts.txt` 里的 hostname 决定哪些域名能被解密。曾发现 52 个域名有精确规则但不在 MITM 名单（贴吧 `c.tieba.baidu.com`、爱奇艺 `iface.iqiyi.com`、腾讯视频 `vv.video.qq.com`、美团 `wmapi.meituan.com` 等），这些规则全部空转。补齐后静态模板生效数从 166 提到 217（83%）。
+
+加规则前先确认目标域名已在 MITM 名单里，否则规则永远不会命中。例外：`*.apple.com` / `*.icloud.com` 绝不能加 MITM（iOS 证书策略严格），相关规则只能删除。
+
 **resultant/ad.set**
 
 legacy 域名列表（纯域名，无规则类型），仅供统计与旧引用。
