@@ -1,6 +1,6 @@
-# Cats-Team AdRules @ 2026-12-23 03:23:16
+# Cats-Team AdRules @ 2026-12-23 14:05:03
 # source: https://raw.githubusercontent.com/Cats-Team/AdRules/main/adblock.txt
-# 仅保留 MITM 可解密的目标（其余永不生效，已丢弃 85881 条）
+# 仅保留 MITM 可解密的目标（其余永不生效，已丢弃 85807 条）
 ^https:\/\/[0-9a-f]{10}\.[0-9a-f]{10}\.com\/[a-f0-9]+\/\d+\?version_name=\w&domain= reject
 ^https:\/\/[a-z0-9]+\.[a-z0-9]+\.[a-z]{2,3}:\d{1,6}\/[a-z]{1,3}\/\d+\?is_not= reject
 ^https?:\/\/(.+?\.)?videogamesblogger\.com\/wp-content\/uploads\/.*[a-zA-Z0-9]{8,}\.* reject
