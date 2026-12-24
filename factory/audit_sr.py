@@ -103,14 +103,18 @@ def _issues_from_modules() -> list[str]:
 
 def _manual_direct_hosts() -> list[str]:
     hosts: list[str] = []
-    for raw in (FACTORY_ROOT / 'manual_direct.txt').read_text(encoding='utf-8').splitlines():
-        line = raw.strip()
-        if not line or line.startswith('#') or line.startswith('KEYWORD:'):
+    paths = [FACTORY_ROOT / 'manual_direct.txt', RESULTANT_DIR / 'auto_direct.list']
+    for path in paths:
+        if not path.is_file():
             continue
-        if line.startswith('FULL:'):
-            line = line[5:].strip()
-        if '.' in line and not line.replace('.', '').replace('/', '').isdigit() and ':' not in line:
-            hosts.append(line.lower())
+        for raw in path.read_text(encoding='utf-8').splitlines():
+            line = raw.strip()
+            if not line or line.startswith('#') or line.startswith('KEYWORD:'):
+                continue
+            if line.startswith('FULL:'):
+                line = line[5:].strip()
+            if '.' in line and not line.replace('.', '').replace('/', '').isdigit() and ':' not in line:
+                hosts.append(line.lower())
     return hosts
 
 

@@ -186,6 +186,16 @@ def _rules_string_from_file(path: str | Path, kind: str) -> str:
     return ''.join(lines_out)
 
 
+def _manual_direct_rules_string() -> str:
+    """手工直连 + 构建时生成的 Apple 国家域 / 国内子域直连。"""
+    parts = [_rules_string_from_file(FACTORY_ROOT / 'manual_direct.txt', 'Direct')]
+    auto_path = RESULTANT_DIR / 'auto_direct.list'
+    if auto_path.is_file():
+        parts.append('# auto direct: Apple country domains and China children under proxy parents\n')
+        parts.append(_rules_string_from_file(auto_path, 'Direct'))
+    return ''.join(parts)
+
+
 def _merged_gfw_rules_string(kind: str) -> str:
     ret: list[str] = []
     full_hosts: set[str] = set()
@@ -286,7 +296,7 @@ def build() -> dict:
         'top500_proxy': _rules_string_from_file(RESULTANT_DIR / 'top500_proxy.list', 'Proxy'),
         'top500_direct': _rules_string_from_file(RESULTANT_DIR / 'top500_direct.list', 'Direct'),
         'ad': _ad_rules_string(),
-        'manual_direct': _rules_string_from_file(FACTORY_ROOT / 'manual_direct.txt', 'Direct'),
+        'manual_direct': _manual_direct_rules_string(),
         'manual_proxy': _rules_string_from_file(FACTORY_ROOT / 'manual_proxy.txt', 'Proxy'),
         'manual_reject': manual_reject,
         'gfwlist': _merged_gfw_rules_string('Proxy'),

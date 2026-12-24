@@ -5,6 +5,7 @@
 # 数据源：github.com/Loyalsoldier/v2ray-rules-dat
 # proxy-list 里未进入 gfw.txt、但属于国内直连的域名会剔除，避免黑名单配置把它们送去代理。
 # 三星相关域名在构建时从代理名单剔除，黑名单配置走直连；广告拦截仍由广告规则处理。
+# Apple 国家域同样在构建时剔除；被代理父域盖住的国内子域写入 auto_direct.list，构建配置时提前直连。
 #
 
 from __future__ import annotations
@@ -219,6 +220,102 @@ def drop_samsung(rules: list[str]) -> tuple[list[str], int]:
     return kept, dropped
 
 
+# v2fly icloud / itunes 中的官方国家域；icloud.com、itunes.com 已由排除名单处理
+_APPLE_COUNTRY_SUFFIXES = {
+    'icloud.ch',
+    'icloud.de',
+    'icloud.ee',
+    'icloud.fi',
+    'icloud.fr',
+    'icloud.hu',
+    'icloud.ie',
+    'icloud.is',
+    'icloud.jp',
+    'icloud.lv',
+    'icloud.om',
+    'icloud.org',
+    'icloud.pt',
+    'icloud.ro',
+    'icloud.se',
+    'icloud.si',
+    'icloud.sk',
+    'icloud.vn',
+    'itunes.ca',
+    'itunes.co',
+    'itunes.co.th',
+    'itunes.hk',
+    'itunes.mx',
+    'itunes.org',
+    'itunes.rio',
+    'itunes.us',
+}
+
+
+def _is_apple_country_host(host: str) -> bool:
+    host = host.lower().rstrip('.')
+    return host in _APPLE_COUNTRY_SUFFIXES or any(
+        host.endswith('.' + suffix) for suffix in _APPLE_COUNTRY_SUFFIXES
+    )
+
+
+def drop_apple_country(rules: list[str]) -> tuple[list[str], int]:
+    """Apple 官方国家域不进黑名单代理。"""
+    kept: list[str] = []
+    dropped = 0
+    for rule in rules:
+        if _is_apple_country_host(_host_body(rule)):
+            dropped += 1
+            continue
+        kept.append(rule)
+    return kept, dropped
+
+
+def _blocked_sets(blocked_rules: list[str]) -> tuple[set[str], set[str]]:
+    blocked_suffix: set[str] = set()
+    blocked_full: set[str] = set()
+    for raw in blocked_rules:
+        canonical = normalize_list_entry(raw, full_mark=_FULL_MARK, source='gfwlist-block')
+        if canonical is None:
+            continue
+        if canonical.startswith(_FULL_MARK):
+            blocked_full.add(canonical[len(_FULL_MARK):])
+        else:
+            blocked_suffix.add(canonical)
+    return blocked_full, blocked_suffix
+
+
+def china_parent_direct_hosts(
+    gfw_rules: list[str],
+    blocked_rules: list[str],
+    china_domains: set[str],
+    extra_proxy_suffixes: set[str] | None = None,
+) -> list[str]:
+    """国内子域被代理父域盖住时，单独直连，避免整站下载走节点。"""
+    blocked_full, blocked_suffix = _blocked_sets(blocked_rules)
+    proxy_suffixes = {
+        _host_body(rule) for rule in gfw_rules if not rule.startswith(_FULL_MARK)
+    }
+    if extra_proxy_suffixes:
+        proxy_suffixes |= extra_proxy_suffixes
+
+    hosts: list[str] = []
+    for host in sorted(china_domains):
+        if '.' not in host:
+            continue
+        if host in blocked_full or _suffix_covered(host, blocked_suffix):
+            continue
+        labels = host.split('.')
+        covered = False
+        for i in range(len(labels)):
+            suffix = '.'.join(labels[i:])
+            if suffix in proxy_suffixes and suffix != host:
+                covered = True
+                break
+        if covered:
+            hosts.append(host)
+    return hosts
+
+
 def build() -> dict:
     global unhandle_rules
     unhandle_rules = []
@@ -229,12 +326,24 @@ def build() -> dict:
     china_domains = fetch_china_domains()
     rules, china_dropped = drop_china_direct(rules, blocked_rules, china_domains)
     rules, samsung_dropped = drop_samsung(rules)
+    rules, apple_dropped = drop_apple_country(rules)
 
     excludes = read_entries(FACTORY_ROOT / 'manual_gfwlist_excludes.txt')
     rules = filtrate_rules(rules, excludes)
     rules = sorted(set(rules))
 
+    extra_proxy_suffixes = {
+        entry.lower()
+        for entry in read_entries(FACTORY_ROOT / 'manual_gfwlist.txt')
+        if entry and not entry.startswith(('FULL:', 'KEYWORD:')) and '.' in entry
+    }
+    auto_direct = sorted(
+        set(_APPLE_COUNTRY_SUFFIXES)
+        | set(china_parent_direct_hosts(rules, blocked_rules, china_domains, extra_proxy_suffixes))
+    )
+
     atomic_write(RESULTANT_DIR / 'gfw.list', '\n'.join(rules) + '\n')
+    atomic_write(RESULTANT_DIR / 'auto_direct.list', '\n'.join(auto_direct) + '\n')
     atomic_write(RESULTANT_DIR / 'gfw_unhandle.log', '\n'.join(unhandle_rules) + '\n')
     write_corrections_log(
         str(RESULTANT_DIR / 'idna_corrections.log'),
@@ -244,13 +353,16 @@ def build() -> dict:
 
     log(
         f'gfwlist: {len(rules)} rules, {len(unhandle_rules)} unhandled, '
-        f'china-direct dropped {china_dropped}, samsung dropped {samsung_dropped}'
+        f'china-direct dropped {china_dropped}, samsung dropped {samsung_dropped}, '
+        f'apple-country dropped {apple_dropped}, auto-direct {len(auto_direct)}'
     )
     return {
         'rules': len(rules),
         'unhandled': len(unhandle_rules),
         'china_dropped': china_dropped,
         'samsung_dropped': samsung_dropped,
+        'apple_dropped': apple_dropped,
+        'auto_direct': len(auto_direct),
     }
 
 
