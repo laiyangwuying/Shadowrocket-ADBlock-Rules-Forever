@@ -3,6 +3,7 @@
 # 下载并解析 GFW / 代理域名列表
 # resultant/gfw.list：FULL: → DOMAIN；其余 → DOMAIN-SUFFIX
 # 数据源：github.com/Loyalsoldier/v2ray-rules-dat
+# proxy-list 里未进入 gfw.txt、但属于国内直连的域名会剔除，避免黑名单配置把它们送去代理。
 #
 
 from __future__ import annotations
@@ -10,13 +11,17 @@ from __future__ import annotations
 import re
 from typing import List, Set
 
-from build_util import FACTORY_ROOT, RESULTANT_DIR, atomic_write, fetch_text_parallel, log, read_entries
+from build_util import FACTORY_ROOT, RESULTANT_DIR, atomic_write, fetch_text, fetch_text_parallel, log, read_entries
 from idna_util import drain_corrections, normalize_list_entry, write_corrections_log
 
-GFW_URLS = [
-    'https://raw.githubusercontent.com/Loyalsoldier/v2ray-rules-dat/release/gfw.txt',
-    'https://raw.githubusercontent.com/Loyalsoldier/v2ray-rules-dat/release/proxy-list.txt',
+GFW_BLOCK_URL = 'https://raw.githubusercontent.com/Loyalsoldier/v2ray-rules-dat/release/gfw.txt'
+GFW_PROXY_URL = 'https://raw.githubusercontent.com/Loyalsoldier/v2ray-rules-dat/release/proxy-list.txt'
+GFW_URLS = [GFW_BLOCK_URL, GFW_PROXY_URL]
+CHINA_LIST_URLS = [
+    'https://raw.githubusercontent.com/felixonmars/dnsmasq-china-list/master/accelerated-domains.china.conf',
+    'https://cdn.jsdelivr.net/gh/felixonmars/dnsmasq-china-list@master/accelerated-domains.china.conf',
 ]
+CHINA_SNAPSHOT_PATH = FACTORY_ROOT / 'template' / 'china_direct.list'
 
 _FULL_MARK = 'FULL:'
 unhandle_rules: List[str] = []
@@ -99,13 +104,96 @@ def filtrate_rules(rules: list[str], excludes: list[str]) -> list[str]:
     return sorted(ret)
 
 
+def _host_body(entry: str) -> str:
+    return entry[len(_FULL_MARK):] if entry.startswith(_FULL_MARK) else entry
+
+
+def _suffix_covered(host: str, suffixes: set[str]) -> bool:
+    labels = host.split('.')
+    for i in range(len(labels)):
+        if '.'.join(labels[i:]) in suffixes:
+            return True
+    return False
+
+
+def parse_china_domains(text: str) -> set[str]:
+    domains: set[str] = set()
+    for raw in text.splitlines():
+        line = raw.strip()
+        if not line or line.startswith('#'):
+            continue
+        if line.startswith('server=/'):
+            parts = line.split('/')
+            host = parts[1].strip().lower().rstrip('.') if len(parts) >= 2 else ''
+        else:
+            host = line.lower().rstrip('.')
+        if host and re.match(r'^[a-z0-9.-]+$', host):
+            domains.add(host)
+    return domains
+
+
+def fetch_china_domains() -> set[str]:
+    last_exc: Exception | None = None
+    for url in CHINA_LIST_URLS:
+        try:
+            text = fetch_text(url)
+            domains = parse_china_domains(text)
+            if len(domains) < 1000:
+                raise RuntimeError(f'china-list 条目过少: {len(domains)}')
+            snapshot = '\n'.join(sorted(domains)) + '\n'
+            if (
+                not CHINA_SNAPSHOT_PATH.is_file()
+                or CHINA_SNAPSHOT_PATH.read_text(encoding='utf-8') != snapshot
+            ):
+                atomic_write(CHINA_SNAPSHOT_PATH, snapshot)
+            return domains
+        except Exception as exc:
+            last_exc = exc
+            log(f'gfwlist: china-list fetch failed {url}: {exc}')
+    if CHINA_SNAPSHOT_PATH.is_file():
+        log(f'gfwlist: china-list fetch failed, use snapshot ({last_exc})')
+        return parse_china_domains(CHINA_SNAPSHOT_PATH.read_text(encoding='utf-8'))
+    raise RuntimeError(f'china-list fetch failed and no snapshot: {last_exc}')
+
+
+def drop_china_direct(rules: list[str], blocked_rules: list[str], china_domains: set[str]) -> tuple[list[str], int]:
+    """proxy-list 误伤的国内直连域名不进黑名单代理；gfw.txt 被墙域名仍保留。"""
+    blocked_suffix: set[str] = set()
+    blocked_full: set[str] = set()
+    for raw in blocked_rules:
+        canonical = normalize_list_entry(raw, full_mark=_FULL_MARK, source='gfwlist-block')
+        if canonical is None:
+            continue
+        if canonical.startswith(_FULL_MARK):
+            blocked_full.add(canonical[len(_FULL_MARK):])
+        else:
+            blocked_suffix.add(canonical)
+
+    # china-list 含 top/wang 等裸 TLD，不能按整后缀剔除，否则会把未入 gfw.txt 的代理域名一并放直连
+    china_suffixes = {d for d in china_domains if '.' in d}
+
+    kept: list[str] = []
+    dropped = 0
+    for rule in rules:
+        host = _host_body(rule)
+        blocked = host in blocked_full or _suffix_covered(host, blocked_suffix)
+        china = host == 'cn' or host.endswith('.cn') or _suffix_covered(host, china_suffixes)
+        if china and not blocked:
+            dropped += 1
+            continue
+        kept.append(rule)
+    return kept, dropped
+
+
 def build() -> dict:
     global unhandle_rules
     unhandle_rules = []
 
     texts = fetch_text_parallel(GFW_URLS)
-    merged = ''.join(texts[u] for u in GFW_URLS)
-    rules = clear_format(merged)
+    blocked_rules = filtrate_rules(clear_format(texts[GFW_BLOCK_URL]), [])
+    rules = filtrate_rules(clear_format(texts[GFW_BLOCK_URL] + texts[GFW_PROXY_URL]), [])
+    china_domains = fetch_china_domains()
+    rules, china_dropped = drop_china_direct(rules, blocked_rules, china_domains)
 
     excludes = read_entries(FACTORY_ROOT / 'manual_gfwlist_excludes.txt')
     rules = filtrate_rules(rules, excludes)
@@ -119,8 +207,11 @@ def build() -> dict:
         append=True,
     )
 
-    log(f'gfwlist: {len(rules)} rules, {len(unhandle_rules)} unhandled')
-    return {'rules': len(rules), 'unhandled': len(unhandle_rules)}
+    log(
+        f'gfwlist: {len(rules)} rules, {len(unhandle_rules)} unhandled, '
+        f'china-direct dropped {china_dropped}'
+    )
+    return {'rules': len(rules), 'unhandled': len(unhandle_rules), 'china_dropped': china_dropped}
 
 
 def main() -> int:

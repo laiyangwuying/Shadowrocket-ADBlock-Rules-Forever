@@ -21,7 +21,7 @@
 **本规则具有以下特点：**
 
 - 黑名单由最新版 [GFWList](https://github.com/gfwlist/gfwlist) 自动转换；
-- 加入 [Greatfire Analyzer](https://github.com/Loyalsoldier/cn-blocked-domain) 检测到的屏蔽域名；
+- 加入 [Greatfire Analyzer](https://github.com/Loyalsoldier/cn-blocked-domain) 检测到的屏蔽域名；国内可直连、却被上游 proxy 名单误收的域名（如应用商店、云服务）会剔除，避免占用代理；
 - 广告域名由 [Cats-Team AdRules dns.txt](https://github.com/Cats-Team/AdRules/blob/main/dns.txt) 构建，conf 通过 `RULE-SET` 引用 release 分支上的 [`ad.rule-set`](https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/release/factory/resultant/ad.rule-set)（`DOMAIN-SUFFIX` 匹配自身及子域）；App 内广告由 [`AdBlock.module`](module/AdBlock.module) 等模块提供（详见 [factory/README.md 模块说明](factory/README.md#模块module启用与每日构建)）：建议开 `AdBlock`（含 App MITM）；按需加 `YouTubeNoAd` / `wechatAdBlock` / `RedBook` / `DiDiClean`；`adultraplus` 与 `appAdBlock` 勿彼此双开、可与 AdBlock 同开；专用模块需开启 HTTPS 解密；
 - 包括自定义的广告过滤规则，针对 iOS 端的网页广告、App 广告和视频广告；
 - 每日构建会重建 `AdBlock.module` 并拉取油管/滴滴/小红书/`appAdBlock` 模块；`wechatAdBlock` / `adultraplus` 正文不日更，仅刷新其镜像脚本；

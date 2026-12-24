@@ -96,7 +96,7 @@ legacy 镜像，与 `ad.set` 内容一致。
 
 **resultant/gfw.list**
 
-域名列表，由 `gfwlist.py` 自动生成。包含 GFWList 所定义的需要走代理的网站。
+域名列表，由 `gfwlist.py` 自动生成。包含需要走代理的网站：先合并 Loyalsoldier `gfw.txt` 与 `proxy-list.txt`，再剔除 `proxy-list` 误收入、实际可直连的国内域名（对照 [dnsmasq-china-list](https://github.com/felixonmars/dnsmasq-china-list) 与 `.cn`）。`gfw.txt` 里真正被墙的域名仍保留代理，例如 `google.cn`。拉取 china-list 失败时回退 `template/china_direct.list`。
 
 **resultant/gfw_unhandle.log**
 
@@ -106,7 +106,7 @@ legacy 镜像，与 `ad.set` 内容一致。
 
 **gfwlist.py**
 
-脚本。解译最新版本的 GFWList。
+脚本。解译最新版本的 GFW / proxy 域名列表，并去掉国内可直连、却被标成代理的条目。
 
 -----------------------------------
 

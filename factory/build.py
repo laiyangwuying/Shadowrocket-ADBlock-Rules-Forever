@@ -62,6 +62,7 @@ def _write_build_summary(stats: dict, elapsed: float) -> None:
         f'manual_reject skipped (in rule-set): {bc.get("manual_reject_skipped", 0)}',
         f'cats-team rewrite: {(stats.get("ad_cats_team") or {}).get("rewrites", 0)}',
         f'gfw entries: {(stats.get("gfwlist") or {}).get("rules", 0)}',
+        f'gfw china-direct dropped: {(stats.get("gfwlist") or {}).get("china_dropped", 0)}',
         f'vendor_scripts mapped: {vs.get("mapped", 0)}',
         f'vendor_scripts modules rewritten: {vs.get("modules_rewritten", 0)}',
         f'vendor_scripts local files: {vs.get("local_scripts", 0)}',
