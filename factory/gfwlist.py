@@ -4,6 +4,7 @@
 # resultant/gfw.list：FULL: → DOMAIN；其余 → DOMAIN-SUFFIX
 # 数据源：github.com/Loyalsoldier/v2ray-rules-dat
 # proxy-list 里未进入 gfw.txt、但属于国内直连的域名会剔除，避免黑名单配置把它们送去代理。
+# 三星相关域名在构建时从代理名单剔除，黑名单配置走直连；广告拦截仍由广告规则处理。
 #
 
 from __future__ import annotations
@@ -185,6 +186,39 @@ def drop_china_direct(rules: list[str], blocked_rules: list[str], china_domains:
     return kept, dropped
 
 
+# 名称不含 samsung 的三星自有域名；带 samsung 的标签在构建时按关键字剔除
+_SAMSUNG_ALIASES = {
+    'galaxyappstore.com',
+    'galaxymobile.jp',
+    'game-platform.net',
+    'knoxemm.com',
+    'ospserver.net',
+    'smartthings.com',
+    'xn--cg4bki',
+}
+
+
+def _is_samsung_host(host: str) -> bool:
+    host = host.lower().rstrip('.')
+    if host in _SAMSUNG_ALIASES or any(host.endswith('.' + alias) for alias in _SAMSUNG_ALIASES):
+        return True
+    if host == 'samsung' or host.endswith('.samsung'):
+        return True
+    return any('samsung' in label for label in host.split('.'))
+
+
+def drop_samsung(rules: list[str]) -> tuple[list[str], int]:
+    """三星域名不进黑名单代理；每日构建按当前上游名单自动剔除。"""
+    kept: list[str] = []
+    dropped = 0
+    for rule in rules:
+        if _is_samsung_host(_host_body(rule)):
+            dropped += 1
+            continue
+        kept.append(rule)
+    return kept, dropped
+
+
 def build() -> dict:
     global unhandle_rules
     unhandle_rules = []
@@ -194,6 +228,7 @@ def build() -> dict:
     rules = filtrate_rules(clear_format(texts[GFW_BLOCK_URL] + texts[GFW_PROXY_URL]), [])
     china_domains = fetch_china_domains()
     rules, china_dropped = drop_china_direct(rules, blocked_rules, china_domains)
+    rules, samsung_dropped = drop_samsung(rules)
 
     excludes = read_entries(FACTORY_ROOT / 'manual_gfwlist_excludes.txt')
     rules = filtrate_rules(rules, excludes)
@@ -209,9 +244,14 @@ def build() -> dict:
 
     log(
         f'gfwlist: {len(rules)} rules, {len(unhandle_rules)} unhandled, '
-        f'china-direct dropped {china_dropped}'
+        f'china-direct dropped {china_dropped}, samsung dropped {samsung_dropped}'
     )
-    return {'rules': len(rules), 'unhandled': len(unhandle_rules), 'china_dropped': china_dropped}
+    return {
+        'rules': len(rules),
+        'unhandled': len(unhandle_rules),
+        'china_dropped': china_dropped,
+        'samsung_dropped': samsung_dropped,
+    }
 
 
 def main() -> int:
