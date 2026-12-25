@@ -255,7 +255,7 @@ http:\/\/ad\.myfriday\.cn\/d\/json\/1\.1 reject
 ^https?:\/\/service\.haiersmarthomes\.com\/management\/banner\/getBannerList\?source=4 reject-dict
 ^https?:\/\/service\.busi\.inke\.cn\/api\/flash\/screen reject-200
 ^https?:\/\/service\.busi\.inke\.cn\/api\/flash\/screen reject
-^https?:\/\/service\.4gtv\.tv\/4gtv\/Data\/(?>GetAD|ADLog) reject-200
+^https?:\/\/service\.4gtv\.tv\/4gtv\/Data\/(?:GetAD|ADLog) reject-200
 ^https?:\/\/sdkapp\.uve\.weibo\.com\/interface\/sdk\/sdkconfig\.php reject
 ^https?:\/\/sdk\.tianmu\.mobi\/ad reject-200
 ^https?:\/\/sdk\.alibaba\.com\.ailbaba\.me\/xgapp\.php\/v\d\/version reject-200
@@ -331,7 +331,7 @@ http:\/\/ad\.myfriday\.cn\/d\/json\/1\.1 reject
 ^https?:\/\/prom\.mobile\.gome\.com\.cn\/mobile\/promotion\/promscms\/\w+\.jsp reject
 ^https?:\/\/prod\.zh\.igpsport\.com\/.+\/GetStartAd reject-200
 ^https?:\/\/preprod\.cdzghome\.com:8100\/banner\/bootUp reject-200
-^https?:\/\/portal-xunyou\.qingcdn\.com\/api\/v\d\/ios\/configs\/(?>splash_ad|ad_urls) reject-200
+^https?:\/\/portal-xunyou\.qingcdn\.com\/api\/v\d\/ios\/configs\/(?:splash_ad|ad_urls) reject-200
 ^https?:\/\/portal-xunyou\.qingcdn\.com\/api\/v\d\/ios\/ads\/ reject-200
 ^https?:\/\/portal-portm\.meituan\.com\/horn_ios\/mergeRequest reject-dict
 ^https?:\/\/pocketuni\.net\/\?app=api&mod=Message&act=ad reject-200
@@ -449,7 +449,7 @@ http:\/\/ad\.myfriday\.cn\/d\/json\/1\.1 reject
 ^https?:\/\/mobile-pic\.cache\.iciba\.com\/feeds_ad\/ reject
 ^https?:\/\/mobile-consumer\.jetour\.com\.cn\/web\/position\/details\?pageCode=Splashscreens reject-200
 ^https?:\/\/mobile-api\.imlaidian\.com\/api\/args reject-dict
-^https?:\/\/mobile-api2011\.elong\.com\/ad(?>v|gateway) reject-200
+^https?:\/\/mobile-api2011\.elong\.com\/ad(?:v|gateway) reject-200
 ^https?:\/\/mobads\.baidu\.com\/cpro\/ui\/mads.php reject-200
 ^https?:\/\/mobads\.baidu\.com\/cpro\/ui\/mads.+ reject
 ^https?:\/\/mobads-pre-config\.cdn\.bcebos\.com\/preload\.php reject-200
@@ -505,7 +505,7 @@ http:\/\/ad\.myfriday\.cn\/d\/json\/1\.1 reject
 ^https?:\/\/mapi\.mafengwo\.cn\/system\/config\/(get|mark)_(push|alert)_config reject-dict
 ^https?:\/\/mapi\.mafengwo\.cn\/(travelguide\/)?ad reject
 ^https?:\/\/mapi\.dianping\.com\/wdrpreload\/userprediction reject
-^https?:\/\/mapi\.dianping\.com\/mapi\/operating\/(?>indexopsmodules|loadsplashconfig) reject
+^https?:\/\/mapi\.dianping\.com\/mapi\/operating\/(?:indexopsmodules|loadsplashconfig) reject
 ^https?:\/\/mapi\.dianping\.com\/mapi\/intelliindex reject-dict
 ^https?:\/\/mapi\.dianping\.com\/adshopping reject
 ^https?:\/\/mapi\.dangdang\.com\/index\.php\?action=init reject-200
@@ -688,7 +688,7 @@ http:\/\/ad\.myfriday\.cn\/d\/json\/1\.1 reject
 ^https?:\/\/iapi\.bishijie\.com\/actopen\/advertising\/ reject
 ^https?:\/\/iadmusicmat\.music.126.net\/.*?jpg$ reject
 ^https?:\/\/i\d\.hoopchina\.com\.cn/blogfile\//d+\//d+\/BbsImg\.(?<=(big.(png|jpg)))$ reject-img
-^https?:\/\/i\d\.hdslb\.com\/bfs\/manga-static\/\w+\.(?>jpg|png)@1200w_1500h_1e_1c reject-200
+^https?:\/\/i\d\.hdslb\.com\/bfs\/manga-static\/\w+\.(?:jpg|png)@1200w_1500h_1e_1c reject-200
 ^https?:\/\/i\d\.hdslb\.com\/bfs\/fawkes reject-dict
 ^https?:\/\/i\.zhaojinapp\.com\/APPAD reject-200
 ^https?:\/\/i\.ys7\.com\/api\/ads\/ reject-200
@@ -699,7 +699,7 @@ http:\/\/ad\.myfriday\.cn\/d\/json\/1\.1 reject
 ^https?:\/\/hweb-manager\.huazhu\.com\/notice\/getAppPopupNotifyAlert reject-dict
 ^https?:\/\/hweb-manager\.huazhu\.com\/hotels\/ad\/ reject-dict
 ^https?:\/\/hweb-manager\.huazhu\.com\/bundle\/upgrade\/check reject-dict
-^https?:\/\/hweb-hotel\.huazhu\.com\/{1,2}home\/(?>queryNewNotice|querySelectHotel|queryHotelBrand|queryMall|huazhuWorld) reject-200
+^https?:\/\/hweb-hotel\.huazhu\.com\/{1,2}home\/(?:queryNewNotice|querySelectHotel|queryHotelBrand|queryMall|huazhuWorld) reject-200
 ^https?:\/\/hweb-hotel\.huazhu\.com\/home\/queryRecommond reject-dict
 ^https?:\/\/hui\.sohu\.com\/predownload2\/? reject-img
 ^https?:\/\/homefront\.qunar\.com\/front\/splash\/ad reject-dict
@@ -876,7 +876,7 @@ http:\/\/ad\.myfriday\.cn\/d\/json\/1\.1 reject
 ^https?:\/\/delivery-api\.imdada\.cn\/v1_0\/transporter\/ad reject-dict
 ^https?:\/\/ddrk\.me\/wp-content\/plugins\/advanced-floating-content-lite\/public\/images\/close\.png reject-img
 ^https?:\/\/ddrk\.me\/image\/logo_footer\.png reject-img
-^https?:\/\/ddplus\.meituan\.net\/v\d\/mss_\w+\/(?>ehc|titansx|ddblue|edfu)\/ reject
+^https?:\/\/ddplus\.meituan\.net\/v\d\/mss_\w+\/(?:ehc|titansx|ddblue|edfu)\/ reject
 ^https?:\/\/data\.hgold\.cn\/ky\/.*\/ad\.php reject-200
 ^https?:\/\/dapis\.mting\.info\/yyting\/advertclient\/ClientAdvertList\.action reject-img
 ^https?:\/\/daoyu\.sdo\.com\/api\/userCommon\/getAppStartAd reject-200
@@ -1047,7 +1047,7 @@ http:\/\/ad\.myfriday\.cn\/d\/json\/1\.1 reject
 ^https?:\/\/appapi\.huazhu\.com:\d{4}\/client\/app\/getAppStartPage\/ reject-200
 ^https?:\/\/appapi\.huazhu\.com:\d+\/client\/app\/getAppStartPage\/ reject
 ^https?:\/\/appapi\.51job(app)?\.com\/api\/util\/get_version reject-dict
-^https?:\/\/appapi\.51job(app)?\.com\/api\/market\/(?>adtrace|get_launch|get_prompt) reject
+^https?:\/\/appapi\.51job(app)?\.com\/api\/market\/(?:adtrace|get_launch|get_prompt) reject
 ^https?:\/\/appactive\.1234567\.com\.cn\/AppoperationApi\/OperationService\/GetAppStartImg reject-200
 ^https?:\/\/appactive\.1234567\.com\.cn\/AppoperationApi\/OperationService\/GetAppStartImg reject
 ^https?:\/\/app\.zhuanzhuan\.com\/zzx\/transfer\/getConfigInfo reject-dict
@@ -1597,12 +1597,12 @@ http:\/\/ad\.myfriday\.cn\/d\/json\/1\.1 reject
 ^https?:\/\/(api|atrace)\.chelaile\.net\.cn\/adpub\/ reject
 ^https?:\/\/(api|api-bk\d+)\.tv\.sohu\.com\/agg\/api\/app\/config\/bootstrap reject
 ^https?:\/\/(adse\.wsa|adse|adbehavior|xdcs-collector)\.xima.*\.com\/.* reject
-^https?:\/\/(?>webapi|miniapp)\.qmai\.cn\/web\/cmk-center\/marketing\/canvas\/advert reject
-^https?:\/\/(?>csc|osg)-service\.sgcc\.com\.cn:\d+\/emss-pfa-appset-front\/bootpageoutter\/ reject-dict
-^https?:\/\/(?>csc|osg)-service\.sgcc\.com\.cn:\d+\/emss-pfa-appset-front\/appSync\/getAppForceUpgrade reject
-^https?:\/\/(?>csc|osg)-service\.sgcc\.com\.cn:\d+\/emss-pfa-appset-front\/appForceUpdate reject
-^https?:\/\/(?>csc|osg)-service\.sgcc\.com\.cn:\d+\/.*\/inner\/cache reject
-^https?:\/\/(?>csc|osg)-service\.sgcc\.com\.cn:\d+\/.*\/app_api\/selectInfoByCondition reject-dict
+^https?:\/\/(?:webapi|miniapp)\.qmai\.cn\/web\/cmk-center\/marketing\/canvas\/advert reject
+^https?:\/\/(?:csc|osg)-service\.sgcc\.com\.cn:\d+\/emss-pfa-appset-front\/bootpageoutter\/ reject-dict
+^https?:\/\/(?:csc|osg)-service\.sgcc\.com\.cn:\d+\/emss-pfa-appset-front\/appSync\/getAppForceUpgrade reject
+^https?:\/\/(?:csc|osg)-service\.sgcc\.com\.cn:\d+\/emss-pfa-appset-front\/appForceUpdate reject
+^https?:\/\/(?:csc|osg)-service\.sgcc\.com\.cn:\d+\/.*\/inner\/cache reject
+^https?:\/\/(?:csc|osg)-service\.sgcc\.com\.cn:\d+\/.*\/app_api\/selectInfoByCondition reject-dict
 ^https?:\/\/((25[0-5]|2[0-4]\d|1\d{2}|[1-9]?\d)\.){3}(25[0-5]|2[0-4]\d|1\d{2}|[1-9]?\d)\/music\/common\/upload\/t_splash_info\/ reject
 ^https?://zone\.guiderank-app\.com/guiderank-web/app/ad/listLaunchADByCity\.do reject
 ^https?://zjh5api\.189smarthome\.com:\d+/xygj-config-api/queryData reject
@@ -2229,7 +2229,7 @@ picc_ads=type=http-response,pattern=^https?:\/\/zgrb\.epicc\.com\.cn\/G-HAPP\/mp
 
 picc_ads2=type=http-response,pattern=^https?:\/\/zgrb\.epicc\.com\.cn\/G-HAPP\/a\/config\/homeInit\/v,requires-body=1,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/picc/picc_ads.73c4d50fb9.js
 
-ccblife=type=http-response,pattern=^https?:\/\/yunbusiness\.ccb\.com\/(?>basic_service|clp_service)\/txCtrl\?txcode=A3341(?>SB16|C147|MB22|A009|A120|AB03|AB04|A068|A095|AB08),requires-body=1,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/ccblife.de9de2b0fc.js
+ccblife=type=http-response,pattern=^https?:\/\/yunbusiness\.ccb\.com\/(?:basic_service|clp_service)\/txCtrl\?txcode=A3341(?:SB16|C147|MB22|A009|A120|AB03|AB04|A068|A095|AB08),requires-body=1,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/ccblife.de9de2b0fc.js
 
 zhangshanggongjiao=type=http-response,pattern=^https?:\/\/wx\.mygolbs\.com\/WxBusServer\/ApiData\.do,requires-body=1,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/zhangshanggongjiao.e00b485d8f.js
 
@@ -2360,7 +2360,7 @@ mafengwo=type=http-response,pattern=^https?:\/\/mapi\.mafengwo\.cn\/user\/profil
 
 ddxq2=type=http-response,pattern=^https?:\/\/maicai\.api\.ddxq\.mobi\/tool\/getConfig,requires-body=1,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/ddxq.709a543ce2.js
 
-ddxq3=type=http-response,pattern=^https?:\/\/maicai\.api\.ddxq\.mobi\/homeApi\/(?>bottomNavi|homeFlowDetail),requires-body=1,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/ddxq.709a543ce2.js
+ddxq3=type=http-response,pattern=^https?:\/\/maicai\.api\.ddxq\.mobi\/homeApi\/(?:bottomNavi|homeFlowDetail),requires-body=1,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/ddxq.709a543ce2.js
 
 qidian=type=http-response,pattern=^https?:\/\/magev6\.if\.qidian\.com\/argus\/api\/(v4\/client\/getsplashscreen|v2\/deeplink\/geturl|v1\/(client\/getconf|adv\/getadvlistbatch\?positions=iOS_tab|dailyrecommend\/getdailyrecommend)),requires-body=1,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/app2smile/rules/master/js/qidian.7769c38b48.js
 
@@ -2686,7 +2686,7 @@ cnftp22=type=http-response,pattern=^https?:\/\/acs\.youku\.com\/gw\/mtop\.youku\
 
 cnftp23=type=http-response,pattern=^https?:\/\/acs\.youku\.com\/gw\/mtop\.youku\.columbus\.(gateway\.new\.execute|home\.feed|home\.query|uc\.query|ycp\.query),requires-body=1,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.c7bc482830.js
 
-freshippo=type=http-response,pattern=^https?:\/\/acs(\.|-)m\.(taobao|freshippo)\.com\/gw\/mtop\.wdk\.render\.query(?>indexpage|mypage|tabfeedstream),requires-body=1,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/freshippo.093e31e5b5.js
+freshippo=type=http-response,pattern=^https?:\/\/acs(\.|-)m\.(taobao|freshippo)\.com\/gw\/mtop\.wdk\.render\.query(?:indexpage|mypage|tabfeedstream),requires-body=1,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/freshippo.093e31e5b5.js
 
 cnftp24=type=http-response,pattern=^https?:\/\/access\.if\.iqiyi\.com\/3f1\/cards\.iqiyi\.com\/(views_category\/3\.0\/category_home|views_home\/3\.0\/qy_home|waterfall\/3\.0\/feed)\?,requires-body=1,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.c7bc482830.js
 
@@ -2806,7 +2806,7 @@ tuhu2=type=http-response,pattern=^https?:\/\/(cl-)?gateway\.tuhu\.cn(\/cl)?\/cl-
 
 tuhu3=type=http-response,pattern=^https?:\/\/(cl-)?gateway\.tuhu\.cn(\/cl)?\/[a-z-]+\/homePage\/getHomePageInfo,requires-body=1,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/tuhu.8446c7172e.js
 
-qmai=type=http-response,pattern=^https?:\/\/(?>webapi|miniapp)\.qmai\.cn\/web\/catering([0-9]-apiserver)?\/advertising\/ad\/advertiseInfo,requires-body=1,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/qmai.342fbed6ec.js
+qmai=type=http-response,pattern=^https?:\/\/(?:webapi|miniapp)\.qmai\.cn\/web\/catering([0-9]-apiserver)?\/advertising\/ad\/advertiseInfo,requires-body=1,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/qmai.342fbed6ec.js
 
 weibo_json21=type=http-response,pattern=^https?://(sdk|wb)app\.uve\.weibo\.com(/interface/sdk/sdkad.php|/wbapplua/wbpullad.lua),requires-body=1,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/ddgksf2013/Scripts/master/weibo_json.8d2520109f.js
 

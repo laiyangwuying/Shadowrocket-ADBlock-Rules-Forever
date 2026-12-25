@@ -98,6 +98,15 @@ def _issues_from_modules() -> list[str]:
             if raw.strip().upper().startswith('IP-CIDR6'):
                 issues.append(f'{path.name}: 不支持 IP-CIDR6，应改为 IP-CIDR: {raw.strip()[:80]}')
                 break
+        section = ''
+        for raw in text.splitlines():
+            s = raw.strip()
+            if s.startswith('[') and s.endswith(']'):
+                section = s[1:-1].strip().lower()
+                continue
+            if section in {'url rewrite', 'header rewrite', 'body rewrite', 'map local', 'script'} and s and not s.startswith('#') and '(?>' in s:
+                issues.append(f'{path.name}: 重写正则含 JavaScript 无效原子组 (?>: {s[:80]}')
+                break
     return issues
 
 

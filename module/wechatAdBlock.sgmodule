@@ -35,7 +35,7 @@ DOMAIN-SUFFIX, wxsmsdy.video.qq.com, REJECT, extended-matching, pre-matching
 ^https?:\/\/creditcardapp\.bankcomm\.com\/cnsvPmpaMdbcardWeb\/page\/getGuidePageAds - reject
 ^https?:\/\/fscdn\.zto\.com\/fs1 - reject
 ^https?:\/\/ad\.xiaotucc\.com\/advert - reject
-^https?:\/\/wx\.17u\.cn\/xcxhomeapi\/((aggregator\/index)|(home\/(?>screen|banner|converge)))$ - reject
+^https?:\/\/wx\.17u\.cn\/xcxhomeapi\/((aggregator\/index)|(home\/(?:screen|banner|converge)))$ - reject
 ^https?:\/\/api\.hengdianfilm\.com\/\/cinema\/queryAvailableBannerInfo\/1 https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Data/hengdian.json 302
 ^https?:\/\/ife\.etcp\.cn\/api\/v[0-9]\/advertisement - reject
 ^https?:\/\/shopic\.sf-express\.com\/account\/coupon\/getUserCouponCnt - reject
@@ -44,14 +44,14 @@ DOMAIN-SUFFIX, wxsmsdy.video.qq.com, REJECT, extended-matching, pre-matching
 ^https?:\/\/wx\.youhaosoft\.com\/prom\/Ad - reject
 ^https?:\/\/mcsp\.cloudpnr\.com\/api\/miniapp\/popular\/T_MINIAPP$ - reject
 ^https?:\/\/ec\.ems\.com\.cn\/ecr-exp-web\/advert - reject
-^https?:\/\/minipro\.95504\.net\/app\/json\/ad\/get(?>Pop|Index)AdData - reject
+^https?:\/\/minipro\.95504\.net\/app\/json\/ad\/get(?:Pop|Index)AdData - reject
 ^https?:\/\/lop-proxy\.jd\.com\/index\/queryTabBubble - reject
 ^https?:\/\/webchatapp\.fcbox\.com\/fcboxactivityweb\/api\/v\d\/clientPage - reject
 ^https?:\/\/capis(-\d)?\.didapinche\.com\/adbase - reject
 ^https?:\/\/flow\.dmall\.com\/app\/home\/pops - reject
 ^https?:\/\/(mobile|shop)\.laichon\.com\/api\/(v\d\/goods\/goodsList|exposureAdvStatistics|getWebAdvList) - reject
 ^https?:\/\/gateway\.cotticoffee\.com\/cotti-capi\/person\/homeLoginPrompt - reject
-^https?:\/\/shopic\.sf-express\.com\/index\/home\/get(?>Popup|Layout) - reject
+^https?:\/\/shopic\.sf-express\.com\/index\/home\/get(?:Popup|Layout) - reject
 ^https?:\/\/activity\.yonghuivip\.com\/api\/app\/fp\/homepage\/pop - reject
 ^https?:\/\/activity\.yonghuivip\.com\/api\/\/web\/shensuan\/ad - reject
 ^https?:\/\/ucmp\.sf-express\.com\/cx-wechat-query\/query\/info-flow\/reconsitution-list - reject
@@ -59,7 +59,7 @@ DOMAIN-SUFFIX, wxsmsdy.video.qq.com, REJECT, extended-matching, pre-matching
 ^https?:\/\/ccmsupport-sz\.tenpay\.com\/cgi-bin\/common\/ccm_page_element.cgi - reject
 ^https?:\/\/gw3\.ykccn\.com\/activityServer\/app\/commandAd - reject
 ^https?:\/\/api\.yonghuivip\.com\/api\/fp\/homepage\/pop - reject
-^https?:\/\/(?>webapi|miniapp)\.qmai\.cn\/web\/cmk-center\/marketing\/canvas\/advert - reject
+^https?:\/\/(?:webapi|miniapp)\.qmai\.cn\/web\/cmk-center\/marketing\/canvas\/advert - reject
 
 [Map Local]
 ^https?:\/\/wx\.17u\.cn\/homemarketapi\/(aggregator\/index|search\/recommend) data-type=json data="{}" status-code=200
@@ -73,7 +73,7 @@ DOMAIN-SUFFIX, wxsmsdy.video.qq.com, REJECT, extended-matching, pre-matching
 ^https?:\/\/tm-api\.pin-dao\.cn\/activity\/.*\/pop data-type=json data="{}" status-code=200
 ^https?:\/\/3pp\.starbucks\.com\.cn\/wxmem\/popup data-type=json data="{}" status-code=200
 ^https?:\/\/search-yxapp\.feiniu\.com\/recommend\/memberIndexGoodsList data-type=json data="{}" status-code=200
-^https?:\/\/wx\.17u\.cn\/mytourapi\/mytrip\/(?>blankflight|toptips) data-type=json data="{}" status-code=200
+^https?:\/\/wx\.17u\.cn\/mytourapi\/mytrip\/(?:blankflight|toptips) data-type=json data="{}" status-code=200
 ^https?:\/\/lop-proxy\.jd\.com\/home\/banner data-type=json data="{}" status-code=200
 ^https?:\/\/static\.etcp\.cn\/json\/advertisment data-type=json data="{}" status-code=200
 ^https?:\/\/eshop-api-wx-mini\.eshop\.tencent-prod\.pagoda\.com\.cn\/api\/v\d\/memberPage\/launchDialog data-type=json data="{}" status-code=200
@@ -82,7 +82,7 @@ DOMAIN-SUFFIX, wxsmsdy.video.qq.com, REJECT, extended-matching, pre-matching
 ^https?:\/\/ucmp\.sf-express\.com\/proxy\/operation-platform\/info-flow-adver\/query data-type=text data="" status-code=200
 ^https?:\/\/ucmp\.sf-express\.com\/cx-wechat-query\/query\/module-config\/query data-type=json data="{}" status-code=200
 ^https?:\/\/wx\.maoyan\.com\/maoyansh\/myshow\/ajax\/recommend\/performances data-type=json data="{}" status-code=200
-^https?:\/\/hdgateway\.zto\.com\/(?>getApolloConfig|track|getAdInfo|listJumperShow) data-type=json data="{}" status-code=200
+^https?:\/\/hdgateway\.zto\.com\/(?:getApolloConfig|track|getAdInfo|listJumperShow) data-type=json data="{}" status-code=200
 ^https?:\/\/minicap\.caocaokeji\.cn\/advert-bss\/pullAdvert data-type=json data="{}" status-code=200
 ^https?:\/\/wx\.maoyan\.com\/maoyansh\/myshow\/ajax\/performances\/rob\/main data-type=json data="{}" status-code=200
 ^https?:\/\/service\.haiersmarthomes\.com\/management\/banner\/getBannerList\?source=4 data-type=json data="{}" status-code=200
@@ -90,8 +90,8 @@ DOMAIN-SUFFIX, wxsmsdy.video.qq.com, REJECT, extended-matching, pre-matching
 ^https?:\/\/miniprogram\.ishansong\.com\/cms\/faq\/query data-type=json data="{}" status-code=200
 ^https?:\/\/ocrifs\.ejoy\.sinopec\.com\/advertitfs\/advert\/findAdvertInfo data-type=text data="" status-code=200
 ^https?:\/\/htwkop\.xiaojukeji\.com\/gateway\?api=cms\.htw\.delivery data-type=json data="{}" status-code=200
-^https?:\/\/3pp\.starbucks\.com\.cn\/wxmem\/index\/(?>banner|global) data-type=json data="{}" status-code=200
-^https?:\/\/sg\.teld\.cn\/api\/invoke\?SID=(?>CMS-GetMpAdList|OMP-Monitor-FrontendSend|CMS-GetMPBannerByType|ATMS-MissioncenterSlideshow) data-type=json data="{}" status-code=200
+^https?:\/\/3pp\.starbucks\.com\.cn\/wxmem\/index\/(?:banner|global) data-type=json data="{}" status-code=200
+^https?:\/\/sg\.teld\.cn\/api\/invoke\?SID=(?:CMS-GetMpAdList|OMP-Monitor-FrontendSend|CMS-GetMPBannerByType|ATMS-MissioncenterSlideshow) data-type=json data="{}" status-code=200
 ^https?:\/\/api\.blibee\.com\/cvsnotify-api\/cvs\/notify\/app\/banner\/v\d+$ data-type=text data="" status-code=200
 ^https?:\/\/res\.hongyibo\.com\.cn\/os\/gs\/resapi\/activity data-type=json data="{}" status-code=200
 ^https?:\/\/dynamicad\.kfc\.com\.cn\/api data-type=json data="{}" status-code=200
@@ -101,14 +101,14 @@ DOMAIN-SUFFIX, wxsmsdy.video.qq.com, REJECT, extended-matching, pre-matching
 ^https?:\/\/npay\.meituan\.com\/conch\/flow\/mypage-wallet-info data-type=json data="{}" status-code=200
 ^https?:\/\/api\.prod\.dj\.mstand\.cn\/system\/dms\/dmsAdSetting\/issue data-type=json data="{}" status-code=200
 ^https?:\/\/wx\.17u\.cn\/vacation\/webapp\/tailor\/miniHomeConfig data-type=json data="{}" status-code=200
-^https?:\/\/wx\.maoyan\.com\/maoyansh\/api\/mobile\/(?>hotMatchList|eSportsIps) data-type=json data="{}" status-code=200
+^https?:\/\/wx\.maoyan\.com\/maoyansh\/api\/mobile\/(?:hotMatchList|eSportsIps) data-type=json data="{}" status-code=200
 ^https?:\/\/gw-passenger-wap\.01zhuanche\.com\/gw-passenger-wap\/zhuanche-passenger-token\/commonSkipToken\/common\/getAdList data-type=json data="{}" status-code=200
 ^https?:\/\/mapi\.dianping\.com\/mapi\/mgw\/growth\/clipboardquery data-type=json data="{}" status-code=200
 ^https?:\/\/capi\.lkcoffee\.com\/resource\/market\/receiveCoupon\/receiveCouponPop data-type=json data="{}" status-code=200
 ^https?:\/\/wx\.17u\.cn\/mytourapi\/blankpage\/recommendList data-type=json data="{}" status-code=200
 ^https?:\/\/api\.kuaidihelp\.com\/g_order_core\/v\d\/mina\/User\/getBannerList data-type=json data="{}" status-code=200
 ^https?:\/\/mapi\.ghsmpwalmart\.com\/api\d\/ec\/navigation\/spread\/querySpreadList data-type=json data="{}" status-code=200
-^https?:\/\/\w+\.sh\.wxgateway\.com\/xcxhomeapi\/((aggregator\/index)|(home\/(?>screen|banner|converge)))$ data-type=json data="{}" status-code=200
+^https?:\/\/\w+\.sh\.wxgateway\.com\/xcxhomeapi\/((aggregator\/index)|(home\/(?:screen|banner|converge)))$ data-type=json data="{}" status-code=200
 ^https?:\/\/wx\.maoyan\.com\/maoyansh\/myshow\/ajax\/performances\/calendar\/0 data-type=json data="{}" status-code=200
 ^https?:\/\/mcs-mimp-web\.sf-express\.com\/mcs-mimp\/integralPlanet\/getCxAdvertiseList data-type=json data="{}" status-code=200
 ^https?:\/\/gw3\.ykccn\.com\/api\/omp\/mt\/appAdvertising\/ data-type=json data="{}" status-code=200
@@ -118,7 +118,7 @@ DOMAIN-SUFFIX, wxsmsdy.video.qq.com, REJECT, extended-matching, pre-matching
 ^https?:\/\/mobile-api\.imlaidian\.com\/api\/args data-type=json data="{}" status-code=200
 ^https?:\/\/wx\.17u\.cn\/membermessageuserapi\/(message\/list|category\/getCategory) data-type=json data="{}" status-code=200
 ^https?:\/\/npay\.meituan\.com\/conch\/walletv\d\/wechat-pop-window data-type=json data="{}" status-code=200
-^https?:\/\/m\.ctrip\.com\/restapi\/soa\d\/\d+\/(?>tripAds|queryWeChatHotEvent) data-type=json data="{}" status-code=200
+^https?:\/\/m\.ctrip\.com\/restapi\/soa\d\/\d+\/(?:tripAds|queryWeChatHotEvent) data-type=json data="{}" status-code=200
 ^https?:\/\/aag\.enmonster\.com\/apa(\/discount)?\/activity data-type=json data="{}" status-code=200
 ^https?:\/\/passenger\.t3go\.cn\/(solution\-|common\-)?(passenger\-)?(activity\-|app\-)?api\/notoken\/(trip\/)?api\/(home\/|common\/)?(v\d\/)?(ad\/getNegativescreen|solution\/passenger\/open\/getHomeMenu|leftmenu|getHomeInfoGlobal) data-type=json data="{}" status-code=200
 ^https?:\/\/mp\.weixin\.qq\.com\/wapad\/reportaddata\?action=exposure_report data-type=text data="" status-code=200
@@ -127,7 +127,7 @@ DOMAIN-SUFFIX, wxsmsdy.video.qq.com, REJECT, extended-matching, pre-matching
 ^https?:\/\/gw\.etczs\.net\/api\/marketing\/marketing_plan\/release\/get data-type=json data="{}" status-code=200
 ^https?:\/\/tm-api\.pin-dao\.cn\/home\/api\/resource\/config\/homeBannerNodes data-type=json data="{}" status-code=200
 ^https?:\/\/www\.deppon\.com\/gwapi\/memberService\/eco\/member\/grade\/commonInterface data-type=json data="{}" status-code=200
-^https?:\/\/m\.sh\.189\.cn\/business-appletapi\/applet\/query\/(?>items|banners|getAdItemList) data-type=json data="{}" status-code=200
+^https?:\/\/m\.sh\.189\.cn\/business-appletapi\/applet\/query\/(?:items|banners|getAdItemList) data-type=json data="{}" status-code=200
 ^https?:\/\/www\.msccruises\.com\.cn\/checkinapi\/common\/getPopUp data-type=text data="" status-code=200
 ^https?:\/\/lop-proxy\.jd\.com\/smartmp\/querySmartDecision data-type=json data="{}" status-code=200
 ^https?:\/\/\w+\.youzan\.com\/wscshop\/shopad data-type=json data="{}" status-code=200
@@ -136,7 +136,7 @@ DOMAIN-SUFFIX, wxsmsdy.video.qq.com, REJECT, extended-matching, pre-matching
 ^https?:\/\/wx\.bthhotels\.com\/miniapp\/weixin\/v\d\/home\/index_banner data-type=json data="{}" status-code=200
 ^https?:\/\/wx(app)?\.api\.ke\.com\/pt\/platform\/platform\/shellxcx\/homepage\/popup data-type=json data="{}" status-code=200
 ^https?:\/\/wxs-weixin\.sd\.zhumanggroup\.com\/api\/v\d\/ad data-type=json data="{}" status-code=200
-^https?:\/\/htwkop\.xiaojukeji\.com\/gateway\?api=hm\.fa\.(?>combineHomepageInfo|mallRecommend) data-type=json data="{}" status-code=200
+^https?:\/\/htwkop\.xiaojukeji\.com\/gateway\?api=hm\.fa\.(?:combineHomepageInfo|mallRecommend) data-type=json data="{}" status-code=200
 ^https?:\/\/member\.lxjchina\.com\.cn\/mini-server\/home\/page\/banner data-type=json data="{}" status-code=200
 ^https?:\/\/api\.hengdianfilm\.com\/\/cinema\/queryAvailableBannerInfo\/4\?cid= data-type=json data="{}" status-code=200
 ^https?:\/\/lop-proxy\.jd\.com\/BeaconFireApi\/queryMarketingRecommendRuleConfigInfo data-type=json data="{}" status-code=200
@@ -151,13 +151,13 @@ DOMAIN-SUFFIX, wxsmsdy.video.qq.com, REJECT, extended-matching, pre-matching
 ^https?:\/\/apiproxy\.zuche\.com\/resource\/carrctapi\/home\/page\/advertising data-type=json data="{}" status-code=200
 ^https?:\/\/wx\.maoyan\.com\/maoyansh\/myshow\/ajax\/celebrityBasicList\/query data-type=json data="{}" status-code=200
 ^https?:\/\/pan\.baidu\.com\/buy\/ad\/ data-type=text data="" status-code=200
-^https?:\/\/app\.homeinns\.com\/api\/v\d\/(?>index|local) data-type=json data="{}" status-code=200
+^https?:\/\/app\.homeinns\.com\/api\/v\d\/(?:index|local) data-type=json data="{}" status-code=200
 ^https?:\/\/api\.m\.jd\.com\/\?loginType=11 data-type=json data="{}" status-code=200
 ^https?:\/\/lop-proxy\.jd\.com\/csat\/getNPSQuestionnaire data-type=json data="{}" status-code=200
 ^https?:\/\/new\.wwldz\.com\/wechat\/ad\/ data-type=json data="{}" status-code=200
 ^https?:\/\/appuser-static\.huolala\.cn\/imgs data-type=json data="{}" status-code=200
 ^https?:\/\/acs\.m\.shyhhema\.com\/h5\/mtop\.wdk\.fc\.recommend\.feeds data-type=json data="{}" status-code=200
-^https?:\/\/api\.songguo7\.com\/(\w{3})?mp\/v\d\/misc\/(?>toast|user_operate_info|unlock_without_order|unlock_operate_info) data-type=json data="{}" status-code=200
+^https?:\/\/api\.songguo7\.com\/(\w{3})?mp\/v\d\/misc\/(?:toast|user_operate_info|unlock_without_order|unlock_operate_info) data-type=json data="{}" status-code=200
 ^https?:\/\/api\.hengdianfilm\.com\/\/cinema\/queryAvailableBannerInfo\/2\?cid= data-type=json data="{}" status-code=200
 ^https?:\/\/customer-app\.sto\.cn\/api\/app\/banner\/banner data-type=json data="{}" status-code=200
 ^https?:\/\/suyun-guest\.daojia\.com\/api\/kuaigou\/banjia\/review data-type=json data="{}" status-code=200
@@ -173,7 +173,7 @@ DOMAIN-SUFFIX, wxsmsdy.video.qq.com, REJECT, extended-matching, pre-matching
 ^https?:\/\/api\.mcd\.cn\/bff\/portal\/richpop data-type=json data="{}" status-code=200
 ^https?:\/\/api\.hellobike\.com\/api\?adx data-type=json data="{}" status-code=200
 ^https?:\/\/proservice\.powerlong\.com\/advertising data-type=json data="{}" status-code=200
-^https?:\/\/web\.meituan\.com\/api\/miniprogram\/my\/(?>novelZone|resources) data-type=json data="{}" status-code=200
+^https?:\/\/web\.meituan\.com\/api\/miniprogram\/my\/(?:novelZone|resources) data-type=json data="{}" status-code=200
 ^https?:\/\/dock\.tenchii\.com\/DockCard\/api\/mini\/card\/list data-type=json data="{}" status-code=200
 ^https?:\/\/s\.jiediankeji\.com\/adv data-type=json data="{}" status-code=200
 ^https?:\/\/gateway\.cotticoffee\.com\/cotti-capi\/customer\/position\/adSortList data-type=json data="{}" status-code=200
@@ -191,7 +191,7 @@ DOMAIN-SUFFIX, wxsmsdy.video.qq.com, REJECT, extended-matching, pre-matching
 ^https?:\/\/m\.dianping\.com\/wxmapi\/shop\/friendslike data-type=json data="{}" status-code=200
 ^https?:\/\/capi\.lkcoffee\.com\/resource\/m\/order\/orderBanner data-type=json data="{}" status-code=200
 ^https?:\/\/mapi\.ghsmpwalmart\.com\/api\d\/ec\/user\/couponPackage\/couponPackageAccess data-type=json data="{}" status-code=200
-^https?:\/\/dsxcx\.tencent-prod\.pagoda\.com\.cn\/exc\/wxapp\/homePage\/v\d\/get(?>HomeLaunchDialog|Floating) data-type=json data="{}" status-code=200
+^https?:\/\/dsxcx\.tencent-prod\.pagoda\.com\.cn\/exc\/wxapp\/homePage\/v\d\/get(?:HomeLaunchDialog|Floating) data-type=json data="{}" status-code=200
 ^https?:\/\/miniapp\.sexytea2013\.com\/cms\/slot\/byCode\?code=MALL_INDEX_SLOT data-type=json data="{}" status-code=200
 ^https?:\/\/cbd-gateway-service-applets\.hualala\.com\/arch\/api\/banner\/QueryBannerImgList data-type=json data="{}" status-code=200
 ^https?:\/\/apis\.alenable\.com\/mall\/v\d\/api\/mall\/skin\/user\/get data-type=json data="{}" status-code=200
@@ -200,9 +200,9 @@ DOMAIN-SUFFIX, wxsmsdy.video.qq.com, REJECT, extended-matching, pre-matching
 ^https?:\/\/wx\.maoyan\.com\/maoyansh\/myshow\/ajax\/ad\/detail data-type=json data="{}" status-code=200
 ^https?:\/\/cn-acs\.m\.cainiao\.com\/h5\/mtop\.cainiao\.guoguo\.tdwxgateway\.ads data-type=json data="{}" status-code=200
 ^https?:\/\/gw3\.ykccn\.com\/api\/omp\/mt\/charge\/activity\/package\/newest data-type=json data="{}" status-code=200
-^https?:\/\/smsp\.epicc\.com\.cn\/WAS\/(?>pop|float)Windows\/ data-type=json data="{}" status-code=200
+^https?:\/\/smsp\.epicc\.com\.cn\/WAS\/(?:pop|float)Windows\/ data-type=json data="{}" status-code=200
 ^https?:\/\/peppermall\.meituan\.com\/user\/popup\/list data-type=json data="{}" status-code=200
-^https?:\/\/m\.sh\.189\.cn\/business-appletapi\/packageQuery\/(?>getUserAdvertising|getLiveSessionList|getTop|getssplabelinfo|getsspmaterielinfo|sspQueryOperationInfo) data-type=json data="{}" status-code=200
+^https?:\/\/m\.sh\.189\.cn\/business-appletapi\/packageQuery\/(?:getUserAdvertising|getLiveSessionList|getTop|getssplabelinfo|getsspmaterielinfo|sspQueryOperationInfo) data-type=json data="{}" status-code=200
 ^https?:\/\/wxapp\.bestwehotel\.com\/\w+\/app-mini\/trip-hotel-banner\/activity\/getActivityInfo data-type=json data="{}" status-code=200
 ^https?:\/\/api\.maoyan\.com\/sns\/common\/feed\/channel\/v\d\/list\.json data-type=json data="{}" status-code=200
 ^https?:\/\/sto-customer-app\.oss-cn-shanghai\.aliyuncs\.com\/images data-type=json data="{}" status-code=200
@@ -216,7 +216,7 @@ DOMAIN-SUFFIX, wxsmsdy.video.qq.com, REJECT, extended-matching, pre-matching
 ^https?:\/\/lop-proxy\.jd\.com\/order\/getCarbonIntegral data-type=json data="{}" status-code=200
 ^https?:\/\/egw\.ejoy\.sinopec\.com\/api\/interface\/queryEffectiveBulletin data-type=json data="{}" status-code=200
 ^https?:\/\/supplier-api\.imdada\.cn\/fe\/public\/ad\/spot\?forwardServiceName=growth-activity data-type=json data="{}" status-code=200
-^https?:\/\/qapi\.huolala\.cn\/(?>ads|home_new_user|get_service_list) data-type=json data="{}" status-code=200
+^https?:\/\/qapi\.huolala\.cn\/(?:ads|home_new_user|get_service_list) data-type=json data="{}" status-code=200
 ^https?:\/\/gugongmini\.dpm\.org\.cn\/gugong_applet\/open-screen data-type=json data="{}" status-code=200
 ^https?:\/\/search-yxapp\.feiniu\.com\/recommend\/general\/FreshRecBuyAgain data-type=json data="{}" status-code=200
 ^https?:\/\/passengerapi\.saicmobility\.com\/(ad\/requestAd|pay\/v\d\/queryOpenedCouponPackages) data-type=json data="{}" status-code=200
@@ -242,7 +242,7 @@ manner = type=http-response,pattern=^https?:\/\/triangle\.wearemanner\.com\/mp-a
 tflj = type=http-response,pattern=^https?:\/\/tf02\.istrongcloud\.com\/member\/v[0-9.]+\/home,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/tflj.3a9f762f78.js
 mygolbs = type=http-response,pattern=^https?:\/\/wx\.mygolbs\.com\/WxBusServer\/ApiData\.do,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/zsgj.2d9bf2ecd8.js
 cotti = type=http-request,pattern=^https?:\/\/gateway\.cotticoffee\.com\/cotti-capi\/customer\/position\/list$,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/cotti.1b01292e8f.js
-wechatAppletGeneral = type=http-response,pattern=^https?:\/\/(?>webapi|miniapp)\.qmai\.cn\/web\/catering([0-9]-apiserver)?\/advertising\/ad\/advertiseInfo,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/qmai.342fbed6ec.js
+wechatAppletGeneral = type=http-response,pattern=^https?:\/\/(?:webapi|miniapp)\.qmai\.cn\/web\/catering([0-9]-apiserver)?\/advertising\/ad\/advertiseInfo,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/qmai.342fbed6ec.js
 wjx = type=http-response,pattern=^https?:\/\/kaoshi\.wjx\.top\/wjx\/join\/completemobile,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/wjx.a518da1d0a.js
 yunda = type=http-request,pattern=^https?:\/\/mbpxapi\.yundasys\.com(:\d+)?\/gateway\/interface,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/yunda.59061a6240.js
 ems = type=http-response,pattern=^https?:\/\/ump\.ems\.com\.cn\/new-generation-extend\/redis\/pageInfoByChannel,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/wechatApplet.830b384992.js
@@ -254,7 +254,7 @@ ems = type=http-response,pattern=^https?:\/\/ec\.ems\.com\.cn\/ecr-qry-web\/redi
 mstand = type=http-response,pattern=^https?:\/\/api\.prod\.dj\.mstand\.cn\/scrm\/mini\/app\/index\/info,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/wechatApplet.830b384992.js
 cmbcc = type=http-response,pattern=^https?:\/\/weclub\.ccc\.cmbchina\.com\/SCRMMiniAppCenterNode\/resource\/gateway\/get-page-resource,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/cmbcc.45ff4e8e68.js
 didiqj = type=http-response,pattern=^https?:\/\/htwkop\.xiaojukeji\.com\/gateway\?api=hm\.fa\.homeConfig,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/wechatApplet.830b384992.js
-freshippo = type=http-response,pattern=^https?:\/\/acs\.m\.shyhhema\.com\/h5\/mtop\.wdk\.render\.query(?>index|my)page,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/freshippo.093e31e5b5.js
+freshippo = type=http-response,pattern=^https?:\/\/acs\.m\.shyhhema\.com\/h5\/mtop\.wdk\.render\.query(?:index|my)page,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/freshippo.093e31e5b5.js
 xiaotucc = type=http-response,pattern=^https?:\/\/mapi\.xiaotucc\.com\/(mall\/main|\w+\/main_page\/index\/getActivity),requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/wechatApplet.830b384992.js
 cloudpnr = type=http-response,pattern=^https?:\/\/saas-ad\.cloudpnr\.com\/huifuad-base-api\/api\/tactics\/ad,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/wechatApplet.830b384992.js
 meituanwm = type=http-response,pattern=^https?:\/\/web\.meituan\.com\/api\/miniprogram\/index\/aggregate,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/meituanwm.63ff23943d.js

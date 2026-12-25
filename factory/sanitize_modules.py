@@ -100,7 +100,7 @@ def _needle_hit(line: str, needles: tuple[str, ...]) -> bool:
 
 
 def sanitize_module_text(text: str) -> tuple[str, dict[str, int]]:
-    stats = {'rules': 0, 'rewrites': 0, 'mitm_hosts': 0, 'scripts': 0}
+    stats = {'rules': 0, 'rewrites': 0, 'mitm_hosts': 0, 'scripts': 0, 'atomic': 0}
     out: list[str] = []
     section = ''
 
@@ -130,6 +130,10 @@ def sanitize_module_text(text: str) -> tuple[str, dict[str, int]]:
             if s and not s.startswith('#') and any(n in s for n in DROP_SCRIPT_NAMES):
                 stats['scripts'] += 1
                 continue
+            # Shadowrocket 重写正则按 JavaScript 编译，(?>...) 原子组无法生效
+            if s and not s.startswith('#') and '(?>' in raw:
+                raw = raw.replace('(?>', '(?:')
+                stats['atomic'] += 1
             out.append(raw)
             continue
 
@@ -163,14 +167,14 @@ def sanitize_module_text(text: str) -> tuple[str, dict[str, int]]:
 def build() -> dict:
     if not MODULE_ROOT.is_dir():
         log('sanitize_modules: module/ missing — skip')
-        return {'files': 0, 'changed': 0, 'rules': 0, 'rewrites': 0, 'mitm_hosts': 0, 'scripts': 0}
+        return {'files': 0, 'changed': 0, 'rules': 0, 'rewrites': 0, 'mitm_hosts': 0, 'scripts': 0, 'atomic': 0}
 
     files: list[Path] = []
     for pattern in MODULE_GLOBS:
         files.extend(sorted(MODULE_ROOT.glob(pattern)))
 
     changed = 0
-    totals = {'rules': 0, 'rewrites': 0, 'mitm_hosts': 0, 'scripts': 0}
+    totals = {'rules': 0, 'rewrites': 0, 'mitm_hosts': 0, 'scripts': 0, 'atomic': 0}
     for path in files:
         if path.name == 'AdBlock.module':
             continue  # 构建生成，不含此类误伤规则
@@ -186,13 +190,14 @@ def build() -> dict:
             log(
                 f'sanitize_modules: {path.name} '
                 f'rules={st["rules"]} rewrites={st["rewrites"]} mitm={st["mitm_hosts"]} '
-                f'scripts={st["scripts"]}'
+                f'scripts={st["scripts"]} atomic={st["atomic"]}'
             )
 
     log(
         f'sanitize_modules: scanned {len(files)} files, changed {changed}, '
         f'dropped rules={totals["rules"]} rewrites={totals["rewrites"]} '
-        f'mitm_hosts={totals["mitm_hosts"]} scripts={totals["scripts"]}'
+        f'mitm_hosts={totals["mitm_hosts"]} scripts={totals["scripts"]} '
+        f'atomic={totals["atomic"]}'
     )
     return {
         'files': len(files),

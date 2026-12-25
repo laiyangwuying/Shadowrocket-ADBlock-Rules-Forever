@@ -171,7 +171,7 @@ legacy 镜像，与 `ad.set` 内容一致。
 | `wechatAdBlock` / `adultraplus` / `aqc` | **否**（策略正文不重拉） | 仓库内嵌；`sanitize_modules.py` 每次构建剔除易误伤规则；`vendor_scripts.py` 镜像 `.js` |
 | `scripts/` 下镜像 JS | **会尝试** | 按模块内 URL 重新下载；失败则保留本地 |
 
-误拦截清洗（`sanitize_modules.py`）：在拉取远端模块之后、脚本镜像之前执行。黑名单含 HTTPDNS/DoH、`wxs.qq.com`、腾讯推送/视频 CDN、safebrowsing/Firebase、过宽 KEYWORD、`mobile.12306.cn`，以及 `doh.pub` / GitHub 的 MITM 主机。以后改名单只改该脚本，不必手改 `module/` 成品。
+误拦截清洗（`sanitize_modules.py`）：在拉取远端模块之后、脚本镜像之前执行。黑名单含 HTTPDNS/DoH、`wxs.qq.com`、腾讯推送/视频 CDN、safebrowsing/Firebase、过宽 KEYWORD、`mobile.12306.cn`，以及 `doh.pub` / GitHub 的 MITM 主机。重写和脚本匹配里的 `(?>...)` 会改成 `(?:...)`，因为 Shadowrocket 按 JavaScript 正则编译，原子组无法生效。以后改名单只改该脚本，不必手改 `module/` 成品。
 
 ### 已剔除的脚本（`DROP_SCRIPT_NAMES`）
 
