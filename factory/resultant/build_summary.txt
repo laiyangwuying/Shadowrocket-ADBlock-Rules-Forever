@@ -1,24 +1,24 @@
-# build time: 2026-12-25 02:47:32
-total_sec: 77.9
-vendor_sec: 0.3
-vendor_scripts_sec: 7.0
-parallel_sec: 6.1
+# build time: 2026-12-25 10:28:29
+total_sec: 233.8
+vendor_sec: 4.3
+vendor_scripts_sec: 116.9
+parallel_sec: 14.5
 confs: 12
-ad entries: 230590
+ad entries: 230737
 ad host wildcards: 406
 ad keywords: 26
 ad idna skipped: 0
-ad dns rule lines: 230584
-ad pipe eligible: 230557
+ad dns rule lines: 230732
+ad pipe eligible: 230705
 ad scoped skipped: 0
-ad coverage gap: 9
+ad coverage gap: 10
 ad httpdns ip: 41
 ad httpdns domain: 1
 ad dns audit missing: 0
 sr compliance issues: 0
 manual_reject skipped (in rule-set): 176
-cats-team rewrite: 25
-gfw entries: 26502
+cats-team rewrite: 26
+gfw entries: 26507
 gfw china-direct dropped: 121
 vendor_scripts mapped: 98
 vendor_scripts modules rewritten: 3

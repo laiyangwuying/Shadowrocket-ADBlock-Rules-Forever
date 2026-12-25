@@ -9,6 +9,7 @@ from typing import Set
 
 from ad_block_util import is_dedicated_module_rewrite, normalize_rewrite_body
 from ad_filters import (
+    abp_regex_close_index,
     fetch_combined_filters,
     iter_filter_rules,
     should_skip_scoped_options,
@@ -42,13 +43,13 @@ def _host_to_re(host: str) -> str:
 
 def _parse_abp_regex(pattern: str) -> tuple[str, str] | None:
     """ABP 正则格式 /regexp/flags；与路径过滤器 /foo/bar 区分。"""
-    if not pattern.startswith('/') or pattern.count('/') < 2:
+    close = abp_regex_close_index(pattern)
+    if close is None:
         return None
-    last = pattern.rfind('/')
-    flags = pattern[last + 1 :]
+    flags = pattern[close + 1 :]
     if flags and not _ABP_REGEX_FLAGS_RE.fullmatch(flags):
         return None
-    inner = pattern[1:last]
+    inner = pattern[1:close]
     if not inner or len(inner) < 3:
         return None
     return inner, flags

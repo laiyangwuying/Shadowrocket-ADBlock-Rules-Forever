@@ -821,7 +821,7 @@
 
 # > 4gtv.tv（并入）
 ^https?://service\.4gtv\.tv/4gtv/Data/(GetAD|ADLog) - reject
-^https?:\/\/service\.4gtv\.tv\/4gtv\/Data\/(?>GetAD|ADLog) - reject-200
+^https?:\/\/service\.4gtv\.tv\/4gtv\/Data\/(?:GetAD|ADLog) - reject-200
 
 # > 58.com（并入）
 ^https?://app\.58\.com/api/home/(advertising|appadv)/ - reject
@@ -863,7 +863,7 @@
 ^https?:\/\/dili\.bdatu\.com\/jiekou\/ad - reject-200
 
 # > bilibili.com（并入）
-^https?:\/\/manga\.bilibili\.com\/twirp\/comic\.v\d\.Comic\/(?>Recommend|MoreRecommend|Flash|ListFlash|GetBubbles|GetActivityTab|GetCommonBanner|GetComicConfigPicList|SearchBanner|AppInit) - reject-200
+^https?:\/\/manga\.bilibili\.com\/twirp\/comic\.v\d\.Comic\/(?:Recommend|MoreRecommend|Flash|ListFlash|GetBubbles|GetActivityTab|GetCommonBanner|GetComicConfigPicList|SearchBanner|AppInit) - reject-200
 ^https?:\/\/manga\.bilibili\.com\/twirp\/novel\.v\d\.Novel\/MoreRecommend - reject-dict
 ^https?:\/\/manga\.bilibili\.com\/twirp\/user\.v\d\.Read\/ActInfo - reject-200
 

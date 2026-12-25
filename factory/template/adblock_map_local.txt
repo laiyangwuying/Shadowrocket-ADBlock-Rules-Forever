@@ -20,7 +20,7 @@
 ^https?:\/\/y\.gtimg\.cn\/music\/common\/upload\/targeted_ads data-type=tiny-gif
 ^https?:\/\/y\.gtimg\.cn\/music\/common\/\/upload\/kg_ad\/.+?\d{3,4}x\d{4} data-type=text data=" "
 ^https?:\/\/ccsp-egmas\.sf-express\.com\/cx-app-base\/base\/app\/ad\/queryInfoFlow data-type=text data="{}" header="Content-Type:application/json"
-^https?:\/\/service\.4gtv\.tv\/4gtv\/Data\/(?>GetAD|ADLog) data-type=text data=" "
+^https?:\/\/service\.4gtv\.tv\/4gtv\/Data\/(?:GetAD|ADLog) data-type=text data=" "
 ^https?:\/\/api\.k\.sohu\.com\/api\/channel\/ad\/ data-type=tiny-gif
 ^https?:\/\/image\.suning\.cn\/uimg\/ma\/ad\/ data-type=text data=" "
 ^https?:\/\/mrobot\.pconline\.com\.cn\/s\/onlineinfo\/ad\/ data-type=text data=" "

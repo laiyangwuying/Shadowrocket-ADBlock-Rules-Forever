@@ -3,3 +3,5 @@ t.co
 # 12306 App 的图片/静态资源 CDN，非广告；拦掉会导致 App 内素材加载失败。
 # 用 *. 写法覆盖全部子域（资源分散在 cdn1./img. 等），避免逐个补。
 *.12306media.com
+# Google Play 连通性监测与诊断（官方要求放行 *.gvt2.com）；整域 REJECT 会误伤 YouTube/Play。
+*.gvt2.com

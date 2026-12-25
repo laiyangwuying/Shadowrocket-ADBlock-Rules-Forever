@@ -78,7 +78,33 @@ def iter_dns_lines(text: str) -> Iterator[str]:
         yield line.split('!', 1)[0].strip()
 
 
+def abp_regex_close_index(pattern: str) -> int | None:
+    """ABP `/regexp/` 闭合斜杠下标；跳过 `\\/`，找不到则 None。"""
+    if not pattern.startswith('/') or len(pattern) < 2:
+        return None
+    i = 1
+    n = len(pattern)
+    while i < n:
+        if pattern[i] == '\\':
+            i += 2
+            continue
+        if pattern[i] == '/':
+            return i
+        i += 1
+    return None
+
+
 def split_rule_options(rule: str) -> tuple[str, str]:
+    # `/regex$/ $opts` 里的 `$` 是正则锚点，不能当选项分隔符
+    close = abp_regex_close_index(rule)
+    if close is not None:
+        rest = rule[close + 1 :]
+        dollar = rest.find('$')
+        flags = rest if dollar < 0 else rest[:dollar]
+        if flags == '' or flags.isalpha() and flags.islower():
+            if dollar < 0:
+                return rule.strip(), ''
+            return rule[: close + 1 + dollar].strip(), rest[dollar + 1 :].strip()
     if '$' not in rule:
         return rule, ''
     pattern, opts = rule.split('$', 1)

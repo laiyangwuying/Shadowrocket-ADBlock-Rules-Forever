@@ -3,7 +3,7 @@
 #!homepage=https://github.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever
 #!author= Tartarus2014 + build
 #!icon= https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Advertising.png
-#!date= 2026-12-25 02:47:16
+#!date= 2026-12-25 10:28:03
 
 [URL Rewrite]
 # Block Ads Start
@@ -820,7 +820,7 @@
 
 # > 4gtv.tv（并入）
 ^https?://service\.4gtv\.tv/4gtv/Data/(GetAD|ADLog) - reject
-^https?:\/\/service\.4gtv\.tv\/4gtv\/Data\/(?>GetAD|ADLog) - reject-200
+^https?:\/\/service\.4gtv\.tv\/4gtv\/Data\/(?:GetAD|ADLog) - reject-200
 
 # > 58.com（并入）
 ^https?://app\.58\.com/api/home/(advertising|appadv)/ - reject
@@ -862,7 +862,7 @@
 ^https?:\/\/dili\.bdatu\.com\/jiekou\/ad - reject-200
 
 # > bilibili.com（并入）
-^https?:\/\/manga\.bilibili\.com\/twirp\/comic\.v\d\.Comic\/(?>Recommend|MoreRecommend|Flash|ListFlash|GetBubbles|GetActivityTab|GetCommonBanner|GetComicConfigPicList|SearchBanner|AppInit) - reject-200
+^https?:\/\/manga\.bilibili\.com\/twirp\/comic\.v\d\.Comic\/(?:Recommend|MoreRecommend|Flash|ListFlash|GetBubbles|GetActivityTab|GetCommonBanner|GetComicConfigPicList|SearchBanner|AppInit) - reject-200
 ^https?:\/\/manga\.bilibili\.com\/twirp\/novel\.v\d\.Novel\/MoreRecommend - reject-dict
 ^https?:\/\/manga\.bilibili\.com\/twirp\/user\.v\d\.Read\/ActInfo - reject-200
 
@@ -1280,6 +1280,7 @@
 # https://github.com/Cats-Team/AdRules/blob/main/adblock.txt
 ^https:\/\/[0-9a-f]{10}\.[0-9a-f]{10}\.com\/[a-f0-9]+\/\d+\?version_name=\w&domain= reject
 ^https:\/\/[a-z0-9]+\.[a-z0-9]+\.[a-z]{2,3}:\d{1,6}\/[a-z]{1,3}\/\d+\?is_not= reject
+^https:\/\/[a-z0-9]+\.[a-z0-9]+\.[a-z]{2,3}:\d{1,6}\/bug\?i=\d+$ reject
 ^https?:\/\/(.+?\.)?videogamesblogger\.com\/wp-content\/uploads\/.*[a-zA-Z0-9]{8,}\.* reject
 ^https?:\/\/([\w-]+\.)*\.org\/config/v7\.js reject
 ^https?:\/\/([\w-]+\.)*a[\w-]+\.chajiaotong\.com reject
@@ -1302,7 +1303,7 @@
 ^https?:\/\/([\w-]+\.)*sdkapp\.uve\.weibo\.com reject
 ^https?:\/\/([\w-]+\.)*t[\w-]+\.baidu\.com\/it/u=[\w-]+,[\w-]+&fm=76 reject
 ^https?:\/\/([\w-]+\.)*y\.gtimg\.cn\/music/common//upload/kg_ad reject
-^https?:\/\/[a-z]{8,15}\.xyz\ reject
+^https?:\/\/[a-z]{8,15}\.xyz\/$ reject
 
 [Map Local]
 # 并入自 可莉 blockAds.srmodule：仅保留当前 MITM 已覆盖、路径含明确广告特征的 Map Local
@@ -1327,7 +1328,7 @@
 ^https?:\/\/y\.gtimg\.cn\/music\/common\/upload\/targeted_ads data-type=tiny-gif
 ^https?:\/\/y\.gtimg\.cn\/music\/common\/\/upload\/kg_ad\/.+?\d{3,4}x\d{4} data-type=text data=" "
 ^https?:\/\/ccsp-egmas\.sf-express\.com\/cx-app-base\/base\/app\/ad\/queryInfoFlow data-type=text data="{}" header="Content-Type:application/json"
-^https?:\/\/service\.4gtv\.tv\/4gtv\/Data\/(?>GetAD|ADLog) data-type=text data=" "
+^https?:\/\/service\.4gtv\.tv\/4gtv\/Data\/(?:GetAD|ADLog) data-type=text data=" "
 ^https?:\/\/api\.k\.sohu\.com\/api\/channel\/ad\/ data-type=tiny-gif
 ^https?:\/\/image\.suning\.cn\/uimg\/ma\/ad\/ data-type=text data=" "
 ^https?:\/\/mrobot\.pconline\.com\.cn\/s\/onlineinfo\/ad\/ data-type=text data=" "
