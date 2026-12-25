@@ -1,8 +1,8 @@
-# build time: 2026-12-25 10:46:37
-total_sec: 339.6
-vendor_sec: 6.9
-vendor_scripts_sec: 160.3
-parallel_sec: 34.6
+# build time: 2026-12-25 11:03:00
+total_sec: 61.0
+vendor_sec: 0.5
+vendor_scripts_sec: 12.7
+parallel_sec: 4.4
 confs: 12
 ad entries: 230737
 ad host wildcards: 406
@@ -20,11 +20,11 @@ manual_reject skipped (in rule-set): 176
 cats-team rewrite: 26
 gfw entries: 26507
 gfw china-direct dropped: 121
-vendor_scripts mapped: 96
-vendor_scripts modules rewritten: 2
+vendor_scripts mapped: 98
+vendor_scripts modules rewritten: 3
 vendor_scripts local files: 210
-remote modules fetched: 3/4
-sanitize_modules changed: 5
+remote modules fetched: 4/4
+sanitize_modules changed: 4
 sanitize_modules dropped rules: 26
 sanitize_modules dropped mitm: 7
 rule_set_url: https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/release/factory/resultant/ad.rule-set
