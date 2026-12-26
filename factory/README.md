@@ -14,7 +14,7 @@
 
 列表条目语法：`example.com` → `DOMAIN-SUFFIX`；`FULL:www.example.com` → `DOMAIN`；`KEYWORD:google` → `DOMAIN-KEYWORD`。无点条目（如 `apple`、`google`）视为顶级域，按 `DOMAIN-SUFFIX` 处理，不会再生成会吞掉 `apple.com` 的关键词规则。
 
-规则优先级：`manual_reject` / 广告 → `manual_direct` → `manual_proxy` → gfwlist / top500。`audit_sr.py` 会模拟 Shadowrocket 首条命中，若 `manual_direct` 中的域名被非直连规则抢先匹配，构建失败——远程 `ad.rule-set` 的 REJECT 同样在检查范围内（Cats-Team 收录了某 manual_direct 域名时须做出取舍：确属误报加入 `resultant/ad_ignore.list`，否则从 `manual_direct` 移除）。
+规则优先级：`manual_reject` / 广告 → `manual_direct` → `manual_proxy` → gfwlist / top500。`audit_sr.py` 会模拟 Shadowrocket 首条命中，若 `manual_direct` 中的域名被非直连规则抢先匹配，构建失败——远程 `ad.rule-set` 的 REJECT 同样在检查范围内（Cats-Team 收录了某 manual_direct 域名时须做出取舍：确属误报加入 `resultant/ad_ignore.list`，否则从 `manual_direct` 移除）。`manual_proxy` 有对应检查，但只查被**非 REJECT** 规则（DIRECT/PROXY 等）抢先的情况——广告/`manual_reject` 的 REJECT 排在 manual_proxy 之前属设计（`manual_proxy` 里本就收录了不少广告域，在 sr_cnip 等无广告配置中仍走 PROXY）。
 
 **manual_direct.txt**
 
@@ -95,6 +95,10 @@ App 级精确规则仍以 `template/adblock_rewrite_static.txt`（人工维护�
 
 域名列表，由 `gfwlist.py` 自动生成。包含需要走代理的网站：先合并 Loyalsoldier `gfw.txt` 与 `proxy-list.txt`，再剔除 `proxy-list` 误收入、实际可直连的国内域名（对照 [dnsmasq-china-list](https://github.com/felixonmars/dnsmasq-china-list) 与 `.cn`）。`gfw.txt` 里真正被墙的域名仍保留代理，例如 `google.cn`。拉取 china-list 失败时回退 `template/china_direct.list`。
 
+**resultant/gfw.rule-set**
+
+由 `build_confs.py` 从 `gfw.list` + `manual_gfwlist.txt` 生成的远程规则集（`DOMAIN-SUFFIX` / `DOMAIN` / `DOMAIN-KEYWORD`，策略 `PROXY`）。banlist 系列 conf 不再内联 2.6 万行 gfw 规则，只写一行 `RULE-SET,<release>/factory/resultant/gfw.rule-set,PROXY`（与 `ad.rule-set` 同一模式）；`release.yml` 会把它一并发布到 release 分支与 GitHub Release 附件。`audit_sr` 校验该规则集存在、类型合法且策略为 `PROXY`。
+
 **resultant/gfw_unhandle.log**
 
 运行日志，由 `gfwlist.py` 自动生成。GFWList 不能无损转换为 SR 规则，这里记录着未能转换的 GFWList 规则。
@@ -109,10 +113,10 @@ App 级精确规则仍以 `template/adblock_rewrite_static.txt`（人工维护�
 
 ## 关于「策略数量不变」
 
-自广告域名改为远程 `RULE-SET`（`ad.rule-set`，约二十万行）后：
+广告域名（`ad.rule-set`，约二十三万行）与 gfw 列表（`gfw.rule-set`，约 2.6 万行）都改为远程 `RULE-SET` 后：
 
-- 小火箭配置详情里的「策略」数主要统计 **conf 内联规则**（约 2.7 万），`RULE-SET` 通常只计 1 条
-- 每日广告增量写在 `factory/resultant/ad.rule-set`，**不会**让 conf 策略数跟着涨
+- 小火箭配置详情里的「策略」数主要统计 **conf 内联规则**（现在只剩几百到一千条），`RULE-SET` 通常只计 1 条
+- 每日广告增量写在 `factory/resultant/ad.rule-set`，**不会**让 conf 策略数跟着涨；gfw 同理走 `gfw.rule-set`
 - 看是否更新：打开 conf 头部注释 `# build … | ad.rule-set=… | gfw=…`，或对比 `build_summary.txt`
 
 定时构建实测（2026-06-14 → 12-17，168 次 schedule）：
@@ -194,7 +198,7 @@ App 级精确规则仍以 `template/adblock_rewrite_static.txt`（人工维护�
 
 误伤域名侧的白名单是 `factory/resultant/ad_ignore.list`，支持 `*.example.com` 后缀写法；`audit_sr` 会校验白名单域名没有残留在 `ad.rule-set` / `ad_host_wildcard` 中。
 
-说明：`release` 同步 `module/`，但脚本 raw 地址指向 **`build` 分支**的 `scripts/`（见 `vendor_scripts.py`）。conf 里的 `RULE-SET` 广告库与 module 无关，随 `ad.rule-set` 日更。
+说明：`release` 同步 `module/`，但脚本 raw 地址指向 **`build` 分支**的 `scripts/`（见 `vendor_scripts.py`）。镜像抓取带 ETag/Last-Modified 条件请求（命中 304 保留本地文件，状态记在 `script_mirror.etag.json`）；若模块指向镜像地址而本地文件缺失，会按 `script_mirror.manifest.tsv` 回溯上游重拉。conf 里的 `RULE-SET` 广告库与 module 无关，随 `ad.rule-set` 日更。
 
 ### 来源与 Script-Hub
 

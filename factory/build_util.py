@@ -44,6 +44,40 @@ def fetch_text(url: str, *, retries: int = DEFAULT_RETRIES) -> str:
     raise RuntimeError(f'fetch failed {url} (last status {last_status})')
 
 
+def fetch_text_conditional(
+    url: str,
+    *,
+    etag: str = '',
+    last_modified: str = '',
+    retries: int = DEFAULT_RETRIES,
+) -> tuple[str | None, str, str]:
+    """带 ETag / Last-Modified 的条件请求。
+
+    返回 (body, etag, last_modified)。命中 304 时 body 为 None，表示内容未变、
+    调用方应保留本地现有文件——避免每次构建全量重下 98 个镜像脚本。
+    """
+    headers = {'User-Agent': USER_AGENT}
+    if etag:
+        headers['If-None-Match'] = etag
+    if last_modified:
+        headers['If-Modified-Since'] = last_modified
+    last_status = 0
+    for attempt in range(retries):
+        try:
+            r = requests.get(url, headers=headers, timeout=DEFAULT_TIMEOUT)
+            last_status = r.status_code
+            if r.status_code == 304:
+                return None, etag, last_modified
+            if r.status_code == 200:
+                r.encoding = r.apparent_encoding or 'utf-8'
+                return r.text, r.headers.get('ETag', ''), r.headers.get('Last-Modified', '')
+        except requests.RequestException as exc:
+            last_status = 0
+            log(f'fetch retry {attempt + 1}/{retries} {url}: {exc}')
+        time.sleep(min(2 ** attempt, 8))
+    raise RuntimeError(f'fetch failed {url} (last status {last_status})')
+
+
 def fetch_text_parallel(
     urls: Iterable[str], *, workers: int = 4, ignore_errors: bool = False
 ) -> dict[str, str]:

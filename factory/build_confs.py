@@ -10,7 +10,7 @@ from pathlib import Path
 from ad import dns_outputs_covers, load_rule_set_coverage
 from build_util import FACTORY_ROOT, RESULTANT_DIR, atomic_write, log, read_entries
 from idna_util import drain_corrections, is_ip_host, normalize_hostname, write_corrections_log
-from publish_urls import AD_RULE_SET_URL, RELEASE_RAW_BASE
+from publish_urls import AD_RULE_SET_URL, GFW_RULE_SET_URL, RELEASE_RAW_BASE
 from sr_policy import REJECT_EXTS, normalize_policy, policy_suffix
 
 REPO_ROOT = FACTORY_ROOT.parent
@@ -217,6 +217,21 @@ def _merged_gfw_rules_string(kind: str) -> str:
     return ''.join(ret)
 
 
+def _write_gfw_rule_set() -> int:
+    """把 gfw.list + manual_gfwlist 写成远程 rule-set（PROXY），供 conf 的 RULE-SET 引用。
+
+    banlist 系列原来把 2.6 万行 PROXY 规则内联进 conf（1MB 文本），改为远程
+    规则集后 conf 只剩一行引用：与 ad.rule-set 同一模式，订阅体积/编译开销都降下来。
+    """
+    content = _merged_gfw_rules_string('Proxy')
+    atomic_write(RESULTANT_DIR / 'gfw.rule-set', content)
+    return sum(
+        1
+        for l in content.splitlines()
+        if l.strip() and not l.strip().startswith('#')
+    )
+
+
 def _manual_reject_rules_string() -> tuple[str, int]:
     suffix_domains, exact_hosts, wildcards = load_rule_set_coverage()
     lines_out: list[str] = []
@@ -293,8 +308,11 @@ def _count_rule_lines(text: str) -> int:
 
 def build() -> dict:
     manual_reject, manual_reject_skipped = _manual_reject_rules_string()
+    gfw_rule_set_lines = _write_gfw_rule_set()
     ad_rule_set_count = len(read_entries(RESULTANT_DIR / 'ad.rule-set'))
-    gfw_count = len(read_entries(RESULTANT_DIR / 'gfw.list'))
+    # 头部 gfw= 展示实际发布的 gfw 规则集条数（含 manual_gfwlist 增补），
+    # 与旧版内联时的「gfw 规则行数」口径一致。
+    gfw_count = gfw_rule_set_lines
     values = {
         'build_time': time.strftime('%Y-%m-%d %H:%M:%S'),
         'ad_rule_set_count': str(ad_rule_set_count),
@@ -306,7 +324,7 @@ def build() -> dict:
         'manual_direct': _manual_direct_rules_string(),
         'manual_proxy': _rules_string_from_file(FACTORY_ROOT / 'manual_proxy.txt', 'Proxy'),
         'manual_reject': manual_reject,
-        'gfwlist': _merged_gfw_rules_string('Proxy'),
+        'gfwlist': f'# gfw 列表改由远程规则集提供（含 manual_gfwlist）\nRULE-SET,{GFW_RULE_SET_URL},PROXY\n',
     }
 
     written: list[str] = []
@@ -346,6 +364,7 @@ def build() -> dict:
         f'manual_reject skipped (in rule-set): {manual_reject_skipped}\n'
         f'cats-team rewrite: {len(read_entries(RESULTANT_DIR / "cats_team_rewrite.list"))}\n'
         f'gfw entries: {len(read_entries(RESULTANT_DIR / "gfw.list"))}\n'
+        f'gfw rule-set lines: {gfw_rule_set_lines}\n'
         f'rule_set_url: {AD_RULE_SET_URL}\n'
     )
     atomic_write(RESULTANT_DIR / 'build_summary.txt', summary)

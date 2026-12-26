@@ -54,8 +54,10 @@ jobs:
           rm -f ../release/factory/resultant/ad.set ../release/factory/resultant/ad.list
           mkdir -p ../release/factory/resultant
           test -f factory/resultant/ad.rule-set
-          cp -f factory/resultant/ad.rule-set ../release/factory/resultant/
+          test -f factory/resultant/gfw.rule-set
+          cp -f factory/resultant/ad.rule-set factory/resultant/gfw.rule-set ../release/factory/resultant/
           test -s ../release/factory/resultant/ad.rule-set
+          test -s ../release/factory/resultant/gfw.rule-set
           cp LICENSE ../release/
           cp readme.md ../release/
           # readme.md 内含指向 factory/README.md 的相对链接，不一起带上就是死链
@@ -72,6 +74,7 @@ jobs:
           git config user.email 'github-actions[bot]@users.noreply.github.com'
           test -f factory/resultant/ad.rule-set
           test -s factory/resultant/ad.rule-set
+          test -s factory/resultant/gfw.rule-set
           git checkout --orphan latest_branch
           git add -A
           git status --short
@@ -97,7 +100,7 @@ jobs:
           cd release || exit 1
           # *.conf 已覆盖 lazy.conf / lazy_group.conf，勿重复列出（同名附件会冲突）
           files=( *.conf module/*.module module/*.sgmodule module/*.srmodule \
-                  figure/*.png factory/resultant/ad.rule-set \
+                  figure/*.png factory/resultant/ad.rule-set factory/resultant/gfw.rule-set \
                   LICENSE readme.md )
           for f in "${files[@]}"; do
             test -s "$f" || { echo "FATAL: missing or empty $f"; exit 1; }

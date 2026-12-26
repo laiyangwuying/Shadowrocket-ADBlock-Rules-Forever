@@ -4,13 +4,21 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import re
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.parse import unquote, urlparse
 
-from build_util import FACTORY_ROOT, RESULTANT_DIR, atomic_write, fetch_text, log
+from build_util import (
+    FACTORY_ROOT,
+    RESULTANT_DIR,
+    atomic_write,
+    fetch_text,
+    fetch_text_conditional,
+    log,
+)
 from publish_urls import BUILD_RAW_BASE
 
 REPO_ROOT = FACTORY_ROOT.parent
@@ -180,17 +188,40 @@ def _collect_script_urls(files: list[Path]) -> dict[str, set[str]]:
 DOWNLOAD_WORKERS = 8
 
 
-def _mirror_one(normalized: str, aliases: set[str]) -> tuple[str, set[str], str | None, bool, Exception | None]:
+_ETAG_STATE_NAME = 'script_mirror.etag.json'
+
+
+def _load_etag_state() -> dict[str, dict]:
+    path = RESULTANT_DIR / _ETAG_STATE_NAME
+    if not path.is_file():
+        return {}
+    try:
+        data = json.loads(path.read_text(encoding='utf-8'))
+    except (ValueError, OSError):
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def _save_etag_state(state: dict[str, dict]) -> None:
+    atomic_write(
+        RESULTANT_DIR / _ETAG_STATE_NAME,
+        json.dumps(dict(sorted(state.items())), ensure_ascii=False, sort_keys=True) + '\n',
+    )
+
+
+def _mirror_one(
+    normalized: str, aliases: set[str], etag_state: dict[str, dict]
+) -> tuple[str, set[str], str | None, bool, Exception | None, dict | None]:
     """下载单个脚本镜像。
 
-    返回 (normalized, aliases, 相对路径或 None, 是否沿用本地旧文件, 末次异常)。
+    返回 (normalized, aliases, 相对路径或 None, 是否沿用本地旧文件, 末次异常, 新 ETag 状态)。
     不在工作线程里打日志，交给调用方按确定顺序输出。
     """
     rel = _local_relpath(normalized)
     dest = REPO_ROOT / rel
     if not dest.resolve().is_relative_to(SCRIPTS_ROOT.resolve()):
         # _local_relpath 已过滤，这里只是兜底：绝不写 scripts/ 以外
-        return normalized, aliases, None, False, RuntimeError(f'路径越出 scripts/: {rel}')
+        return normalized, aliases, None, False, RuntimeError(f'路径越出 scripts/: {rel}'), None
     dest.parent.mkdir(parents=True, exist_ok=True)
     last_exc: Exception | None = None
     # 别名里可能留着 github.com/.../blob/... 这种网页地址：raw 失败时再去请求它，
@@ -199,21 +230,38 @@ def _mirror_one(normalized: str, aliases: set[str]) -> tuple[str, set[str], str 
     candidates = [normalized] + [
         alias for alias in sorted(aliases) if normalize_script_url(alias) != normalized
     ]
+    prior = etag_state.get(normalized) or {}
+    has_prior = bool(prior) and dest.is_file() and dest.stat().st_size > 0
     for candidate in candidates:
         try:
-            body = fetch_text(candidate, retries=3)
+            new_state: dict | None = None
+            if candidate == normalized:
+                # 带 ETag/Last-Modified 条件请求：命中 304 就直接沿用本地文件，
+                # 不再全量重下 98 个脚本（实测上游会因并发/频次 503）。
+                body, etag, mtime = fetch_text_conditional(
+                    candidate,
+                    etag=prior.get('etag', '') if has_prior else '',
+                    last_modified=prior.get('last_modified', '') if has_prior else '',
+                    retries=3,
+                )
+                if body is None:
+                    return normalized, aliases, rel, False, None, None
+                if etag or mtime:
+                    new_state = {'etag': etag, 'last_modified': mtime}
+            else:
+                body = fetch_text(candidate, retries=3)
             if not body.strip():
                 raise ValueError('empty body')
             head = body.lstrip()[:200].lower()
             if head.startswith('<!doctype html') or head.startswith('<html'):
                 raise ValueError('html response, not a script body')
             atomic_write(dest, body)
-            return normalized, aliases, rel, False, None
+            return normalized, aliases, rel, False, None, new_state
         except Exception as exc:
             last_exc = exc
     if dest.is_file() and dest.stat().st_size > 0:
-        return normalized, aliases, rel, True, last_exc
-    return normalized, aliases, None, False, last_exc
+        return normalized, aliases, rel, True, last_exc, None
+    return normalized, aliases, None, False, last_exc, None
 
 
 def _merge_manifest_rows(new_rows: list[str]) -> list[str]:
@@ -255,20 +303,27 @@ def _download_scripts(groups: dict[str, set[str]]) -> dict[str, str]:
     ok = 0
     fail = 0
 
+    etag_state = _load_etag_state()
     if groups:
         with ThreadPoolExecutor(max_workers=min(DOWNLOAD_WORKERS, len(groups))) as pool:
-            results = list(pool.map(lambda item: _mirror_one(*item), sorted(groups.items())))
+            results = list(pool.map(
+                lambda item: _mirror_one(item[0], item[1], etag_state),
+                sorted(groups.items()),
+            ))
     else:
         results = []
+    new_state = dict(etag_state)
 
     # pool.map 保持输入顺序，manifest 与计数因此与串行版本一致
-    for normalized, aliases, rel, kept_existing, err in results:
+    for normalized, aliases, rel, kept_existing, err, meta in results:
         if rel is None:
             log(f'vendor_scripts: FAIL {normalized} ({err})')
             fail += 1
             continue
         if kept_existing:
             log(f'vendor_scripts: keep existing {rel} ({err})')
+        if meta:
+            new_state[normalized] = meta
         ok += 1
         mirrored = _mirrored_url(rel)
         for alias in aliases:
@@ -281,6 +336,7 @@ def _download_scripts(groups: dict[str, set[str]]) -> dict[str, str]:
     rows = _merge_manifest_rows(manifest_lines[1:])
     manifest = '\n'.join([manifest_lines[0], *rows]) + '\n'
     atomic_write(RESULTANT_DIR / 'script_mirror.manifest.tsv', manifest)
+    _save_etag_state(new_state)
     log(f'vendor_scripts: downloaded/kept {ok}, failed {fail}')
     return url_map
 

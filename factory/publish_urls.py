@@ -11,6 +11,8 @@ RELEASE_RAW_BASE = f'https://raw.githubusercontent.com/{GITHUB_REPO}/refs/heads/
 # 以前用 laiyangwuying.github.io 生成的链接全部 404。
 PAGES_BASE = RELEASE_RAW_BASE
 AD_RULE_SET_URL = RELEASE_RAW_BASE + 'factory/resultant/ad.rule-set'
+# gfw 列表（含 manual_gfwlist）改走远程 RULE-SET，避免每份 banlist conf 内联 2.6 万行
+GFW_RULE_SET_URL = RELEASE_RAW_BASE + 'factory/resultant/gfw.rule-set'
 GUIDE_PNG_URL = (
     'https://raw.githubusercontent.com/Johnshall/'
     'Shadowrocket-ADBlock-Rules-Forever/build/figure/guide.png'

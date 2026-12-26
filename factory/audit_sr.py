@@ -8,7 +8,7 @@ from pathlib import Path
 from ad import dns_outputs_covers, load_rule_set_coverage
 from build_confs import CONFS_NAMES
 from build_util import FACTORY_ROOT, RESULTANT_DIR, log
-from publish_urls import AD_RULE_SET_URL, RELEASE_RAW_BASE
+from publish_urls import AD_RULE_SET_URL, GFW_RULE_SET_URL, RELEASE_RAW_BASE
 from sr_policy import REJECT_EXTS
 
 REPO_ROOT = FACTORY_ROOT.parent
@@ -37,6 +37,9 @@ def _issues_from_conf(path: Path) -> list[str]:
         if s.startswith('RULE-SET,') and AD_RULE_SET_URL in s:
             if f'REJECT{REJECT_EXTS}' not in s:
                 issues.append(f'{path.name}: 广告 RULE-SET 缺少 pre-matching')
+        if s.startswith('RULE-SET,') and GFW_RULE_SET_URL in s:
+            if not s.rstrip().endswith(',PROXY'):
+                issues.append(f'{path.name}: gfw RULE-SET 策略应为 PROXY: {s[:90]}')
         if s.startswith('DOMAIN-KEYWORD,') and ',REJECT' in s.upper():
             if REJECT_EXTS not in s:
                 issues.append(f'{path.name}: DOMAIN-KEYWORD REJECT 缺少 pre-matching: {s[:80]}')
@@ -146,6 +149,30 @@ def _manual_direct_hosts() -> list[str]:
     return hosts
 
 
+def _manual_proxy_hosts() -> list[str]:
+    hosts: list[str] = []
+    path = FACTORY_ROOT / 'manual_proxy.txt'
+    if not path.is_file():
+        return hosts
+    for raw in path.read_text(encoding='utf-8').splitlines():
+        line = raw.strip()
+        if not line or line.startswith('#') or line.startswith('KEYWORD:'):
+            continue
+        if line.startswith('FULL:'):
+            line = line[5:].strip()
+        if '.' in line and not line.replace('.', '').replace('/', '').isdigit() and ':' not in line:
+            hosts.append(line.lower())
+    return hosts
+
+
+def _confs_with_manual_proxy() -> list[str]:
+    return sorted(
+        path.stem
+        for path in (FACTORY_ROOT / 'template').glob('sr_*.txt')
+        if '{{manual_proxy}}' in path.read_text(encoding='utf-8')
+    )
+
+
 def _confs_with_manual_direct() -> list[str]:
     return sorted(
         path.stem
@@ -195,6 +222,59 @@ def _issues_from_shadowed_direct(path: Path, hosts: list[str]) -> list[str]:
         _, first = min(candidates)
         if not first.endswith(',DIRECT'):
             issues.append(f'{path.name}: manual_direct {host} 被 {first} 抢先匹配')
+    return issues
+
+
+def _issues_from_shadowed_proxy(path: Path, hosts: list[str]) -> list[str]:
+    """按首条命中检查 manual_proxy 是否被更早的**非 REJECT** 规则抢先。
+
+    注意不能把 REJECT 算作遮蔽：README 的优先级是 广告/manual_reject >
+    manual_direct > manual_proxy，manual_proxy 里本就收录了不少广告域（在广告
+    配置里被 REJECT 掉、在 sr_cnip / sr_top500_banlist 等无广告配置里仍走 PROXY）；
+    实测若把 REJECT 也计入会误报 119 条。这里只查被 DIRECT/其他策略抢先的情况
+    （历史上白名单模板把 top500_direct/GEOIP 排在 manual_proxy 之前即此类）。
+    """
+    exact: dict[str, tuple[int, str]] = {}
+    suffix: dict[str, tuple[int, str]] = {}
+    keywords: list[tuple[int, str, str]] = []
+    in_rule = False
+    for idx, raw in enumerate(path.read_text(encoding='utf-8').splitlines()):
+        s = raw.strip()
+        if s.startswith('['):
+            in_rule = s == '[Rule]'
+            continue
+        if not in_rule or not s or s.startswith('#'):
+            continue
+        parts = [p.strip() for p in s.split(',')]
+        if len(parts) < 3 or parts[0].upper() == 'RULE-SET':
+            continue
+        kind, value, policy = parts[0].upper(), parts[1].lower(), parts[2].upper()
+        if policy == 'REJECT':
+            continue
+        entry = (idx, f'{kind},{value},{policy}')
+        if kind == 'DOMAIN':
+            exact.setdefault(value, entry)
+        elif kind == 'DOMAIN-SUFFIX':
+            suffix.setdefault(value, entry)
+        elif kind == 'DOMAIN-KEYWORD':
+            keywords.append((idx, value, entry[1]))
+
+    issues: list[str] = []
+    for host in hosts:
+        candidates: list[tuple[int, str]] = []
+        if host in exact:
+            candidates.append(exact[host])
+        labels = host.split('.')
+        for i in range(len(labels)):
+            hit = suffix.get('.'.join(labels[i:]))
+            if hit:
+                candidates.append(hit)
+        candidates.extend((idx, rule) for idx, kw, rule in keywords if kw in host)
+        if not candidates:
+            continue
+        _, first = min(candidates)
+        if not first.endswith(',PROXY'):
+            issues.append(f'{path.name}: manual_proxy {host} 被 {first} 抢先匹配')
     return issues
 
 
@@ -286,6 +366,24 @@ def audit(*, max_log: int = 15) -> dict:
         issues.append(f'缺少 conf 文件: {", ".join(absent)}')
     issues.extend(_issues_from_head_template())
     issues.extend(_issues_from_rule_set(RESULTANT_DIR / 'ad.rule-set'))
+    gfw_rs = RESULTANT_DIR / 'gfw.rule-set'
+    if not gfw_rs.is_file() or gfw_rs.stat().st_size == 0:
+        issues.append('gfw.rule-set: 文件不存在或为空')
+    else:
+        gfw_rules = [
+            l.strip()
+            for l in gfw_rs.read_text(encoding='utf-8').splitlines()
+            if l.strip() and not l.strip().startswith('#')
+        ]
+        bad_kind = [
+            r for r in gfw_rules
+            if not r.startswith(('DOMAIN-SUFFIX,', 'DOMAIN,', 'DOMAIN-KEYWORD,', 'IP-CIDR,', 'IP-CIDR6,'))
+        ]
+        if bad_kind:
+            issues.append(f'gfw.rule-set: 非预期规则类型: {bad_kind[0][:80]}')
+        bad_policy = [r for r in gfw_rules if not r.endswith(',PROXY')]
+        if bad_policy:
+            issues.append(f'gfw.rule-set: 策略应为 PROXY: {bad_policy[0][:80]}')
     for name in AD_CONF_NAMES:
         conf = REPO_ROOT / f'{name}.conf'
         if conf.is_file():
@@ -295,6 +393,11 @@ def audit(*, max_log: int = 15) -> dict:
         conf = REPO_ROOT / f'{name}.conf'
         if conf.is_file():
             issues.extend(_issues_from_shadowed_direct(conf, direct_hosts))
+    proxy_hosts = _manual_proxy_hosts()
+    for name in _confs_with_manual_proxy():
+        conf = REPO_ROOT / f'{name}.conf'
+        if conf.is_file():
+            issues.extend(_issues_from_shadowed_proxy(conf, proxy_hosts))
     issues.extend(
         _issues_from_rule_set_shadowed_direct(
             sorted(
