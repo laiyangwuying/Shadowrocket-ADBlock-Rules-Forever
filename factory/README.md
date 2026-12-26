@@ -139,6 +139,14 @@ App 级精确规则仍以 `template/adblock_rewrite_static.txt`（人工维护�
 
 定时那条不能只靠 `workflow_run`：调度器以 `github-actions[bot]` 身份触发上游 run，这种 run 完成后不会派发 `workflow_run`（防递归门禁）。实测 2026-06→12 的 168 次定时构建，0 次唤醒 Release，订阅源因此停在旧数据。另外不要对 `workflow_run` 写 `branches: [build]`——定时 Build 的 `head_branch` 是 `release`，会再过滤掉一批。
 
+**改 `release.yml` 或删 `resultant/` 产物时的三个坑**（2026-12-26 实际踩到）：
+
+- **新 yml 有一轮滞后**：`workflow_run` 执行的是 **release 分支上那份** `release.yml`，而 release 分支的 yml 由上一轮 Release 成功后的 `cp -r .github` 写入。所以改完 yml 要先让它成功跑通一轮才生效。
+- **删产物可能自我锁死**：若 build 分支不再产出某文件、而 release 分支那份旧 yml 仍在 `test -f` / `test -s` 它，Release 会在 `Move files` 失败；失败又早于 `Remove commits`，修正版 yml 永远写不回 release 分支，于是每晚重复失败、订阅静默停更。解锁办法：先提交一个**非空占位**（旧 yml 用的是 `test -s`）让旧版通过一轮，把新 yml 带回 release 分支，随后再删占位、由新版 yml 完成修剪。
+- **release 分支只增不减**：它是「拷贝覆盖 + `--orphan` 重建」，不显式 `rm` 的遗留物会永久留在订阅端；同理 `gh release upload --clobber` 只覆盖同名附件，移出清单的旧附件要单独 `gh release delete-asset`。这两条 `release.yml` 里都已处理，加删文件时记得同步。
+
+排查 CI 状态时注意：`workflow_run` 触发的 run，其 `head_sha` 是**默认分支指针**而非 build 分支 commit，按 sha 匹配 Release run 会永远匹配不到，应按时间窗或 `gh run list` 查。本机 `gh` 已登录 `laiyangwuying`，优先用 gh 而不是匿名 API（后者仅 60 次/小时）。
+
 ## 模块（module/）启用与每日构建
 
 广告拦截分层：
