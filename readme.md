@@ -59,16 +59,54 @@
 
 ## 规则使用方法
 
-方法一：用 Safari 或 ShadowRocket 扫描二维码即可。  
+方法一：用 Safari 或 ShadowRocket 扫描二维码即可（`figure/` 下每份规则都有对应 png）。  
 方法二：在 ShadowRocket 应用中，进入 [配置] 页面，点击右上角加号，将规则文件地址粘贴到 url 处，点击“下载”即可。
 
-最好让 ShadowRocket 断开并重新连接一次，以确保新的规则文件生效。 
+最好让 ShadowRocket 断开并重新连接一次，以确保新的规则文件生效。
+
+规则文件地址统一为：
+`https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/release/<规则名>.conf`
+例如最常用的 [sr_top500_banlist_ad.conf](https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/release/sr_top500_banlist_ad.conf)。也可以在 [Releases](https://github.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/releases/tag/nightly) 页直接下载全部 conf / 模块 / 二维码附件。
+
+- 每份 conf 已内置 `update-url`，开自动更新即可持续拿到新版（见下方「如何自动更新」）。
+- 规则文件自带分流，不需要额外再套一份其它规则；可以下载多份切换使用。
+- 首次使用建议断开重连一次。
 
 ## 如何自动更新
+
+**方式一：Shadowrocket 内置自动更新（推荐）**
+
+1. 在 Shadowrocket 中进入 **设置 → 自动更新**。
+2. **配置** 一栏：打开 **自动后台更新**，按需打开「更新提醒」，并把 **更新间隔** 设为 1 天。
+3. 若添加了模块，在 **模块** 一栏同样打开 **自动后台更新** 并设定间隔。
+4. 还需在 iOS 的 **设置 → 通用 → 后台 App 刷新** 中为 Shadowrocket 启用后台刷新；否则应用被杀后不会自动执行。
+
+> 注意：自动更新会用远端版本覆盖配置，**手工修改会被冲掉**（例如改过 `block-quic`、加过自定义规则）。要长期保留自定义内容，请把改好的文件另存为本地配置再使用，或用「扩展配置」功能。
+
+**方式二：快捷指令 + 自动化**
+
 步骤一：安装[捷径](https://www.icloud.com/shortcuts/20bd590bc99e4ef0a157d2fe6e8c273d)，并填写规则文件地址；  
-步骤二：打开“快捷指令”下方的“自动化”，轻击右上角加号，点击“创建个人自动化”，选择“特定时间”，设定时间为 9:00 或更晚的时间（构建从北京时间 8:17 开始，生成需要一定时间；早于 8:17 触发会拿到前一天的规则），点击下一步，点击添加操作，选择 APP 栏，找到快捷指令，选择“运行快捷指令”，点击浅色“快捷指令”，选择“Shadowrocket 规则自动更新”，点击下一步，关闭运行前询问（可选），点击完成即可。
+步骤二：打开“快捷指令”下方的“自动化”，轻击右上角加号，点击“创建个人自动化”，选择“特定时间”，设定时间为 9:00 或更晚的时间（构建从北京时间 8:17 与 20:17 各一次，且 GitHub 定时任务有延迟；早于 8:17 触发会拿到前一天的规则），点击下一步，点击添加操作，选择 APP 栏，找到快捷指令，选择“运行快捷指令”，点击浅色“快捷指令”，选择“Shadowrocket 规则自动更新”，点击下一步，关闭运行前询问（可选），点击完成即可。
 
 如果出现无法正常跳转 Safari 对 google.cn 的请求的情况，请在每次更新后点击规则后方的ℹ️，点击 HTTPS 解密，将 HTTPS 解密关闭，返回，再开启，即可正常跳转。
+
+## 广告过滤模块（可选，增强 App 内广告）
+
+配置里的 `ad.rule-set` 只做 DNS 级拦截（约 23 万条广告域名）；**App 内开屏广告 / 信息流广告** 需要再叠加模块并开启 HTTPS 解密。模块文件地址为：
+`https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/release/module/<模块文件名>`（也可从 Releases 附件取）。
+
+**使用前提**：Shadowrocket 需开启 **HTTPS 解密** 并安装、信任根证书（配置 → ℹ️ → HTTPS 解密 → 安装证书 → 系统设置 → 已下载描述文件安装 → 证书信任设置里完全信任）。
+
+| 模块 | 建议 |
+|---|---|
+| `AdBlock.module` | **建议开启**。App 静态规则 + MITM，含约 1,300 条 URL Rewrite；已自动剔除油管/滴滴/小红书的冲突域 |
+| `YouTubeNoAd.sgmodule` | 按需（油管；与 AdBlock 域名互斥，构建时已从 AdBlock 剔除） |
+| `RedBook.srmodule` / `DiDiClean.sgmodule` | 按需（小红书 / 滴滴） |
+| `wechatAdBlock.sgmodule` | 按需（微信小程序，可与 AdBlock 同开） |
+| `adultraplus.module` **或** `appAdBlock.sgmodule` | 按需二选一，**勿同时开**；可与 AdBlock 同开 |
+| `aqc.module` | 与去广告无关，默认不推荐 |
+
+安装方式：Shadowrocket → 配置 → 模块 → 右上角 `+` → 粘贴模块地址 → 下载启用。启用模块后需重启代理（断开重连）生效。
 
 ## 一些推荐的网站
 
@@ -111,6 +149,20 @@ INTP | Jack of all trades | I use Arch BTW
 - **广告过滤不完全？**
 
 > 该规则并不保证 100% 过滤所有的广告，尤其是视频广告，与网页广告不同的是，优酷等 App 每次升级都有可能更换一次广告策略，因此难以保证其广告屏蔽的实时有效性。而油管广告则不能通过简单的 url 匹配实现完全去广告。
+
+- **为什么 `sr_top500_banlist_ad.conf` 里只有约 700 条策略？**
+
+> 配置详情里的「策略」数只统计 **conf 内联规则**。广告库（`ad.rule-set`，约 23 万行）与 gfw 列表（`gfw.rule-set`，约 2.6 万行）都已改为远程 `RULE-SET` 引用，在配置里各只占 1 条，所以数字变小了；实际拦截与分流能力没有减少。可对照 `factory/resultant/build_summary.txt` 或 GitHub Release 说明中的计数。
+
+- **广告还是没拦住，怎么排查？**
+
+> 先确认已开启 HTTPS 解密并信任证书；再看 Shadowrocket 的请求日志里该广告请求的域名是被 `REJECT` 还是走了 `DIRECT` / `PROXY` —— 拿到具体域名就能判断是名单未收录，还是 App 用 IP 直连绕过了域名规则。
+
+- **`block-quic` / UDP 相关设置怎么调？**
+
+> `[General]` 中 `block-quic = all-proxy` 表示只阻断走代理连接的 QUIC（迫使回落 TCP，URL Rewrite 才生效）；`all` 屏蔽全部 QUIC（含直连的 UDP/443）；`always-allow` 完全不屏蔽，但 App 可借 HTTP/3 绕过去广告重写，更容易漏广告。
+> `udp-policy-not-supported-behaviour = REJECT` 表示代理节点不支持 UDP 时直接拒绝，而不是静默降级为直连。
+> 这些都可在 `[General]` 手动修改，但**订阅自动更新会覆盖**，需长期保留请另存为本地配置。
 
 - **外区 Apple Podcasts 无法正常加载** (感谢 [@jesuiseric](https://t.me/jesuiseric))
 
