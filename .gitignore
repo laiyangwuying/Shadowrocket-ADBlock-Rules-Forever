@@ -7,6 +7,6 @@ __pycache__/
 # fetch_vendor_modules 下载中断残留（module/.dl-*.part）
 *.part
 factory/resultant/idna_corrections.log
+# vendor/ 只是 fetch_vendor_modules 的历史缓存，没有代码读它，整体忽略
 factory/vendor/*
 !factory/vendor/.gitkeep
-!factory/vendor/*.module

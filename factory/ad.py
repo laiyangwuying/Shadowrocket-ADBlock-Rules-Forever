@@ -447,6 +447,16 @@ def collect_dns_outputs(text: str, *, ignore: set[str] | None = None) -> DnsOutp
     for row in iter_dns_lines(text):
         outputs.dns_rule_lines += 1
         outputs.idna_skipped += _process_dns_row(row, outputs, ignore)
+
+    # 关键词去冗余：DOMAIN-KEYWORD 是子串匹配，短词已覆盖长词的全部命中
+    # （omgmta ⊂ omgmtaw），长词那条永远抢不到首条命中。放在这里做，是为了让
+    # 构建产物与 audit_ad_dns 比对同一份 outputs，不产生"期望/实际"假不一致。
+    if len(outputs.keywords) > 1:
+        kept: set[str] = set()
+        for word in sorted(outputs.keywords, key=lambda s: (len(s), s)):
+            if not any(short in word for short in kept):
+                kept.add(word)
+        outputs.keywords = kept
     return outputs
 
 

@@ -62,7 +62,10 @@ def audit(*, max_log: int = 20) -> dict:
         'ip_hosts': expected.stats.get('ip_hosts', 0),
         'subdomain_only': len(expected.host_subdomain_only),
         'exceptions': expected.stats.get('exceptions', 0),
-        'regex_keywords': expected.stats.get('regex_keywords', 0),
+        # 去冗余后落盘的才是有效关键词数；原 stats 是解析时的累加值，
+        # 两者不一致会让排查的人以为审计在漏比。
+        'regex_keywords': len(expected.keywords),
+        'regex_keyword_additions': expected.stats.get('regex_keywords', 0),
         'regex_skipped': expected.stats.get('regex_skipped', 0),
     }
     total = len(expected_lines)

@@ -252,6 +252,32 @@ def _manual_reject_rules_string() -> tuple[str, int]:
     return ''.join(lines_out), skipped
 
 
+def _dedupe_rule_lines(text: str) -> str:
+    """[Rule] 段内按行去重，保留首次出现的顺序。
+
+    top500_proxy 与 gfwlist 会对同一域名给出同一条 PROXY 规则，实测
+    sr_top500_banlist.conf 里有 326 条完全重复。首条命中语义下重复无害，
+    但会撑大文件、虚高「策略」计数，也让 diff 噪声变大。
+    注释与空行不参与去重（同一句注释可能有意出现多次）。
+    """
+    out: list[str] = []
+    seen: set[str] = set()
+    in_rule = False
+    for raw in text.splitlines(keepends=True):
+        s = raw.strip()
+        if s.startswith('['):
+            in_rule = s == '[Rule]'
+            seen = set()
+            out.append(raw)
+            continue
+        if in_rule and s and not s.startswith('#'):
+            if raw in seen:
+                continue
+            seen.add(raw)
+        out.append(raw)
+    return ''.join(out)
+
+
 def _count_rule_lines(text: str) -> int:
     in_rule = False
     n = 0
@@ -294,6 +320,7 @@ def build() -> dict:
         for mark in set(re.findall(r'{{(.+?)}}', template)):
             if mark in values:
                 template = template.replace('{{' + mark + '}}', values[mark])
+        template = _dedupe_rule_lines(template)
         values['conf_rule_count'] = str(_count_rule_lines(template))
         template = re.sub(
             r'(# build .+ \| conf≈)\d+',
