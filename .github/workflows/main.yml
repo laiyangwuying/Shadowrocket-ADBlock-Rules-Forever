@@ -1,0 +1,92 @@
+name: Build Shadowrocket Rules
+
+on:
+  schedule:
+    # 北京时间 08:17 / 20:17。刻意避开整点：GitHub 在每小时整点负载最高，
+    # 整点的 cron 实测中位延迟 6.2h、最长 11.7h（见 factory/README.md）。
+    - cron: '17 0 * * *'
+    # 备用：北京时间 20:17，降低单次漏跑影响
+    - cron: '17 12 * * *'
+
+  push:
+    branches:
+      - build
+    paths-ignore:
+      - '**.md'
+      - 'LICENSE'
+
+  workflow_dispatch:
+
+concurrency:
+  # 固定分组：schedule 的 github.ref 是默认分支 release，push 与 watchdog 派发是 build，
+  # 用 ${{ github.ref }} 会分成两组同时跑，随后互相抢推 build。统一成一组串行。
+  group: build
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+    steps:
+      # 仓库默认分支为 release（无 factory/），定时任务须 checkout build 源码
+      - uses: actions/checkout@v6
+        with:
+          ref: build
+          fetch-depth: 0
+
+      - name: Install requirements
+        run: pip3 install -r requirements.txt
+
+      - name: Run build
+        run: ./factory/auto_build.sh
+
+      - name: Commit and push to build
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          # 即使上游无变动，build_summary / conf 头时间戳也会变，保证每日有提交以维持 Actions 活跃
+          date -u '+%Y-%m-%dT%H:%M:%SZ' > factory/resultant/last_build_utc.txt
+          git add -A
+          if git diff --staged --quiet; then
+            echo "No changes to commit"
+            exit 0
+          fi
+          git commit -m "Nightly build"
+          # 原先写成 `git pull --rebase origin build || true`：rebase 冲突被吞掉后，
+          # 仓库停在 rebase 中间态，真正的失败原因变成一句 non-fast-forward，
+          # 看不出是冲突。这里显式中止并报出根因。
+          if ! git pull --rebase origin build; then
+            git rebase --abort || true
+            echo 'ERROR: 与 origin/build 冲突，本次 nightly 未推送（需人工处理）' >&2
+            exit 1
+          fi
+          git push
+
+  # 显式派发 Release。三条触发路径都要覆盖：
+  #   schedule       → 调度器以 bot 身份触发，上游完成后不派发 workflow_run
+  #   workflow_dispatch（watchdog 兜底）→ 同上，bot 触发
+  #   push（人工推 build）→ workflow_run 能正常唤醒，不必重复派发
+  # 用 != 'push' 而不是 == 'schedule'，否则 watchdog 补跑的构建不会同步 release。
+  dispatch-release:
+    needs: build
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Dispatch Release workflow
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          curl -fsS -X POST \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/workflows/release.yml/dispatches" \
+            -d '{"ref":"release"}'
