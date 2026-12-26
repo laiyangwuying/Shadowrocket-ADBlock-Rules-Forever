@@ -1,6 +1,6 @@
-# Cats-Team AdRules @ 2026-12-26 11:21:26
+# Cats-Team AdRules @ 2026-12-26 12:41:29
 # source: https://raw.githubusercontent.com/Cats-Team/AdRules/main/adblock.txt
-# 剔除 DNS 级 ad.rule-set 已覆盖 73900 条、# 剔除需解密却不在 MITM 名单的路径规则 9965 条
+# 剔除 DNS 级 ad.rule-set 已覆盖 73777 条、# 剔除需解密却不在 MITM 名单的路径规则 9970 条
 ^https?:\/\/([\w-]+\.)*002777\.xyz reject
 ^https?:\/\/([\w-]+\.)*0404\.co\.il reject
 ^https?:\/\/([\w-]+\.)*0512s\.com reject
@@ -105,6 +105,7 @@
 ^https?:\/\/([\w-]+\.)*adfinix\.com reject
 ^https?:\/\/([\w-]+\.)*adforge\.io reject
 ^https?:\/\/([\w-]+\.)*adgentek\.ai reject
+^https?:\/\/([\w-]+\.)*adgrid\.io reject
 ^https?:\/\/([\w-]+\.)*adhouse\.pro reject
 ^https?:\/\/([\w-]+\.)*adi[\w-]+\.cnool\.net reject
 ^https?:\/\/([\w-]+\.)*adinc\.kr reject
@@ -167,6 +168,7 @@
 ^https?:\/\/([\w-]+\.)*aili\.com reject
 ^https?:\/\/([\w-]+\.)*ainsyndication\.com reject
 ^https?:\/\/([\w-]+\.)*air2s\.com reject
+^https?:\/\/([\w-]+\.)*akavita\.com reject
 ^https?:\/\/([\w-]+\.)*aklamator\.com reject
 ^https?:\/\/([\w-]+\.)*alicdn\.com\^[\w-]+_ reject
 ^https?:\/\/([\w-]+\.)*alimama\.com reject
@@ -246,6 +248,7 @@
 ^https?:\/\/([\w-]+\.)*chunyuqiufeng\.com reject
 ^https?:\/\/([\w-]+\.)*cinarra\.com reject
 ^https?:\/\/([\w-]+\.)*citrusad\.com reject
+^https?:\/\/([\w-]+\.)*ck-cdn\.com reject
 ^https?:\/\/([\w-]+\.)*clicka1\.co\.il reject
 ^https?:\/\/([\w-]+\.)*clickfuse\.com reject
 ^https?:\/\/([\w-]+\.)*clickmon\.co\.kr reject
@@ -716,7 +719,6 @@
 ^https?:\/\/([\w-]+\.)*trustedstack\.com reject
 ^https?:\/\/([\w-]+\.)*tsbluebox\.com reject
 ^https?:\/\/([\w-]+\.)*tu2\.taohuaimg\.com reject
-^https?:\/\/([\w-]+\.)*tubeadv\.com reject
 ^https?:\/\/([\w-]+\.)*tvqmgheb\.com reject
 ^https?:\/\/([\w-]+\.)*twads\.gg reject
 ^https?:\/\/([\w-]+\.)*two\.fsylr\.com reject

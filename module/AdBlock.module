@@ -3,7 +3,7 @@
 #!homepage=https://github.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever
 #!author= Tartarus2014 + build
 #!icon= https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Advertising.png
-#!date= 2026-12-26 11:21:26
+#!date= 2026-12-26 12:41:29
 
 [URL Rewrite]
 # Block Ads Start
@@ -1382,6 +1382,7 @@
 ^https?:\/\/([\w-]+\.)*adfinix\.com reject
 ^https?:\/\/([\w-]+\.)*adforge\.io reject
 ^https?:\/\/([\w-]+\.)*adgentek\.ai reject
+^https?:\/\/([\w-]+\.)*adgrid\.io reject
 ^https?:\/\/([\w-]+\.)*adhouse\.pro reject
 ^https?:\/\/([\w-]+\.)*adi[\w-]+\.cnool\.net reject
 ^https?:\/\/([\w-]+\.)*adinc\.kr reject
@@ -1444,6 +1445,7 @@
 ^https?:\/\/([\w-]+\.)*aili\.com reject
 ^https?:\/\/([\w-]+\.)*ainsyndication\.com reject
 ^https?:\/\/([\w-]+\.)*air2s\.com reject
+^https?:\/\/([\w-]+\.)*akavita\.com reject
 ^https?:\/\/([\w-]+\.)*aklamator\.com reject
 ^https?:\/\/([\w-]+\.)*alicdn\.com\^[\w-]+_ reject
 ^https?:\/\/([\w-]+\.)*alimama\.com reject
@@ -1523,6 +1525,7 @@
 ^https?:\/\/([\w-]+\.)*chunyuqiufeng\.com reject
 ^https?:\/\/([\w-]+\.)*cinarra\.com reject
 ^https?:\/\/([\w-]+\.)*citrusad\.com reject
+^https?:\/\/([\w-]+\.)*ck-cdn\.com reject
 ^https?:\/\/([\w-]+\.)*clicka1\.co\.il reject
 ^https?:\/\/([\w-]+\.)*clickfuse\.com reject
 ^https?:\/\/([\w-]+\.)*clickmon\.co\.kr reject
@@ -1993,7 +1996,6 @@
 ^https?:\/\/([\w-]+\.)*trustedstack\.com reject
 ^https?:\/\/([\w-]+\.)*tsbluebox\.com reject
 ^https?:\/\/([\w-]+\.)*tu2\.taohuaimg\.com reject
-^https?:\/\/([\w-]+\.)*tubeadv\.com reject
 ^https?:\/\/([\w-]+\.)*tvqmgheb\.com reject
 ^https?:\/\/([\w-]+\.)*twads\.gg reject
 ^https?:\/\/([\w-]+\.)*two\.fsylr\.com reject
