@@ -110,6 +110,57 @@ def _count_local_scripts() -> int:
     return sum(1 for p in SCRIPTS_ROOT.rglob('*') if p.is_file())
 
 
+def _mirrored_ref_rel(url: str) -> str | None:
+    """`BUILD_RAW_BASE + scripts/...` 形式的地址 → 本地相对路径 `scripts/...`。"""
+    prefix = BUILD_RAW_BASE + 'scripts/'
+    if url.startswith(prefix):
+        return 'scripts/' + url[len(prefix):]
+    return None
+
+
+def _manifest_upstream_by_local() -> dict[str, str]:
+    """manifest.tsv 的 local_path -> normalized（上游原始地址）。"""
+    path = RESULTANT_DIR / 'script_mirror.manifest.tsv'
+    if not path.is_file():
+        return {}
+    out: dict[str, str] = {}
+    for raw in path.read_text(encoding='utf-8').splitlines():
+        if not raw.strip() or raw.startswith('#'):
+            continue
+        parts = raw.split('\t')
+        if len(parts) >= 4:
+            out[parts[2]] = parts[1]
+    return out
+
+
+def _heal_missing_mirrors(files: list[Path], groups: dict[str, set[str]]) -> int:
+    """模块指向镜像地址、但本地文件缺失时，按 manifest 找回上游地址重拉。
+
+    _collect_script_urls 会跳过镜像地址，所以一旦脚本文件没进仓库（手工改写
+    模块后漏提交 scripts/ 即如此），CI 永远不会补下载，script-path 就一直 404。
+    """
+    referenced: set[str] = set()
+    for path in files:
+        text = path.read_text(encoding='utf-8', errors='replace')
+        for _prefix, url in SCRIPT_PATH_RE.findall(text):
+            rel = _mirrored_ref_rel(url.strip())
+            if rel and not (REPO_ROOT / rel).is_file():
+                referenced.add(rel)
+    if not referenced:
+        return 0
+    upstream = _manifest_upstream_by_local()
+    healed = 0
+    for rel in sorted(referenced):
+        src = upstream.get(rel)
+        if not src:
+            log(f'vendor_scripts: 镜像文件缺失且 manifest 无记录 → {rel}')
+            continue
+        groups.setdefault(src, set()).add(src)
+        healed += 1
+    log(f'vendor_scripts: 发现 {healed} 个镜像文件缺失，已按 manifest 回溯重拉')
+    return healed
+
+
 def _collect_script_urls(files: list[Path]) -> dict[str, set[str]]:
     """original url -> set of normalized aliases"""
     groups: dict[str, set[str]] = {}
@@ -165,6 +216,36 @@ def _mirror_one(normalized: str, aliases: set[str]) -> tuple[str, set[str], str 
     return normalized, aliases, None, False, last_exc
 
 
+def _merge_manifest_rows(new_rows: list[str]) -> list[str]:
+    """把仍存在于磁盘的旧 manifest 行并回来。
+
+    manifest 是 _heal_missing_mirrors 唯一的回溯来源。已镜像的地址会被
+    _collect_script_urls 跳过下载，因此若不保留旧行，对应的记录就会被本次
+    重写冲掉——实测 4 个脚本正是这样丢了记录、文件也没进仓库后无法自愈。
+    """
+    path = RESULTANT_DIR / 'script_mirror.manifest.tsv'
+    seen = {
+        parts[2]
+        for parts in (r.split('\t') for r in new_rows)
+        if len(parts) >= 4
+    }
+    kept = list(new_rows)
+    if not path.is_file():
+        return kept
+    for line in path.read_text(encoding='utf-8').splitlines():
+        if not line.strip() or line.startswith('#'):
+            continue
+        parts = line.split('\t')
+        if len(parts) < 4:
+            continue
+        rel = parts[2]
+        if rel in seen or not (REPO_ROOT / rel).is_file():
+            continue
+        kept.append(line)
+        seen.add(rel)
+    return kept
+
+
 def _download_scripts(groups: dict[str, set[str]]) -> dict[str, str]:
     """normalized url -> mirrored public url"""
     url_map: dict[str, str] = {}
@@ -197,7 +278,8 @@ def _download_scripts(groups: dict[str, set[str]]) -> dict[str, str]:
                 f'{sample}\t{normalized}\t{rel}\t{mirrored}'
             )
 
-    manifest = '\n'.join(manifest_lines) + '\n'
+    rows = _merge_manifest_rows(manifest_lines[1:])
+    manifest = '\n'.join([manifest_lines[0], *rows]) + '\n'
     atomic_write(RESULTANT_DIR / 'script_mirror.manifest.tsv', manifest)
     log(f'vendor_scripts: downloaded/kept {ok}, failed {fail}')
     return url_map
@@ -227,6 +309,7 @@ def _rewrite_modules(files: list[Path], url_map: dict[str, str]) -> int:
 def build() -> dict:
     files = _scan_module_files()
     groups = _collect_script_urls(files)
+    _heal_missing_mirrors(files, groups)
     local_scripts = _count_local_scripts()
     if not groups:
         log(
