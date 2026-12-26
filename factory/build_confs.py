@@ -29,7 +29,9 @@ CONFS_NAMES = [
     'sr_ad_only',
 ]
 
-# 走代理为主的分流策略：启用「代理 UDP 拦截」与 APNS 优化
+# 走代理为主的分流策略：启用 APNS 直连优化。
+# 代理 UDP/QUIC 由 [General] 的 udp-policy-not-supported-behaviour 与 block-quic 控制，
+# 不用 AND,((FINAL,PROXY),(PROTOCOL,UDP))：手册里 FINAL 只是兜底策略、不是可匹配子条件。
 PROXY_ORIENTED_CONFS = frozenset({
     'sr_top500_banlist_ad',
     'sr_top500_banlist',
@@ -77,8 +79,6 @@ def _assemble_prefix(conf_name: str) -> str:
         parts[0] = parts[0].replace('{{ad_host}}', _ad_host_string())
     else:
         parts[0] = parts[0].replace('{{ad_host}}', '')
-    if conf_name in PROXY_ORIENTED_CONFS:
-        parts.append(_tpl('sr_head_rules_proxy_udp.txt'))
     if conf_name in STREAMING_UDP_CONFS:
         parts.append(_tpl('sr_head_rules_streaming.txt'))
     if conf_name in PROXY_ORIENTED_CONFS:

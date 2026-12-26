@@ -27,21 +27,6 @@ def log(msg: str) -> None:
     print(msg, file=sys.stderr, flush=True)
 
 
-def log_step(name: str) -> Callable[[], None]:
-    """上下文计时器，用于 with 语句。"""
-    class _Step:
-        def __enter__(self):
-            self.t0 = time.perf_counter()
-            log(f'[{name}] start')
-            return self
-
-        def __exit__(self, *exc):
-            log(f'[{name}] done in {time.perf_counter() - self.t0:.1f}s')
-            return False
-
-    return _Step()
-
-
 def fetch_text(url: str, *, retries: int = DEFAULT_RETRIES) -> str:
     headers = {'User-Agent': USER_AGENT}
     last_status = 0

@@ -1,21 +1,22 @@
 # -*- coding: utf-8 -*-
-"""从 EasyList China + AdGuard 中文过滤器生成 Shadowrocket URL Rewrite 规则。"""
+"""ABP 规则 → Shadowrocket URL Rewrite 的转换器。
+
+本模块只提供转换函数：Cats-Team adblock.txt 由 ad_cats_team 取数并调用这里
+转换（见 _rewrite_host_path 的过滤判据）。早先直接从 EasyList China + AdGuard
+中文过滤器生成 ad_rewrite.list 的构建步骤已从流水线移除。
+"""
 
 from __future__ import annotations
 
 import re
-import time
-from typing import Set
 
-from ad_block_util import is_dedicated_module_rewrite, normalize_rewrite_body
+from ad_block_util import normalize_rewrite_body
 from ad_filters import (
     abp_regex_close_index,
-    fetch_combined_filters,
-    iter_filter_rules,
     should_skip_scoped_options,
     split_rule_options,
 )
-from build_util import FACTORY_ROOT, RESULTANT_DIR, atomic_write, log
+from build_util import FACTORY_ROOT
 
 _TEMPLATE_DIR = FACTORY_ROOT / 'template'
 
@@ -135,10 +136,6 @@ def abp_network_rule_to_rewrite(
     return None
 
 
-def _abp_line_to_rewrite(line: str) -> str | None:
-    return abp_network_rule_to_rewrite(line)
-
-
 def static_rewrite_keys() -> set[str]:
     static = normalize_rewrite_body(
         (_TEMPLATE_DIR / 'adblock_rewrite_static.txt').read_text(encoding='utf-8')
@@ -150,52 +147,3 @@ def static_rewrite_keys() -> set[str]:
         for ln in static.splitlines()
         if ln.strip() and not ln.strip().startswith('#')
     }
-
-
-def build() -> dict:
-    text = fetch_combined_filters()
-    rewrites: Set[str] = set()
-    skipped = 0
-    dup_static = 0
-    youtube_skipped = 0
-    static_keys = static_rewrite_keys()
-
-    for line in iter_filter_rules(text):
-        rewrite = _abp_line_to_rewrite(line)
-        if rewrite is None:
-            skipped += 1
-            continue
-        if is_dedicated_module_rewrite(rewrite):
-            youtube_skipped += 1
-            continue
-        if rewrite in static_keys:
-            dup_static += 1
-            continue
-        rewrites.add(rewrite)
-
-    header = (
-        f'# ad url rewrite from EasyList China + AdGuard Chinese @ '
-        f'{time.strftime("%Y-%m-%d %H:%M:%S")}\n'
-    )
-    body = '\n'.join(sorted(rewrites)) + '\n'
-    atomic_write(RESULTANT_DIR / 'ad_rewrite.list', header + body)
-    log(
-        f'ad_rewrite: {len(rewrites)} lines '
-        f'({skipped} not converted, {dup_static} dup static, '
-        f'{youtube_skipped} youtube skipped)'
-    )
-    return {
-        'rewrites': len(rewrites),
-        'skipped': skipped,
-        'dup_static': dup_static,
-        'youtube_skipped': youtube_skipped,
-    }
-
-
-def main() -> int:
-    build()
-    return 0
-
-
-if __name__ == '__main__':
-    raise SystemExit(main())

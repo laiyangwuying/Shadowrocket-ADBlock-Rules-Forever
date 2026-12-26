@@ -48,13 +48,6 @@ def is_dedicated_module_abp_rule(line: str) -> bool:
     return _dedicated_index().is_dedicated_abp_rule(line)
 
 
-# 兼容旧调用名
-is_youtube_protected_host = is_dedicated_module_host
-is_youtube_blocked_rewrite = is_dedicated_module_rewrite
-is_youtube_abp_rule = is_dedicated_module_abp_rule
-is_youtube_rewrite_rule = is_dedicated_module_rewrite
-
-
 def strip_dedicated_module_rewrite_body(text: str) -> str:
     """剔除 module/ 专用模块已覆盖的 Rewrite 与相关注释。"""
     if not text:
@@ -77,9 +70,6 @@ def strip_dedicated_module_rewrite_body(text: str) -> str:
             continue
         kept.append(line)
     return '\n'.join(_compact_rewrite_spacing(kept))
-
-
-strip_youtube_rewrite_body = strip_dedicated_module_rewrite_body
 
 
 def finalize_adblock_rewrite_lines(lines: list[str]) -> tuple[list[str], int]:
@@ -127,9 +117,6 @@ def count_dedicated_module_rewrite_leaks(text: str) -> int:
     return count
 
 
-count_googlevideo_rewrite_lines = count_dedicated_module_rewrite_leaks
-
-
 def _mitm_part_covered(part: str) -> bool:
     from dedicated_modules import _host_matches_token
 
@@ -151,9 +138,6 @@ def filter_dedicated_module_mitm_hosts(hosts: str) -> str:
     """从 AdBlock MITM 列表剔除专用模块已声明的 hostname。"""
     kept = [p for p in (x.strip() for x in hosts.split(',')) if p and not _mitm_part_covered(p)]
     return ','.join(kept)
-
-
-filter_youtube_mitm_hosts = filter_dedicated_module_mitm_hosts
 
 
 def dedicated_module_sources_summary() -> str:

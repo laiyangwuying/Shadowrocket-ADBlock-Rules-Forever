@@ -451,12 +451,6 @@ def build() -> dict:
         outputs,
         extra_lines,
     )
-    # 兼容统计：纯域名列表
-    write_list(
-        RESULTANT_DIR / 'ad.set',
-        header_common + '\n# legacy domain list (conf 使用 ad.rule-set)',
-        outputs.suffix_domains | outputs.exact_hosts | outputs.ip_hosts,
-    )
     host_line_count = _write_host_wildcard_set(
         RESULTANT_DIR / 'ad_host_wildcard.set',
         header_common,
@@ -466,12 +460,6 @@ def build() -> dict:
         RESULTANT_DIR / 'ad_keyword.list',
         header_common + '\n# /regex/ 中可转为 DOMAIN-KEYWORD 的简单规则',
         outputs.keywords,
-    )
-
-    write_list(
-        RESULTANT_DIR / 'ad.list',
-        header_common + '\n# legacy mirror of ad.set',
-        outputs.suffix_domains | outputs.exact_hosts | outputs.ip_hosts,
     )
 
     write_corrections_log(

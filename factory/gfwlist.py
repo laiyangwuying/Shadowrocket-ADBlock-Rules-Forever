@@ -19,6 +19,8 @@ from idna_util import drain_corrections, normalize_list_entry, write_corrections
 GFW_BLOCK_URL = 'https://raw.githubusercontent.com/Loyalsoldier/v2ray-rules-dat/release/gfw.txt'
 GFW_PROXY_URL = 'https://raw.githubusercontent.com/Loyalsoldier/v2ray-rules-dat/release/proxy-list.txt'
 GFW_URLS = [GFW_BLOCK_URL, GFW_PROXY_URL]
+# 允许的最大跌幅：日常漂移在 1% 内，缺源或格式突变会远超这个量级
+_GFW_SHRINK_FLOOR = 0.9
 CHINA_LIST_URLS = [
     'https://raw.githubusercontent.com/felixonmars/dnsmasq-china-list/master/accelerated-domains.china.conf',
     'https://cdn.jsdelivr.net/gh/felixonmars/dnsmasq-china-list@master/accelerated-domains.china.conf',
@@ -321,14 +323,19 @@ def build() -> dict:
     unhandle_rules = []
 
     texts = fetch_text_parallel(GFW_URLS, ignore_errors=True)
-    if GFW_BLOCK_URL not in texts:
-        # 主源缺失会让 blocked_rules 变空，china-direct 剔除随之失效：不可降级
-        raise RuntimeError(f'gfw 主源拉取失败，拒绝降级构建: {GFW_BLOCK_URL}')
-    if GFW_PROXY_URL not in texts:
-        log(f'gfwlist: 补充源缺失，仅用 gfw.txt 降级构建: {GFW_PROXY_URL}')
-    blocked_rules = filtrate_rules(clear_format(texts[GFW_BLOCK_URL]), [])
+    missing = [u for u in GFW_URLS if u not in texts]
+    if missing:
+        # 是否允许降级交给下面的幅度闸门判断，不在这里硬编码主次：
+        # proxy-list 实测占合并结果 83.4%，gfw.txt 占 16.6%，缺任意一条都够掏空名单
+        log('gfwlist: 拉取失败的源 ' + ', '.join(missing))
+    blocked_rules = filtrate_rules(
+        clear_format(texts.get(GFW_BLOCK_URL, '')), []
+    )
     rules = filtrate_rules(
-        clear_format(texts[GFW_BLOCK_URL] + texts.get(GFW_PROXY_URL, '')), []
+        clear_format(
+            texts.get(GFW_BLOCK_URL, '') + texts.get(GFW_PROXY_URL, '')
+        ),
+        [],
     )
     china_domains = fetch_china_domains()
     rules, china_dropped = drop_china_direct(rules, blocked_rules, china_domains)
@@ -338,6 +345,16 @@ def build() -> dict:
     excludes = read_entries(FACTORY_ROOT / 'manual_gfwlist_excludes.txt')
     rules = filtrate_rules(rules, excludes)
     rules = sorted(set(rules))
+
+    # 幅度闸门：产出骤降说明源缺失或上游格式变了，宁可让 nightly 失败保留上一版名单，
+    # 也不能推送被掏空的 gfw.list（订阅者会成片的站点直连失败）。
+    prev_count = len(read_entries(RESULTANT_DIR / 'gfw.list'))
+    if prev_count and len(rules) < prev_count * _GFW_SHRINK_FLOOR:
+        raise RuntimeError(
+            f'gfw 规则数 {len(rules)} 较上次 {prev_count} 骤降逾 '
+            f'{round((1 - _GFW_SHRINK_FLOOR) * 100)}%，拒绝产出'
+            + (f'（失败的源 {len(missing)} 个）' if missing else '')
+        )
 
     extra_proxy_suffixes = {
         entry.lower()

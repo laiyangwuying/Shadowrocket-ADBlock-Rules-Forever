@@ -47,9 +47,9 @@ GFWList 不能无损转换为 SR 规则，所以这里是对 GFWList 的补充�
 
 域名列表，静态备份（2022-05）。原由 `top500.py` 自动生成，因排名数据源失效已不再更新。
 
-**top500.py**
+**top500 排名脚本已移除**
 
-脚本已停用（站长之家 top500 源不可用）。保留代码供日后恢复；当前构建直接使用 `resultant/top500_*.list` 静态文件。
+`top500.py`（站长之家榜单源失效）与 `top500_manual.py`（moz 榜单需账号）已删除，需要时从 git 历史取回。构建直接使用 `resultant/top500_*.list` 静态文件。
 
 -----------------------------------
 
@@ -73,14 +73,6 @@ App 级精确规则仍以 `template/adblock_rewrite_static.txt`（人工维护�
 加规则前先确认目标域名已在 MITM 名单里，否则规则永远不会命中。例外：`*.apple.com` / `*.icloud.com` 绝不能加 MITM（iOS 证书策略严格），相关规则只能删除。
 
 银行 / 支付域名写在 `template/mitm_exclude_hosts.txt`，构建时以 `-domain,-*.domain` 插到各模块 `[MITM] hostname` 列表前面（Shadowrocket 2.2.76 起排除项需靠前）。雪球 / 富途 / 国泰君安 / WPS 仍由 AdBlock 解密去广告，不进排除名单。
-
-**resultant/ad.set**
-
-legacy 域名列表（纯域名，无规则类型），仅供统计与旧引用。
-
-**resultant/ad.list**
-
-legacy 镜像，与 `ad.set` 内容一致。
 
 **ad.py**
 

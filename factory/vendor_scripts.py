@@ -6,6 +6,7 @@ from __future__ import annotations
 import hashlib
 import re
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.parse import unquote, urlparse
 
@@ -111,6 +112,33 @@ def _collect_script_urls(files: list[Path]) -> dict[str, set[str]]:
     return groups
 
 
+DOWNLOAD_WORKERS = 8
+
+
+def _mirror_one(normalized: str, aliases: set[str]) -> tuple[str, set[str], str | None, bool, Exception | None]:
+    """下载单个脚本镜像。
+
+    返回 (normalized, aliases, 相对路径或 None, 是否沿用本地旧文件, 末次异常)。
+    不在工作线程里打日志，交给调用方按确定顺序输出。
+    """
+    rel = _local_relpath(normalized)
+    dest = REPO_ROOT / rel
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    last_exc: Exception | None = None
+    for candidate in (normalized, *sorted(aliases)):
+        try:
+            body = fetch_text(candidate, retries=3)
+            if not body.strip():
+                raise ValueError('empty body')
+            atomic_write(dest, body)
+            return normalized, aliases, rel, False, None
+        except Exception as exc:
+            last_exc = exc
+    if dest.is_file() and dest.stat().st_size > 0:
+        return normalized, aliases, rel, True, last_exc
+    return normalized, aliases, None, False, last_exc
+
+
 def _download_scripts(groups: dict[str, set[str]]) -> dict[str, str]:
     """normalized url -> mirrored public url"""
     url_map: dict[str, str] = {}
@@ -120,31 +148,21 @@ def _download_scripts(groups: dict[str, set[str]]) -> dict[str, str]:
     ok = 0
     fail = 0
 
-    for normalized, aliases in sorted(groups.items()):
-        rel = _local_relpath(normalized)
-        dest = REPO_ROOT / rel
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        fetched = False
-        for candidate in (normalized, *sorted(aliases)):
-            try:
-                body = fetch_text(candidate, retries=3)
-                if not body.strip():
-                    raise ValueError('empty body')
-                atomic_write(dest, body)
-                fetched = True
-                ok += 1
-                break
-            except Exception as exc:
-                last_exc = exc
-        if not fetched:
-            if dest.is_file() and dest.stat().st_size > 0:
-                log(f'vendor_scripts: keep existing {rel} ({last_exc})')
-                ok += 1
-            else:
-                log(f'vendor_scripts: FAIL {normalized} ({last_exc})')
-                fail += 1
-                continue
+    if groups:
+        with ThreadPoolExecutor(max_workers=min(DOWNLOAD_WORKERS, len(groups))) as pool:
+            results = list(pool.map(lambda item: _mirror_one(*item), sorted(groups.items())))
+    else:
+        results = []
 
+    # pool.map 保持输入顺序，manifest 与计数因此与串行版本一致
+    for normalized, aliases, rel, kept_existing, err in results:
+        if rel is None:
+            log(f'vendor_scripts: FAIL {normalized} ({err})')
+            fail += 1
+            continue
+        if kept_existing:
+            log(f'vendor_scripts: keep existing {rel} ({err})')
+        ok += 1
         mirrored = _mirrored_url(rel)
         for alias in aliases:
             url_map[alias] = mirrored

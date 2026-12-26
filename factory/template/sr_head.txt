@@ -19,7 +19,12 @@ private-ip-answer = true
 dns-direct-system = false
 dns-direct-fallback-proxy = false
 udp-policy-not-supported-behaviour = REJECT
-# 代理连接禁用 QUIC（HTTP/3），与 sr_head_rules_proxy_udp 配合使用
+# QUIC/HTTP3 屏蔽策略（[General] 配置项，界面无开关，改本行即可）：
+#   all-proxy    仅阻断走代理连接的 QUIC（默认），直连不受干预
+#   all          直连与代理全屏蔽，等于禁掉系统一切 UDP/443
+#   always-allow 完全不屏蔽。注意 QUIC 走 UDP，URL Rewrite 取不到路径，
+#                放开后 App 可借 HTTP/3 绕过去广告重写
+# 本配置带 update-url 每日更新，直接改订阅会被覆盖：要长期自定义请另存为本地配置
 block-quic = all-proxy
 
 # 直连 → doh.pub / 阿里；走代理 → minhui DoH-over-PROXY（远端解析，本地 DNS 日志通常无记录，属正常）
