@@ -1,8 +1,8 @@
-# build time: 2026-12-26 13:57:05
-total_sec: 31.8
+# build time: 2026-12-26 14:00:14
+total_sec: 40.0
 vendor_sec: 0.5
 vendor_scripts_sec: 1.8
-parallel_sec: 3.6
+parallel_sec: 5.6
 confs: 12
 ad entries: 230689
 ad host wildcards: 406
@@ -16,9 +16,9 @@ ad httpdns ip: 41
 ad httpdns domain: 1
 ad dns audit missing: 0
 sr compliance issues: 0
-manual_reject skipped (in rule-set): 176
-cats-team rewrite: 841
-cats-team dropped dns-dup/path: 73777/9970
+manual_reject skipped (in rule-set): 177
+cats-team rewrite: 766
+cats-team dropped dns-dup/path: 73829/9965
 gfw entries: 26508
 gfw sources: 2/2
 gfw china-direct dropped: 121
