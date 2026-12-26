@@ -63,6 +63,7 @@ def _write_build_summary(stats: dict, elapsed: float) -> None:
         f'cats-team rewrite: {(stats.get("ad_cats_team") or {}).get("rewrites", 0)}',
         f'cats-team dropped dns-dup/path: {(stats.get("ad_cats_team") or {}).get("skipped_dns_dup", 0)}' f'/{(stats.get("ad_cats_team") or {}).get("skipped_path_dead", 0)}',
         f'gfw entries: {(stats.get("gfwlist") or {}).get("rules", 0)}',
+        f'gfw sources: {(stats.get("gfwlist") or {}).get("sources", 0)}/2',
         f'gfw china-direct dropped: {(stats.get("gfwlist") or {}).get("china_dropped", 0)}',
         f'vendor_scripts mapped: {vs.get("mapped", 0)}',
         f'vendor_scripts modules rewritten: {vs.get("modules_rewritten", 0)}',

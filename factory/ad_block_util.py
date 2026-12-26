@@ -268,7 +268,7 @@ def merge_rewrite_bodies(*parts: str) -> str:
 
 
 def rewrite_lines_from_list_file(path: Path) -> list[str]:
-    """读取 ad_rewrite.list：跳过文件头注释，返回规则行。"""
+    """读取 rewrite 清单文件（现为 cats_team_rewrite.list）：跳过空行与 # 注释，返回规则行。"""
     if not path.is_file():
         return []
     lines: list[str] = []

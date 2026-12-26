@@ -59,14 +59,27 @@ def fetch_text(url: str, *, retries: int = DEFAULT_RETRIES) -> str:
     raise RuntimeError(f'fetch failed {url} (last status {last_status})')
 
 
-def fetch_text_parallel(urls: Iterable[str], *, workers: int = 4) -> dict[str, str]:
+def fetch_text_parallel(
+    urls: Iterable[str], *, workers: int = 4, ignore_errors: bool = False
+) -> dict[str, str]:
+    """并行拉取多个 URL。
+
+    ignore_errors=True 时跳过失败的地址（结果缺少该 key），由调用方判断
+    能否用剩余数据降级构建；默认失败直接抛出，保持原有严格行为。
+    """
     url_list = list(urls)
     out: dict[str, str] = {}
     with ThreadPoolExecutor(max_workers=min(workers, len(url_list) or 1)) as pool:
         futures = {pool.submit(fetch_text, u): u for u in url_list}
         for fut in as_completed(futures):
             url = futures[fut]
-            out[url] = fut.result()
+            if ignore_errors:
+                try:
+                    out[url] = fut.result()
+                except Exception as exc:
+                    log(f'fetch skipped {url}: {exc}')
+            else:
+                out[url] = fut.result()
     return out
 
 

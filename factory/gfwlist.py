@@ -320,9 +320,16 @@ def build() -> dict:
     global unhandle_rules
     unhandle_rules = []
 
-    texts = fetch_text_parallel(GFW_URLS)
+    texts = fetch_text_parallel(GFW_URLS, ignore_errors=True)
+    if GFW_BLOCK_URL not in texts:
+        # 主源缺失会让 blocked_rules 变空，china-direct 剔除随之失效：不可降级
+        raise RuntimeError(f'gfw 主源拉取失败，拒绝降级构建: {GFW_BLOCK_URL}')
+    if GFW_PROXY_URL not in texts:
+        log(f'gfwlist: 补充源缺失，仅用 gfw.txt 降级构建: {GFW_PROXY_URL}')
     blocked_rules = filtrate_rules(clear_format(texts[GFW_BLOCK_URL]), [])
-    rules = filtrate_rules(clear_format(texts[GFW_BLOCK_URL] + texts[GFW_PROXY_URL]), [])
+    rules = filtrate_rules(
+        clear_format(texts[GFW_BLOCK_URL] + texts.get(GFW_PROXY_URL, '')), []
+    )
     china_domains = fetch_china_domains()
     rules, china_dropped = drop_china_direct(rules, blocked_rules, china_domains)
     rules, samsung_dropped = drop_samsung(rules)
@@ -354,7 +361,8 @@ def build() -> dict:
     log(
         f'gfwlist: {len(rules)} rules, {len(unhandle_rules)} unhandled, '
         f'china-direct dropped {china_dropped}, samsung dropped {samsung_dropped}, '
-        f'apple-country dropped {apple_dropped}, auto-direct {len(auto_direct)}'
+        f'apple-country dropped {apple_dropped}, auto-direct {len(auto_direct)}, '
+        f'sources {len(texts)}/{len(GFW_URLS)}'
     )
     return {
         'rules': len(rules),
@@ -363,6 +371,7 @@ def build() -> dict:
         'samsung_dropped': samsung_dropped,
         'apple_dropped': apple_dropped,
         'auto_direct': len(auto_direct),
+        'sources': len(texts),
     }
 
 
