@@ -102,5 +102,17 @@ jobs:
           else
             gh release create nightly --target release --title 'Nightly build' --notes-file "$notes" --latest
           fi
+          # 修剪不再发布的附件：--clobber 只覆盖同名条目，移出清单的旧附件
+          # （例如已删除的 ad.set）否则会永远留在 Release 上
+          keep=$(printf '%s\n' "${files[@]}" | xargs -n1 basename | sort -u)
+          pruned=0
+          for a in $(gh release view nightly --json assets -q '.assets[].name' 2>/dev/null || true); do
+            if printf '%s\n' "$keep" | grep -qxF "$a"; then
+              continue
+            fi
+            gh release delete-asset nightly "$a" --yes
+            pruned=$((pruned + 1))
+          done
+          echo "pruned stale assets: $pruned"
           # gh 逐个上传并等待，不会撞上并行 metadata 竞态
           gh release upload nightly "${files[@]}" --clobber
