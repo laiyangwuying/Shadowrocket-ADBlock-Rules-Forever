@@ -87,7 +87,9 @@ App 级精确规则仍以 `template/adblock_rewrite_static.txt`（人工维护�
 | `/regex/` | 正则 | 简单 `/^kw\./` → `DOMAIN-KEYWORD` |
 | `!` / `#` | 注释 | 跳过 |
 
-构建后由 `audit_ad_dns.py` 校验 dns.txt 映射，由 `audit_sr.py` 校验 Shadowrocket 合规（RULE-SET、pre-matching、MITM %APPEND% 等）。
+此外并入 [Cats-Team AdRules adblock.txt](https://github.com/Cats-Team/AdRules/blob/main/adblock.txt)（ABP 内容规则）：只取**不带 `$选项` 的纯 `||domain^`** 规则（约 7.4 万条）做 DOMAIN-SUFFIX，补 dns.txt 未及之处；带 `$选项`（`third-party`/`script`/`domain=` 等）的有作用域语义，全局化会误伤，一律不取。例外只认不带选项的 `@@||host^`（约 30 条）——带 `$domain=` 的例外只对特定站点放行，不能全局解封。注意 DOMAIN-SUFFIX 格式无法从父后缀中抠出子域：若例外主机被父域后缀盖住（如 `2o7.net` 下的 `alllaw.112.2o7.net`）则仍被拦。
+
+构建后由 `audit_ad_dns.py` 校验 dns.txt 映射（含 adblock 并入结果），由 `audit_sr.py` 校验 Shadowrocket 合规（RULE-SET、pre-matching、MITM %APPEND% 等）。
 
 -----------------------------------
 

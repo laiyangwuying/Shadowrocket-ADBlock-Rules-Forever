@@ -20,18 +20,20 @@ from ad_block_util import (
     is_dedicated_module_rewrite,
     parse_mitm_hostname_value,
 )
-from ad_filters import iter_filter_rules
+from ad_filters import (
+    CATS_TEAM_ADBLOCK_URL,
+    fetch_cats_team_adblock,
+    iter_filter_rules,
+)
 from dedicated_modules import get_dedicated_module_index
 from ad_rewrite import (
     abp_network_rule_to_rewrite,
     rewrite_pattern_key,
     static_rewrite_keys,
 )
-from build_util import FACTORY_ROOT, RESULTANT_DIR, atomic_write, fetch_text, log
+from build_util import FACTORY_ROOT, RESULTANT_DIR, atomic_write, log
 
-CATS_TEAM_RULES_URL = (
-    'https://raw.githubusercontent.com/Cats-Team/AdRules/main/adblock.txt'
-)
+CATS_TEAM_RULES_URL = CATS_TEAM_ADBLOCK_URL
 _OUTPUT = RESULTANT_DIR / 'cats_team_rewrite.list'
 
 _REWRITE_HOST_RE = re.compile(
@@ -106,7 +108,7 @@ def build() -> dict:
     static_keys = {rewrite_pattern_key(k) for k in static_rewrite_keys()}
     mitm = _mitm_hosts()
     dns_suffix, dns_exact, dns_wild = load_rule_set_coverage()
-    text = fetch_text(CATS_TEAM_RULES_URL)
+    text = fetch_cats_team_adblock()
     rewrites: Set[str] = set()
     skipped_replace = 0
     skipped_dup = 0

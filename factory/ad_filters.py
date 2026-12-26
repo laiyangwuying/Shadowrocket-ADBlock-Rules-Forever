@@ -11,8 +11,14 @@ from build_util import fetch_text
 CATS_TEAM_DNS_URL = (
     'https://raw.githubusercontent.com/Cats-Team/AdRules/refs/heads/main/dns.txt'
 )
+# Cats-Team 内容规则（ABP）：其纯主机名规则并入 DNS 级 ad.rule-set；
+# 同时 renderer 供 ad_cats_team 转 URL Rewrite 用，两处共用一份缓存避免重复下载 5MB。
+CATS_TEAM_ADBLOCK_URL = (
+    'https://raw.githubusercontent.com/Cats-Team/AdRules/main/adblock.txt'
+)
 
 _cats_team_dns_cache: str | None = None
+_cats_team_adblock_cache: str | None = None
 
 # $badfilter 的语义是「禁用另一条过滤规则」，本身不拦截任何流量；
 # 转成 REJECT 等于把上游特意放行的目标又拦掉，必须与美化类选项一起排除。
@@ -35,6 +41,15 @@ def fetch_cats_team_dns(*, force: bool = False) -> str:
         return _cats_team_dns_cache
     _cats_team_dns_cache = fetch_text(CATS_TEAM_DNS_URL) + '\n'
     return _cats_team_dns_cache
+
+
+def fetch_cats_team_adblock(*, force: bool = False) -> str:
+    """Cats-Team AdRules 内容规则列表（ABP 语法，adblock.txt）。"""
+    global _cats_team_adblock_cache
+    if _cats_team_adblock_cache is not None and not force:
+        return _cats_team_adblock_cache
+    _cats_team_adblock_cache = fetch_text(CATS_TEAM_ADBLOCK_URL) + '\n'
+    return _cats_team_adblock_cache
 
 
 def iter_filter_rules(text: str) -> Iterator[str]:

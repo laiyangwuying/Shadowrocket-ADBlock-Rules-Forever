@@ -57,6 +57,8 @@ def _write_build_summary(stats: dict, elapsed: float) -> None:
         f'ad coverage gap: {_coverage_gap(ad)}',
         f'ad httpdns ip: {ad.get("httpdns_ip", 0)}',
         f'ad httpdns domain: {ad.get("httpdns_domain", 0)}',
+        f'adblock hosts added: {ad.get("adblock_hosts", 0)} (+{ad.get("adblock_ip_hosts", 0)} ip)',
+        f'adblock exceptions applied: {ad.get("adblock_exceptions", 0)}',
         f'ad dns audit missing: {(stats.get("audit_ad_dns") or {}).get("missing_count", 0)}',
         f'sr compliance issues: {(stats.get("audit_sr") or {}).get("issue_count", 0)}',
         f'manual_reject skipped (in rule-set): {bc.get("manual_reject_skipped", 0)}',

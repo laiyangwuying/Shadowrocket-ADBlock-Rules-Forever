@@ -17,6 +17,7 @@ from typing import Set
 
 from ad_filters import (
     CATS_TEAM_DNS_URL,
+    fetch_cats_team_adblock,
     fetch_cats_team_dns,
     iter_dns_lines,
     should_skip_scoped_options,
@@ -441,12 +442,67 @@ def _process_dns_row(
     return _parse_pipe_row(row, outputs, ignore)
 
 
+_ADBLOCK_HOST_RULE_RE = re.compile(r'^(@@)?\|\|([a-zA-Z0-9._-]+)\^$')
+
+
+def _apply_adblock_hosts(outputs: DnsOutputs, ignore: set[str]) -> None:
+    """把 Cats-Team adblock.txt 的纯主机名规则并入 DNS 级输出。
+
+    dns.txt 以 dns.txt 本身为底，adblock.txt 是内容规则版（ABP）：其中不带
+    `$选项` 的 `||domain^` 可无损映射到 DOMAIN-SUFFIX，用来补 DNS 列表未及之处。
+    带 `$选项` 的规则有作用域/资源类型语义（third-party、script 等），全局化会
+    误伤，一律不取；例外只认不带选项的 `@@||host^`——带 `$domain=...` 的例外
+    只对特定站点放行，不能全局解封（实测冲突 165 条均属此类）。
+    """
+    block: set[str] = set()
+    exc: set[str] = set()
+    for raw in fetch_cats_team_adblock().splitlines():
+        m = _ADBLOCK_HOST_RULE_RE.match(raw.strip())
+        if not m:
+            continue
+        host = m.group(2).lower().strip('.')
+        if host:
+            (exc if m.group(1) else block).add(host)
+
+    added_suffix = 0
+    added_ip = 0
+    for host in sorted(block - exc):
+        if _is_ignored(host, ignore):
+            continue
+        if is_ip_host(host):
+            if host not in outputs.ip_hosts:
+                outputs.ip_hosts.add(host)
+                added_ip += 1
+            continue
+        if '.' not in host or not _DOMAIN_RE.match(host):
+            continue
+        if host in outputs.suffix_domains or suffix_rule_covers(host, outputs.suffix_domains):
+            continue
+        outputs.suffix_domains.add(host)
+        outputs.exact_hosts.discard(host)
+        added_suffix += 1
+    _bump(outputs.stats, 'adblock_hosts', added_suffix)
+    _bump(outputs.stats, 'adblock_ip_hosts', added_ip)
+
+    removed = 0
+    for host in sorted(exc):
+        if _is_ignored(host, ignore):
+            continue
+        if host in outputs.suffix_domains or host in outputs.exact_hosts:
+            removed += 1
+        outputs.suffix_domains.discard(host)
+        outputs.exact_hosts.discard(host)
+        _remove_suffix_coverage(host, outputs)
+    _bump(outputs.stats, 'adblock_exceptions', removed)
+
+
 def collect_dns_outputs(text: str, *, ignore: set[str] | None = None) -> DnsOutputs:
     ignore = ignore or _load_ignore()
     outputs = DnsOutputs()
     for row in iter_dns_lines(text):
         outputs.dns_rule_lines += 1
         outputs.idna_skipped += _process_dns_row(row, outputs, ignore)
+    _apply_adblock_hosts(outputs, ignore)
 
     # 关键词去冗余：DOMAIN-KEYWORD 是子串匹配，短词已覆盖长词的全部命中
     # （omgmta ⊂ omgmtaw），长词那条永远抢不到首条命中。放在这里做，是为了让
@@ -537,7 +593,10 @@ def build() -> dict:
         f'{st.get("exceptions", 0)} @@ exceptions, '
         f'{keyword_count} keywords, {outputs.idna_skipped} idna-skipped, '
         f'httpdns +{httpdns_stats.get("ip", 0)} IP / '
-        f'+{httpdns_stats.get("domain", 0)} domain'
+        f'+{httpdns_stats.get("domain", 0)} domain, '
+        f'adblock +{st.get("adblock_hosts", 0)} suffix '
+        f'+{st.get("adblock_ip_hosts", 0)} ip / '
+        f'-{st.get("adblock_exceptions", 0)} @@'
     )
     pipe_eligible = st.get('pipe_eligible', 0)
     coverage_gap = max(
@@ -546,7 +605,8 @@ def build() -> dict:
         - len(outputs.suffix_domains)
         - len(outputs.host_subdomain_only)
         - len(outputs.host_patterns)
-        - outputs.idna_skipped,
+        - outputs.idna_skipped
+        + st.get('adblock_hosts', 0),   # 这些不是 dns.txt 管道产出的，别把缺口算小
     )
     return {
         'domains': rule_count,
@@ -565,6 +625,9 @@ def build() -> dict:
         'exceptions': st.get('exceptions', 0),
         'httpdns_ip': httpdns_stats.get('ip', 0),
         'httpdns_domain': httpdns_stats.get('domain', 0),
+        'adblock_hosts': st.get('adblock_hosts', 0),
+        'adblock_ip_hosts': st.get('adblock_ip_hosts', 0),
+        'adblock_exceptions': st.get('adblock_exceptions', 0),
     }
 
 
