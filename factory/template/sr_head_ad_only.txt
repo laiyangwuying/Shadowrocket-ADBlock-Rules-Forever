@@ -1,2 +1,5 @@
 [Host]
+*.apple.com = server:system
+*.icloud.com = server:system
+localhost = 127.0.0.1
 {{ad_host}}

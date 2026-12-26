@@ -78,7 +78,9 @@ def extra_rule_set_lines(
             stats_key = 'domain'
         elif kind == 'DOMAIN-SUFFIX':
             host = value.lower().strip('.')
-            if dns_outputs_covers(host, suffix_domains, exact_hosts, wildcards):
+            # 不能把 exact_hosts 传进去：ad.rule-set 里只有 DOMAIN,<host>（仅精确
+            # 匹配）时并不覆盖其子域，按"已覆盖"跳过会丢掉整片子域的 HTTPDNS 拦截。
+            if dns_outputs_covers(host, suffix_domains, set(), wildcards):
                 stats['skipped'] += 1
                 continue
             out = to_rule_set_suffix(host)
