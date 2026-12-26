@@ -59,9 +59,14 @@ GFWList 不能无损转换为 SR 规则，所以这里是对 GFWList 的补充�
 
 **resultant/cats_team_rewrite.list → AdBlock.module**
 
-`ad_cats_team.py` 从 Cats-Team `adblock.txt`（国际 ABP 列表）转成 URL Rewrite，**只保留 MITM 名单能覆盖的目标**：rewrite 必须解密 HTTPS 才生效，目标域名不在 `[MITM] hostname` 里的规则永不命中。实测 8.5 万条里 99.98% 属于这类，过滤后仅剩约 24 条，`AdBlock.module` 从 4.4MB 降到 29KB。
+`ad_cats_team.py` 从 Cats-Team `adblock.txt`（国际 ABP 列表）转成 URL Rewrite，按**规则形态 + 是否与 DNS 级重复**过滤，不按 MITM 覆盖一刀切（早先「不在 MITM 名单就永不命中」的判断是错的）：
 
-真正干活的是 `template/adblock_rewrite_static.txt`（人工维护，按 App + 路径精确匹配）。可莉 `blockAds` 里当前 MITM 已覆盖的 Map Local / Body Rewrite 分别放在 `template/adblock_map_local.txt` 与 `template/adblock_body_rewrite.txt`，由 `ad_module.py` 写入 `AdBlock.module`。新增 App 支持时改这些模板，不要指望自动拉取的那部分。
+- **仅主机名**规则（`^https?://host`）不需要解密——Shadowrocket 从 SNI/CONNECT 即可取得主机名并 reject，不在 MITM 名单也照样命中；只有当该域名已被 `ad.rule-set` 的 REJECT 拦住时才属重复，丢弃。
+- **含路径**规则拿不到路径就无法命中，因此只保留主机在 `[MITM]` 名单内的。
+
+实测 8.45 万条转换结果中约 7.47 万为仅主机名（其中约 7.39 万与 `ad.rule-set` 重复）、0.98 万含路径且不在 MITM 名单（不可命中），过滤后约 840 条，`AdBlock.module` 约 95KB。
+
+App 级精确规则仍以 `template/adblock_rewrite_static.txt`（人工维护，按 App + 路径精确匹配）为主，自动部分的价值在于补上 `ad.rule-set` 未收录的广告域名——只用本模块而不加载 `ad.rule-set` 时，被判定为「重复」而丢弃的那些域名将失去拦截，此时应保留全量。可莉 `blockAds` 里当前 MITM 已覆盖的 Map Local / Body Rewrite 分别放在 `template/adblock_map_local.txt` 与 `template/adblock_body_rewrite.txt`，由 `ad_module.py` 写入 `AdBlock.module`。新增 App 支持时改这些模板，不要指望自动拉取的那部分。
 
 **MITM 必须与规则同步**：`template/adblock_mitm_hosts.txt` 里的 hostname 决定哪些域名能被解密。曾发现 52 个域名有精确规则但不在 MITM 名单（贴吧 `c.tieba.baidu.com`、爱奇艺 `iface.iqiyi.com`、腾讯视频 `vv.video.qq.com`、美团 `wmapi.meituan.com` 等），这些规则全部空转。补齐后静态模板生效数从 166 提到 217（83%）。
 

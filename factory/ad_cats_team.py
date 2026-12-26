@@ -1,9 +1,11 @@
 # -*- coding: utf-8 -*-
 """拉取 Cats-Team AdRules，生成 Shadowrocket URL Rewrite。
 
-只保留 MITM 名单能覆盖的规则：rewrite 必须解密 HTTPS 才能生效，目标域名
-不在 [MITM] hostname 里的规则永远不会命中，留着只会让模块膨胀
-（实测 8.5 万条里 99.98% 属于这类）。
+转换结果绝大多数是 `^https?://host reject` 这类**仅主机名**模式：Shadowrocket
+从 SNI/CONNECT 就能拿到主机名并直接 reject，不需要 MITM 解密（只有要匹配路径的
+规则才依赖解密）。所以过滤判据不是 MITM 覆盖，而是**与 DNS 级 ad.rule-set 是否重复**：
+域名已被 ad.rule-set 的 REJECT 拦下时 rewrite 只是第二道重复防线，丢弃以控制模块
+体积；未被覆盖的必须保留，否则该广告域名彻底无人拦。
 """
 
 from __future__ import annotations
@@ -12,6 +14,7 @@ import re
 import time
 from typing import Set
 
+from ad import dns_outputs_covers, load_rule_set_coverage
 from ad_block_util import (
     is_dedicated_module_abp_rule,
     is_dedicated_module_rewrite,
@@ -38,6 +41,28 @@ def _rewrite_host(rewrite: str) -> str | None:
     if not m:
         return None
     return m.group(1).replace('\\.', '.').rstrip('\\').lower()
+
+
+_LITERAL_PREFIX_RE = re.compile(r'^\(\[\\w-\]\+\\\.\)\*')
+_REJECT_TAIL_RE = re.compile(r'\s+-?\s*reject(-200)?$', re.I)
+
+
+def _rewrite_host_path(rewrite: str) -> tuple[str | None, bool]:
+    r"""取 host，并判定该规则是否要求匹配 URL 路径。
+
+    不能复用 _rewrite_host 的结果判路径：它的字符类含反斜杠，会把路径分隔符
+    `\/` 的那个 `\` 吞进 host，使剩余部分以 `/` 开头、看不出存在路径。
+    host 本身是正则字符类（如 `[0-9a-f]{10}\.`）时返回剥掉转义的伪主机名，
+    这类规则必然带路径，按不可生效处理。
+    """
+    pat = _REJECT_TAIL_RE.sub('', rewrite.strip())
+    i = pat.find('\\/\\/')
+    if i < 0:
+        return None, False
+    rest = _LITERAL_PREFIX_RE.sub('', pat[i + 4:])
+    j = rest.find('\\/')
+    host = (rest if j < 0 else rest[:j]).replace('\\', '').replace('*', '').lower()
+    return (host or None), (j >= 0)
 
 
 def _mitm_hosts() -> list[str]:
@@ -74,12 +99,14 @@ def build() -> dict:
     get_dedicated_module_index.cache_clear()
     static_keys = static_rewrite_keys()
     mitm = _mitm_hosts()
+    dns_suffix, dns_exact, dns_wild = load_rule_set_coverage()
     text = fetch_text(CATS_TEAM_RULES_URL)
     rewrites: Set[str] = set()
     skipped_replace = 0
     skipped_dup = 0
     skipped_other = 0
-    skipped_no_mitm = 0
+    skipped_dns_dup = 0
+    skipped_path_dead = 0
 
     for line in iter_filter_rules(text):
         raw = line.strip()
@@ -99,31 +126,43 @@ def build() -> dict:
         if rewrite in static_keys or rewrite in rewrites:
             skipped_dup += 1
             continue
-        # 目标域名不在 MITM 名单：HTTPS 无法解密，规则永不生效
-        host = _rewrite_host(rewrite)
-        if host and mitm and not _host_in_mitm(host, mitm):
-            skipped_no_mitm += 1
+        host, has_path = _rewrite_host_path(rewrite)
+        if host and has_path and not (mitm and _host_in_mitm(host, mitm)):
+            # 要匹配 URL 路径：不解密就拿不到路径，非 MITM 域名的规则永不命中
+            skipped_path_dead += 1
+            continue
+        if (
+            host
+            and not has_path
+            and mitm
+            and dns_outputs_covers(host, dns_suffix, dns_exact, dns_wild)
+        ):
+            # 仅主机名规则本来能生效，但 DNS 级 ad.rule-set 已 REJECT 同一域名
+            skipped_dns_dup += 1
             continue
         rewrites.add(rewrite)
 
     header = (
         f'# Cats-Team AdRules @ {time.strftime("%Y-%m-%d %H:%M:%S")}\n'
         f'# source: {CATS_TEAM_RULES_URL}\n'
-        f'# 仅保留 MITM 可解密的目标（其余永不生效，已丢弃 {skipped_no_mitm} 条）\n'
+        f'# 剔除 DNS 级 ad.rule-set 已覆盖 {skipped_dns_dup} 条、'
+        f'# 剔除需解密却不在 MITM 名单的路径规则 {skipped_path_dead} 条\n'
     )
     body = '\n'.join(sorted(rewrites)) + '\n'
     atomic_write(_OUTPUT, header + body)
     log(
         f'ad_cats_team: {len(rewrites)} rewrite lines '
         f'({skipped_dup} dup static, {skipped_replace} $replace, '
-        f'{skipped_other} other skipped, {skipped_no_mitm} no-mitm dropped)'
+        f'{skipped_other} other skipped, {skipped_dns_dup} dns-dup, '
+        f'{skipped_path_dead} path-undecryptable dropped)'
     )
     return {
         'rewrites': len(rewrites),
         'skipped_dup': skipped_dup,
         'skipped_replace': skipped_replace,
         'skipped_other': skipped_other,
-        'skipped_no_mitm': skipped_no_mitm,
+        'skipped_dns_dup': skipped_dns_dup,
+        'skipped_path_dead': skipped_path_dead,
     }
 
 

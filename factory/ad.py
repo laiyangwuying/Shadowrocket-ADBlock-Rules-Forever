@@ -78,13 +78,17 @@ def to_subdomain_only_host_pattern(domain: str) -> str:
 
 
 def suffix_rule_covers(host: str, suffix_domains: set[str]) -> bool:
-    """等同 Shadowrocket DOMAIN-SUFFIX 语义。"""
+    """等同 Shadowrocket DOMAIN-SUFFIX 语义。
+
+    按标签逐级上溯查集合（O(标签数)），不再整表线性扫描：
+    ad_cats_team 要对 8 万主机判定覆盖，整表扫描是百亿次比较量级。
+    """
     h = host.lower().strip('.')
-    if not h:
+    if not h or not suffix_domains:
         return False
-    for suffix in suffix_domains:
-        s = suffix.lower().strip('.')
-        if h == s or h.endswith('.' + s):
+    labels = h.split('.')
+    for i in range(len(labels)):
+        if '.'.join(labels[i:]) in suffix_domains:
             return True
     return False
 
