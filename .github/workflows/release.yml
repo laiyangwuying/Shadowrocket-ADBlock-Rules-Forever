@@ -10,7 +10,11 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: release-${{ github.workflow }}-${{ github.ref }}
+  # 组名不能带上 ${{ github.ref }}：workflow_run 触发时 ref=release，
+  # 而 workflow_dispatch 指定 build 时 ref=build，两者会落入不同并发组而同时
+  # 跑——实测两个 Release 并发 force-push，后到的被 remote rejected
+  # （cannot lock ref: is at X but expected Y）。去掉 ref 让所有发布共用一个组。
+  group: release-${{ github.workflow }}
   # 不能取消进行中的发布：Release 分叉在 force-push 与附件上传两步之间，
   # 被中途取消会留下「分支已新、附件仍旧」的不一致订阅端。排队执行更安全。
   cancel-in-progress: false
