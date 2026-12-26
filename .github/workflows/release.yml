@@ -11,7 +11,9 @@ on:
 
 concurrency:
   group: release-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  # 不能取消进行中的发布：Release 分叉在 force-push 与附件上传两步之间，
+  # 被中途取消会留下「分支已新、附件仍旧」的不一致订阅端。排队执行更安全。
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -39,26 +41,28 @@ jobs:
         run: |
           set -euo pipefail
           cd build || exit 1
+          # release 分支是「拷贝覆盖 + orphan 重建」：只 cp 不删的话，改名或
+          # 移除的旧文件会永久留在订阅端（实测残留过 olds/、ad.set、
+          # figure/免费在线二维码生成器.url）。因此整目录先删后拷。
+          rm -f ../release/sr_*.conf ../release/lazy.conf ../release/lazy_group.conf
           cp *.conf ../release/
+          rm -rf ../release/figure
           cp -r figure ../release/
           rm -rf ../release/module
           cp -r module ../release/
-          # release 分支是「拷贝覆盖 + orphan 重建」，不显式删除的遗留物会永久留在订阅端
-          rm -rf ../release/olds
-          rm -f ../release/factory/resultant/ad.set
+          rm -rf ../release/olds ../release/factory/lazy
+          rm -f ../release/factory/resultant/ad.set ../release/factory/resultant/ad.list
           mkdir -p ../release/factory/resultant
           test -f factory/resultant/ad.rule-set
           cp -f factory/resultant/ad.rule-set ../release/factory/resultant/
           test -s ../release/factory/resultant/ad.rule-set
           cp LICENSE ../release/
           cp readme.md ../release/
+          # readme.md 内含指向 factory/README.md 的相对链接，不一起带上就是死链
+          cp -f factory/README.md ../release/factory/README.md
           cp -r .github ../release/
-
-      - name: Update lazy rules
-        run: |
-          cd release || exit 1
-          rm -f lazy.conf lazy_group.conf
-          cp ../build/factory/lazy/lazy.conf ../build/factory/lazy/lazy_group.conf .
+          # 根目录 lazy.conf / lazy_group.conf 由 Build 阶段的 lazy_deploy.publish()
+          # 校验后生成，已随上面的 cp *.conf 一起发布，无需再从 factory/lazy 重拷
 
       - name: Remove commits
         run: |
@@ -76,6 +80,10 @@ jobs:
           git branch -D release
           git branch -m release
           git push -f origin release
+          # nightly 标签必须跟着走：gh release edit 不会移动 tag，标签停在旧孤儿提交
+          # 会让 Release 页面的 Source code 归档一直是几天前的规则（实测滞后 8 天）
+          git tag -f nightly
+          git push -f origin refs/tags/nightly
 
       # release 分支每次 orphan 重写 + force-push，旧 tag 会指向不在历史里的孤儿提交。
       # 但删 release 会连带删掉全部附件——一旦后续步骤失败，订阅者连旧版都拿不到。
@@ -102,17 +110,24 @@ jobs:
           else
             gh release create nightly --target release --title 'Nightly build' --notes-file "$notes" --latest
           fi
+          # gh 逐个上传并等待，不会撞上并行 metadata 竞态
+          gh release upload nightly "${files[@]}" --clobber
+
           # 修剪不再发布的附件：--clobber 只覆盖同名条目，移出清单的旧附件
-          # （例如已删除的 ad.set）否则会永远留在 Release 上
+          # （例如已删除的 ad.set）否则会永远留在 Release 上。
+          # 必须放在上传之后：先删后传的话，一旦上传失败就新旧皆无。
           keep=$(printf '%s\n' "${files[@]}" | xargs -n1 basename | sort -u)
+          if ! existing=$(gh release view nightly --json assets -q '.assets[].name'); then
+            echo 'WARN: 无法列出 nightly 现有附件，跳过修剪（旧附件可能残留）' >&2
+            exit 0
+          fi
           pruned=0
-          for a in $(gh release view nightly --json assets -q '.assets[].name' 2>/dev/null || true); do
+          while IFS= read -r a; do
+            [ -n "$a" ] || continue
             if printf '%s\n' "$keep" | grep -qxF "$a"; then
               continue
             fi
             gh release delete-asset nightly "$a" --yes
             pruned=$((pruned + 1))
-          done
+          done <<< "$existing"
           echo "pruned stale assets: $pruned"
-          # gh 逐个上传并等待，不会撞上并行 metadata 竞态
-          gh release upload nightly "${files[@]}" --clobber

@@ -294,7 +294,7 @@ http:\/\/ad\.myfriday\.cn\/d\/json\/1\.1 reject
 ^https?:\/\/res\.mall\.10010\.cn\/mall\/common\/js\/fa\.js?referer= reject-img
 ^https?:\/\/res\.kfc\.com\.cn\/CRM\/kfcad\/apphome6\/\w+\.json\? reject-dict
 ^https?:\/\/res\.kfc\.com\.cn\/CRM\/kfcad\/apphome5\/apphome reject-200
-^https?:\/\/res\.kfc\.com.\cn\/advertisement\/ reject
+^https?:\/\/res\.kfc\.com\.cn\/advertisement\/ reject
 ^https?:\/\/res\.hongyibo\.com\.cn\/os\/gs\/resapi\/activity\/mget\?_t reject-dict
 ^https?:\/\/res.kfc.com.cn\/advertisement\/ reject-200
 ^https?:\/\/res-release\.wuta-cam\.com\/json\/ads_component_cache\.json reject
@@ -687,7 +687,7 @@ http:\/\/ad\.myfriday\.cn\/d\/json\/1\.1 reject
 ^https?:\/\/icc\.one\/iFreeTime\/xid32uxaoecnfv2\/ reject
 ^https?:\/\/iapi\.bishijie\.com\/actopen\/advertising\/ reject
 ^https?:\/\/iadmusicmat\.music.126.net\/.*?jpg$ reject
-^https?:\/\/i\d\.hoopchina\.com\.cn/blogfile\//d+\//d+\/BbsImg\.(?<=(big.(png|jpg)))$ reject-img
+^https?:\/\/i\d\.hoopchina\.com\.cn\/blogfile\/\d+\/\d+\/BbsImg\.big\.(png|jpg)$ reject-img
 ^https?:\/\/i\d\.hdslb\.com\/bfs\/manga-static\/\w+\.(?:jpg|png)@1200w_1500h_1e_1c reject-200
 ^https?:\/\/i\d\.hdslb\.com\/bfs\/fawkes reject-dict
 ^https?:\/\/i\.zhaojinapp\.com\/APPAD reject-200
@@ -817,7 +817,7 @@ http:\/\/ad\.myfriday\.cn\/d\/json\/1\.1 reject
 ^https?:\/\/erebor\.douban\.com\/count\/\?ad= reject
 ^https?:\/\/entry\.ubixioe\.com\/mob\/sdk\/v\d\/endpoint reject-200
 ^https?:\/\/entree-ws\.igetget\.com\/oms\/front\/start\/push reject-200
-^https?:\/\/enjoy\.cdn-static\.abchina\.com\/yx-engine-web\/file\/download\/(?!7dc2|fe96|cea3|06a8|1b11|d57b|6918|61db|2d58|aa23|) reject-200
+^https?:\/\/enjoy\.cdn-static\.abchina\.com\/yx-engine-web\/file\/download\/(?!7dc2|fe96|cea3|06a8|1b11|d57b|6918|61db|2d58|aa23) reject-200
 ^https?:\/\/emdcadvise\.eastmoney\.com\/infoAdviseService\/ reject-200
 ^https?:\/\/emdcadvertise\.eastmoney\.com\/infoService\/v\d reject-200
 ^https?:\/\/emdcadvertise\.eastmoney\.com\/infoService\/v\d reject
@@ -1447,7 +1447,6 @@ http:\/\/ad\.myfriday\.cn\/d\/json\/1\.1 reject
 ^https?:\/\/[a-z]+\.xiaohongshu\.com\/api\/sns\/v\d+\/search\/notes\/recommend_info\? reject-200
 ^https?:\/\/[a-z]+\.xiaohongshu\.com\/api\/sns\/v\d+\/guide\/home_guide reject-200
 ^https?:\/\/[a-z]+\.xiaohongshu\.com\/api\/sns\/v\d+\/(tag\/)?ads reject-200
-^https?:\/\/[a-z]+\.xiaohongshu\.com\/api\/httpdns reject-200
 ^https?:\/\/[a-z]+\.xiaohongshu\.com\/api\/gslb reject-200
 ^https?:\/\/[a-z]+\.eastmoney\.com\/infoService\/ reject-200
 ^https?:\/\/[a-z]*\.rsscc\.com\/[a-z]*\/adver reject
@@ -2342,7 +2341,7 @@ kuwo3=type=http-response,pattern=^https?:\/\/musicpay\.kuwo\.cn\/music\.pay,requ
 
 cnftp4=type=http-response,pattern=^https?:\/\/mobileso\.bz\.mgtv\.com\/mobile\/recommend\/v2\?,requires-body=1,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.c7bc482830.js
 
-abchina=type=http-response,pattern=^https?:\/\/mobilepaas\.abchina\.com\.cn:441\/mgw\.htm url script-response-header https://raw.githubusercontent.com/ddgksf2013/Scripts/master/abchina.js
+abchina=type=http-response,pattern=^https?:\/\/mobilepaas\.abchina\.com\.cn:441\/mgw\.htm,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/ddgksf2013/Scripts/master/abchina.e10ece50a0.js
 
 cnftp5=type=http-response,pattern=^https?:\/\/mobile\.api\.mgtv\.com\/v10\/video\/info\?,requires-body=1,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.c7bc482830.js
 
@@ -2616,7 +2615,7 @@ jingxiAd=type=http-response,pattern=^https?:\/\/api\.m\.jd\.com\/api\?functionId
 
 startup=type=http-response,pattern=^https?:\/\/api\.m\.jd\.com\/api\?functionId=delivery_show,requires-body=1,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/ddgksf2013/Scripts/master/startup.4faad70714.js
 
-pinganads=type=http-response,pattern=^https?:\/\/api\.jk\.cn\/m\.api url script-response-header https://raw.githubusercontent.com/ddgksf2013/Scripts/master/pinganads.js
+pinganads=type=http-response,pattern=^https?:\/\/api\.jk\.cn\/m\.api,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/ddgksf2013/Scripts/master/pinganads.fcdfe1b64b.js
 
 keepStyle=type=http-response,pattern=^https?:\/\/api\.gotokeep\.com\/twins\/v4\/feed\/course,requires-body=1,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/ddgksf2013/Scripts/master/keepStyle.63bd259772.js
 
@@ -2744,7 +2743,7 @@ xjsp=type=http-response,pattern=^https?:\/\/.+?\.(pipi|fuli|xiang(jiao|xiang))ap
 
 smzdm_json10=type=http-response,pattern=^https?:\/\/.*zdmimg\.com\/cpm\/api\/v\d\/advert_distribution\/get_all_advertise,requires-body=1,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/ddgksf2013/Scripts/master/smzdm_json.6a3d739afe.js
 
-hanglvzongheng=type=http-response,pattern=^https?:\/\/.*umetrip\.com\.cn\/gateway\/api\/umetrip\/native$ url script-response-header https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/hanglvzongheng.js
+hanglvzongheng=type=http-response,pattern=^https?:\/\/.*umetrip\.com\.cn\/gateway\/api\/umetrip\/native$,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/ddgksf2013/Scripts/master/hanglvzongheng.f8296f19d1.js
 
 fly2=type=http-response,pattern=^https?:\/\/.*flyert.*\/source\/plugin\/mobile\/mobile\.php\?module=threadpost&.+?&page=1,requires-body=1,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/ddgksf2013/Scripts/master/fly.cbda41a8da.js
 
@@ -2828,7 +2827,7 @@ cmschina=type=http-response,pattern=^https:\/\/marketing\.cmschina\.com\/mkt\/ap
 
 qidian3=type=http-response,pattern=^https:\/\/magev6\.if\.qidian\.com\/argus\/api\/(v4\/client\/getsplashscreen|v2\/(deeplink\/geturl|dailyrecommend\/getdailyrecommend)|v1\/(client\/getconf$|bookshelf\/getHoverAdv|adv\/getadvlistbatch\?positions=iOS_tab)),requires-body=1,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/app2smile/rules/master/js/qidian.7769c38b48.js
 
-airchina=type=http-response,pattern=^https:\/\/m\.airchina\.com\.cn\/airchina\/gateway\/v\d(\.\d)*\/api\/services url script-response-header https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/airchina.js
+airchina=type=http-response,pattern=^https:\/\/m\.airchina\.com\.cn\/airchina\/gateway\/v\d(\.\d)*\/api\/services,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/airchina.134907a73c.js
 
 zhihu2=type=http-response,pattern=^https:\/\/m-cloud\.zhihu\.com\/api\/cloud\/config\/all\?,requires-body=1,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/zhihu/zhihu.b057d54dfd.js
 
@@ -2906,7 +2905,7 @@ goofish4=type=http-response,pattern=^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.t
 
 goofish5=type=http-response,pattern=^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.idle\.user\.page\.my\.adapter\/,requires-body=1,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/klraw.pages.dev/kelv1n1n/script/refs/heads/main/js/goofish.fcf1bb5e39.js
 
-spotify-qx-header=type=http-response,pattern=^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/user-customization-service\/v1\/customize$ url script-request-header https://raw.githubusercontent.com/app2smile/rules/master/js/spotify-qx-header.js
+spotify-qx-header=type=http-request,pattern=^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/user-customization-service\/v1\/customize$,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/raw.githubusercontent.com/app2smile/rules/master/js/spotify-qx-header.3cee009937.js
 
 zheye.min14=type=http-response,pattern=^https:\/\/(page-info|api)\.zhihu\.com\/answers\/v2\/\d+,requires-body=1,script-path=https://raw.githubusercontent.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever/refs/heads/build/scripts/gist.githubusercontent.com/blackmatrix7/f5f780d0f56b319b6ad9848fd080bb18/raw/zheye.min.b5468fab9c.js
 

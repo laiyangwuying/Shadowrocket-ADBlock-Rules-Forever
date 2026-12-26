@@ -38,10 +38,15 @@ def exclude_hostname_tokens(path: Path | None = None) -> list[str]:
 
 def prepend_mitm_excludes(hosts: list[str], path: Path | None = None) -> list[str]:
     excludes = exclude_hostname_tokens(path)
-    seen = {h.strip().lower() for h in hosts if h.strip()}
-    out = [tok for tok in excludes if tok.lower() not in seen]
+    negatives: list[str] = []
+    positives: list[str] = []
     for host in hosts:
         h = host.strip()
-        if h:
-            out.append(h)
-    return out
+        if not h:
+            continue
+        (negatives if h.startswith('-') else positives).append(h)
+    # 排除项必须排在 hostname 最前面（Shadowrocket 2.2.76 起），原先只把
+    # "列表里还没有"的排除项插到前面，已经写在中间的排除项会留在原位而失效。
+    have = {h.lower() for h in negatives}
+    out = [tok for tok in excludes if tok.lower() not in have]
+    return out + negatives + positives

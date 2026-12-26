@@ -53,11 +53,21 @@ def _normalize_rewrite_for_match(line: str) -> str:
     return line.replace(r'\.', '.').replace(r'\/', '/').lower()
 
 
+_REJECT_ACTION_RE = re.compile(r'\s+-?\s*reject(-[\w.]+)?$', re.I)
+
+
 def _rewrite_pattern_only(line: str) -> str:
+    """剥掉行尾动作词，只留 URL 模式。
+
+    SR 动作有 reject / reject-200 / reject-0 / reject-dict / reject-img，写法
+    既可能是 `x reject` 也可能是 `x - reject`。原先按固定元组逐个 endswith，
+    ' reject' 先命中会把 ` - reject` 剥成尾部残留 ' -'，reject-dict / reject-img
+    干脆不剥，导致 pattern 索引两边对不上、专用模块去重形同虚设。
+    """
     pat = line.strip()
-    for suffix in (' reject', ' reject-200', ' - reject', ' - reject-200'):
-        if pat.lower().endswith(suffix):
-            return pat[: -len(suffix)].strip()
+    stripped = _REJECT_ACTION_RE.sub('', pat)
+    if stripped != pat:
+        return stripped.strip()
     if ' $' in pat:
         return pat.split(' $', 1)[0].strip()
     if ' _ ' in pat:
@@ -312,8 +322,13 @@ def _ingest_host_token(
     raw = token.strip()
     if not raw:
         return
+    # '-' 开头是 MITM 排除项（银行/支付域名不解密），不是"本模块负责拦截"的域名。
+    # 原先 lstrip('-') 后按正域名入库，使排除项变成受保护域名，AdBlock 里这些
+    # 域名的广告规则会被误判为"专用模块已覆盖"而删除。
+    if raw.startswith('-'):
+        return
     host_tokens.append(raw)
-    t = raw.lower().lstrip('-')
+    t = raw.lower()
     if ':' in t and t.count(':') == 1:
         t = t.split(':', 1)[0]
 

@@ -14,13 +14,15 @@ CATS_TEAM_DNS_URL = (
 
 _cats_team_dns_cache: str | None = None
 
+# $badfilter 的语义是「禁用另一条过滤规则」，本身不拦截任何流量；
+# 转成 REJECT 等于把上游特意放行的目标又拦掉，必须与美化类选项一起排除。
 _SKIP_OPTION_RE = re.compile(
-    r'elemhide|generichide|specifichide|append|removeparam|redirect',
+    r'elemhide|generichide|specifichide|append|removeparam|redirect|badfilter',
     re.I,
 )
 # 带作用域限制的选项无法忠实转为 Shadowrocket 全局规则
 _SKIP_SCOPED_OPTS_RE = re.compile(
-    r'domain=|third-party|first-party|popup|subdocument|xmlhttprequest|'
+    r'domain=|denyallow|third-party|first-party|popup|subdocument|xmlhttprequest|'
     r'websocket|image|script|stylesheet|font|media|object|match-case|~',
     re.I,
 )

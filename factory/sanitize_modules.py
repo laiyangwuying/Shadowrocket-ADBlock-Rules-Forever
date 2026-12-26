@@ -50,7 +50,9 @@ DROP_RULE_VALUES = frozenset(
 # [URL Rewrite] 行包含任一子串则删除（对转义与否都匹配）
 DROP_REWRITE_NEEDLES = (
     'httpdns.bilivideo.com',
-    'mediacloud.xiaohongshu.com/api/httpdns',
+    # 上游实际写成通配形式 `[a-z]+\.xiaohongshu\.com\/api\/httpdns`，
+    # 只列 mediacloud 字面量匹配不到，清洗形同虚设（小红书 HTTPDNS 仍被拦）。
+    '.xiaohongshu.com/api/httpdns',
     'mobile.12306.cn',
 )
 
@@ -81,7 +83,7 @@ DROP_MITM_HOSTS = frozenset(
     }
 )
 
-_IP_CIDR6_RE = re.compile(r'^IP-CIDR6\s*,', re.I)
+_IP_CIDR6_RE = re.compile(r'^(\s*)IP-CIDR6\s*,', re.I)
 _REWRITE_SECTIONS = frozenset(
     {'url rewrite', 'map local', 'body rewrite', 'header rewrite', 'script'}
 )
@@ -117,7 +119,9 @@ def sanitize_module_text(text: str) -> tuple[str, dict[str, int]]:
                 stats['rules'] += 1
                 continue
             if _IP_CIDR6_RE.match(s):
-                out.append(_IP_CIDR6_RE.sub('IP-CIDR,', raw, count=1))
+                # 判断用去空白的 s，替换却打在原始 raw 上：带缩进的行匹配不到
+                # ^IP-CIDR6，结果只计数不改写，产出的仍是非法类型。
+                out.append(_IP_CIDR6_RE.sub(r'\g<1>IP-CIDR,', raw, count=1))
                 stats['rules'] += 1
                 continue
             out.append(raw)
@@ -151,7 +155,14 @@ def sanitize_module_text(text: str) -> tuple[str, dict[str, int]]:
                         continue
                     keep.append(host)
                 keep = prepend_mitm_excludes(keep)
-                out.append(prefix + ', '.join(keep))
+                if keep:
+                    # 原写法里 prefix 组是否含尾随空格取决于源文件
+                    # （`hostname = %APPEND%` 后面没空格时组 1 不含空格），
+                    # 直接拼接会得到 `%APPEND%-icbc.com.cn` 这种非法值。
+                    sep = '' if prefix[-1:].isspace() else ' '
+                    out.append(prefix + sep + ', '.join(keep))
+                else:
+                    out.append(prefix.rstrip())
                 continue
             out.append(raw)
             continue

@@ -10,14 +10,11 @@
 {{ad}}
 {{manual_reject}}
 
+{{manual_direct}}
+{{manual_proxy}}
 {{top500_direct}}
-
 DOMAIN-SUFFIX,cn,DIRECT
 GEOIP,CN,DIRECT
-
-{{manual_direct}}
-
-{{manual_proxy}}
 
 RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/AppleNews/AppleNews.list,PROXY
 

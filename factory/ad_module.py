@@ -37,13 +37,16 @@ def _read_optional(path: Path) -> str:
 
 
 def _rule_host(line: str) -> str | None:
+    # _rewrite_host 只认转义写法 `\/\/`。原先先把 `\/` 还原成 `/` 再传进去，
+    # 那次调用恒返回 None；这里还原后重新转义，使带 `//` 未转义写法也能解析出主机，
+    # 否则这类行拿不到 host、不会被 MITM 覆盖检查过滤。
     flat = (
         line.replace(r'\d', '0')
         .replace(r'\w', 'x')
         .replace(r'\.', '.')
         .replace(r'\/', '/')
     )
-    return _rewrite_host(flat) or _rewrite_host(line)
+    return _rewrite_host(flat.replace('/', '\\/')) or _rewrite_host(line)
 
 
 def _filter_mitm_template(text: str, mitm_hosts: list[str]) -> str:

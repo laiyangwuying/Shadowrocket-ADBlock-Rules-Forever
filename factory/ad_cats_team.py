@@ -22,7 +22,11 @@ from ad_block_util import (
 )
 from ad_filters import iter_filter_rules
 from dedicated_modules import get_dedicated_module_index
-from ad_rewrite import abp_network_rule_to_rewrite, static_rewrite_keys
+from ad_rewrite import (
+    abp_network_rule_to_rewrite,
+    rewrite_pattern_key,
+    static_rewrite_keys,
+)
 from build_util import FACTORY_ROOT, RESULTANT_DIR, atomic_write, fetch_text, log
 
 CATS_TEAM_RULES_URL = (
@@ -97,7 +101,9 @@ def _cats_line_to_rewrite(line: str) -> str | None:
 
 def build() -> dict:
     get_dedicated_module_index.cache_clear()
-    static_keys = static_rewrite_keys()
+    # 静态模板写 `x - reject` / `x - reject-dict`，生成规则是 `x reject`，
+    # 原样比对恒不相等（实测交集 0），去重分支形同虚设。两侧先归一化。
+    static_keys = {rewrite_pattern_key(k) for k in static_rewrite_keys()}
     mitm = _mitm_hosts()
     dns_suffix, dns_exact, dns_wild = load_rule_set_coverage()
     text = fetch_text(CATS_TEAM_RULES_URL)
@@ -123,7 +129,7 @@ def build() -> dict:
         if is_dedicated_module_rewrite(rewrite):
             skipped_other += 1
             continue
-        if rewrite in static_keys or rewrite in rewrites:
+        if rewrite_pattern_key(rewrite) in static_keys or rewrite in rewrites:
             skipped_dup += 1
             continue
         host, has_path = _rewrite_host_path(rewrite)

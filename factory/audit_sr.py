@@ -6,8 +6,9 @@ from __future__ import annotations
 from pathlib import Path
 
 from ad import dns_outputs_covers, load_rule_set_coverage
+from build_confs import CONFS_NAMES
 from build_util import FACTORY_ROOT, RESULTANT_DIR, log
-from publish_urls import AD_RULE_SET_URL
+from publish_urls import AD_RULE_SET_URL, RELEASE_RAW_BASE
 from sr_policy import REJECT_EXTS
 
 REPO_ROOT = FACTORY_ROOT.parent
@@ -47,8 +48,23 @@ def _issues_from_conf(path: Path) -> list[str]:
         issues.append(f'{path.name}: 缺少 [General] 段（update-url / 全局开关均失效）')
     elif 'always-reject-url-rewrite = true' not in text:
         issues.append(f'{path.name}: 缺少 always-reject-url-rewrite（模块 REJECT 需配置模式外生效）')
-    if '[General]' in sections and 'update-url' not in text:
-        issues.append(f'{path.name}: 缺少 update-url（客户端无法自动更新）')
+    if '[General]' in sections:
+        # 不能对整份文本做子串匹配：sr_head.txt 的说明注释里本来就写着
+        # update-url，删掉真正的配置行也照样"通过"，等于没检查。
+        # 同时必须校验取值——指向别的 conf 时小火箭会整段换配置，MITM/重写全丢。
+        wanted = f'{RELEASE_RAW_BASE}{path.stem}.conf'
+        lines = [
+            l.strip()
+            for l in text.splitlines()
+            if l.strip().lower().startswith('update-url')
+        ]
+        if not lines:
+            issues.append(f'{path.name}: 缺少 update-url 配置行（客户端无法自动更新）')
+        elif lines[0].split('=', 1)[-1].strip() != wanted:
+            issues.append(
+                f'{path.name}: update-url 与自身文件名不符，SR 会自动更新成别的配置'
+                f'（MITM/重写整段丢失）: {lines[0][:110]}'
+            )
     return issues
 
 
@@ -71,7 +87,9 @@ def _issues_from_rule_set(path: Path) -> list[str]:
                 bad += 1
                 if bad <= 3:
                     issues.append(f'ad.rule-set: 非 RULE-SET 行格式: {line[:80]}')
-            continue
+                continue
+            # IP-CIDR 行以前直接 continue，跳过了下面 REJECT / pre-matching
+            # 校验；httpdns 追加的正是这类行，写错也不会报。
         if ',REJECT' not in line:
             issues.append(f'ad.rule-set: 非 REJECT 策略: {line[:80]}')
         elif REJECT_EXTS not in line:
@@ -89,11 +107,12 @@ def _issues_from_modules() -> list[str]:
     issues: list[str] = []
     for path in sorted(MODULE_DIR.glob('*.module')) + sorted(MODULE_DIR.glob('*.sgmodule')) + sorted(MODULE_DIR.glob('*.srmodule')):
         text = path.read_text(encoding='utf-8', errors='replace')
-        if '[MITM]' not in text:
-            continue
-        mitm = text.split('[MITM]', 1)[1].split('[', 1)[0]
-        if 'hostname' in mitm.lower() and '%APPEND%' not in mitm.upper():
-            issues.append(f'{path.name}: [MITM] hostname 未使用 %APPEND%，可能覆盖其他模块')
+        # 不能因为模块没有 [MITM] 段就整体 continue：下面的 IP-CIDR6、
+        # 原子组检查与该段无关，早先因此漏掉了无 MITM 模块的非法规则。
+        if '[MITM]' in text:
+            mitm = text.split('[MITM]', 1)[1].split('[', 1)[0]
+            if 'hostname' in mitm.lower() and '%APPEND%' not in mitm.upper():
+                issues.append(f'{path.name}: [MITM] hostname 未使用 %APPEND%，可能覆盖其他模块')
         for raw in text.splitlines():
             if raw.strip().upper().startswith('IP-CIDR6'):
                 issues.append(f'{path.name}: 不支持 IP-CIDR6，应改为 IP-CIDR: {raw.strip()[:80]}')
@@ -260,6 +279,11 @@ def _issues_from_head_template() -> list[str]:
 
 def audit(*, max_log: int = 15) -> dict:
     issues: list[str] = []
+    # 少生成一份 conf 时，release.yml 的 `*.conf` glob 只会拷到现存文件，
+    # 既不会报错，订阅端还会继续留着上一版同名文件——必须显式核对数量。
+    absent = [name for name in CONFS_NAMES if not (REPO_ROOT / f'{name}.conf').is_file()]
+    if absent:
+        issues.append(f'缺少 conf 文件: {", ".join(absent)}')
     issues.extend(_issues_from_head_template())
     issues.extend(_issues_from_rule_set(RESULTANT_DIR / 'ad.rule-set'))
     for name in AD_CONF_NAMES:

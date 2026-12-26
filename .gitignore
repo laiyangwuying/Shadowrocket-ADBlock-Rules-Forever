@@ -4,6 +4,8 @@
 test.py
 __pycache__/
 *.tmp
+# fetch_vendor_modules 下载中断残留（module/.dl-*.part）
+*.part
 factory/resultant/idna_corrections.log
 factory/vendor/*
 !factory/vendor/.gitkeep

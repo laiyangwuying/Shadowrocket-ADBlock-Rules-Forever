@@ -24,12 +24,24 @@ _ACTION = 'reject'
 _ABP_REGEX_FLAGS_RE = re.compile(r'^[a-z]*$')
 
 
+# ABP 的 `^` 是「分隔符」：匹配 URL 结尾，或任何不属于
+# [A-Za-z0-9._%-] 的字符（如 / ? : & = #）。当成字面 \^ 转义会生成
+# `alicdn\.com\^...` 这种永不命中的死规则（正常 URL 里没有 ^）。
+_ABP_SEPARATOR_RE = r'($|[^A-Za-z0-9._%-])'
+
+
 def _wildcard_escape(pattern: str) -> str:
     out: list[str] = []
     for ch in pattern:
         if ch == '*':
             out.append(r'[\w-]+')
-        elif ch in r'.[](){}+?^$|\\':
+        elif ch == '^':
+            out.append(_ABP_SEPARATOR_RE)
+        elif ch == '|':
+            # ABP 的 | 是锚点（首尾表示行锚，中间极少出现），不是字面竖线；
+            # 转成 \| 同样只能匹配到含 '|' 的畸形 URL。这里按「主机/路径边界」处理。
+            out.append(r'(?=$|[:/?#])')
+        elif ch in r'.[](){}+?$\\':
             out.append('\\' + ch)
         else:
             out.append(ch)
@@ -54,6 +66,18 @@ def _parse_abp_regex(pattern: str) -> tuple[str, str] | None:
     if not inner or len(inner) < 3:
         return None
     return inner, flags
+
+
+_REJECT_TAIL_RE = re.compile(r'\s+-?\s*reject(-[\w.]+)?$', re.I)
+
+
+def rewrite_pattern_key(line: str) -> str:
+    """去重用的规则键：去掉行尾动作词并统一大小写。
+
+    模板写 `x - reject` / `x - reject-dict`，生成的是 `x reject`，直接
+    字符串比对永远不等，去重分支等于不存在。
+    """
+    return _REJECT_TAIL_RE.sub('', line.strip()).strip().lower()
 
 
 def _rewrite_prefix() -> str:

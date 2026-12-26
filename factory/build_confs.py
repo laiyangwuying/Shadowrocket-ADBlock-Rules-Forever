@@ -107,17 +107,6 @@ def _ad_host_string() -> str:
     return '# Cats-Team dns.txt → Host 级拦截（等效 DNS 过滤）\n' + ''.join(lines)
 
 
-def _count_ad_host_lines() -> int:
-    path = RESULTANT_DIR / 'ad_host_wildcard.set'
-    if not path.is_file():
-        return 0
-    return sum(
-        1
-        for raw in path.read_text(encoding='utf-8').splitlines()
-        if raw.strip() and not raw.strip().startswith('#')
-    )
-
-
 def _ad_rules_string() -> str:
     lines = [
         '# Cats-Team AdRules dns.txt → RULE-SET(DOMAIN-SUFFIX) + 正则关键词\n',
@@ -228,22 +217,6 @@ def _merged_gfw_rules_string(kind: str) -> str:
     return ''.join(ret)
 
 
-def _adblock_rewrite_static() -> str:
-    from ad_block_util import normalize_rewrite_body, strip_dedicated_module_rewrite_body
-
-    return strip_dedicated_module_rewrite_body(
-        normalize_rewrite_body(_tpl('adblock_rewrite_static.txt'))
-    )
-
-
-def _adblock_mitm_hosts() -> str:
-    from ad_block_util import filter_dedicated_module_mitm_hosts, parse_mitm_hostname_value
-
-    return filter_dedicated_module_mitm_hosts(
-        parse_mitm_hostname_value(_tpl('adblock_mitm_hosts.txt'))
-    )
-
-
 def _manual_reject_rules_string() -> tuple[str, int]:
     suffix_domains, exact_hosts, wildcards = load_rule_set_coverage()
     lines_out: list[str] = []
@@ -256,13 +229,21 @@ def _manual_reject_rules_string() -> tuple[str, int]:
             lines_out.append(line + '\n')
             continue
         content = line
-        if content.startswith('FULL:'):
+        is_full = content.startswith('FULL:')
+        if is_full:
             content = content[5:].strip()
         if content and not is_ip_host(content) and ('.' in content or not content.isascii()):
             normalized = normalize_hostname(content, source='manual_reject')
-            if normalized is not None and dns_outputs_covers(
-                normalized, suffix_domains, exact_hosts, wildcards
-            ):
+            # 判定覆盖要用与将要生成的规则同等的强度：非 FULL 条目会生成
+            # DOMAIN-SUFFIX，而 ad.rule-set 里只有 DOMAIN,<host>（仅精确匹配）
+            # 时并不覆盖其子域，若按"已覆盖"跳过就会丢掉整片子域拦截。
+            covered = dns_outputs_covers(
+                normalized,
+                suffix_domains,
+                exact_hosts if is_full else set(),
+                wildcards,
+            )
+            if normalized is not None and covered:
                 skipped += 1
                 continue
         rule = _rule_line_from_plain_entry(line, 'Reject')
@@ -300,8 +281,6 @@ def build() -> dict:
         'manual_proxy': _rules_string_from_file(FACTORY_ROOT / 'manual_proxy.txt', 'Proxy'),
         'manual_reject': manual_reject,
         'gfwlist': _merged_gfw_rules_string('Proxy'),
-        'adblock_rewrite_static': _adblock_rewrite_static(),
-        'adblock_mitm_hosts': _adblock_mitm_hosts(),
     }
 
     written: list[str] = []

@@ -56,19 +56,33 @@ def normalize_script_url(url: str) -> str:
     return url
 
 
+_UNSAFE_SEGMENT_RE = re.compile(r'[^A-Za-z0-9._-]')
+
+
 def _local_relpath(url: str) -> str:
+    """镜像落盘路径，强制限制在 scripts/ 之下。
+
+    script-path 取自第三方模块正文：unquote 之后 `..` 与 `%2F` 会拼出穿越路径，
+    原先实测能写到仓库根（`sr_adb.<hash>.conf`）乃至仓库之外；而 main.yml 的
+    `git add -A` 会把它连同 release.yml 一起发布到订阅端，等于对外暴露任意路径
+    写入。这里丢弃空段/`.`/`..`，并过滤每段非法字符。
+    """
     parsed = urlparse(url)
-    path = unquote(parsed.path).lstrip('/')
-    if not path:
-        path = 'index'
+    host = _UNSAFE_SEGMENT_RE.sub('_', parsed.netloc) or 'host'
+    parts = [
+        _UNSAFE_SEGMENT_RE.sub('_', seg)
+        for seg in unquote(parsed.path).split('/')
+        if seg not in ('', '.', '..')
+    ]
+    if not parts:
+        parts = ['index']
     digest = hashlib.sha1(url.encode('utf-8')).hexdigest()[:10]
-    suffix = Path(path).suffix or '.js'
-    stem = Path(path).stem
-    parent = str(Path(path).parent).replace('\\', '/')
-    if parent in ('.', ''):
-        rel = f'{parsed.netloc}/{stem}.{digest}{suffix}'
-    else:
-        rel = f'{parsed.netloc}/{parent}/{stem}.{digest}{suffix}'
+    name = parts[-1]
+    suffix = Path(name).suffix or '.js'
+    stem = Path(name).stem or 'index'
+    parent = '/'.join(parts[:-1])
+    leaf = f'{stem}.{digest}{suffix}'
+    rel = f'{host}/{parent}/{leaf}' if parent else f'{host}/{leaf}'
     return f'scripts/{rel}'
 
 
@@ -123,13 +137,25 @@ def _mirror_one(normalized: str, aliases: set[str]) -> tuple[str, set[str], str 
     """
     rel = _local_relpath(normalized)
     dest = REPO_ROOT / rel
+    if not dest.resolve().is_relative_to(SCRIPTS_ROOT.resolve()):
+        # _local_relpath 已过滤，这里只是兜底：绝不写 scripts/ 以外
+        return normalized, aliases, None, False, RuntimeError(f'路径越出 scripts/: {rel}')
     dest.parent.mkdir(parents=True, exist_ok=True)
     last_exc: Exception | None = None
-    for candidate in (normalized, *sorted(aliases)):
+    # 别名里可能留着 github.com/.../blob/... 这种网页地址：raw 失败时再去请求它，
+    # 拿到的会是 200 的 HTML 页面，于是把网页当成 .js 发布出去。
+    # 只回退到「规范化后不同」的别名（真正的备用源），并拒绝 HTML 正文。
+    candidates = [normalized] + [
+        alias for alias in sorted(aliases) if normalize_script_url(alias) != normalized
+    ]
+    for candidate in candidates:
         try:
             body = fetch_text(candidate, retries=3)
             if not body.strip():
                 raise ValueError('empty body')
+            head = body.lstrip()[:200].lower()
+            if head.startswith('<!doctype html') or head.startswith('<html'):
+                raise ValueError('html response, not a script body')
             atomic_write(dest, body)
             return normalized, aliases, rel, False, None
         except Exception as exc:

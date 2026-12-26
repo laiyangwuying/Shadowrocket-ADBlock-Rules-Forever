@@ -48,6 +48,14 @@ def audit(*, max_log: int = 20) -> dict:
         if pat not in host_wildcards:
             missing.append(('||wildcard^', pat))
 
+    # ad_keyword.list 此前完全不在审计范围内：build_confs 用它生成
+    # DOMAIN-KEYWORD,*,REJECT 内联规则，缺条目或多余条目都无人发现。
+    actual_kw = _read_rule_set_lines(RESULTANT_DIR / 'ad_keyword.list')
+    for kw in sorted(expected.keywords - actual_kw):
+        missing.append(('expected in ad_keyword.list', kw))
+    for kw in sorted(actual_kw - expected.keywords):
+        missing.append(('unexpected in ad_keyword.list', kw))
+
     counts = {
         'suffix_hosts': expected.stats.get('suffix_hosts', 0),
         'exact_hosts': expected.stats.get('exact_hosts', 0),

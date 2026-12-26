@@ -348,7 +348,10 @@ def build() -> dict:
 
     # 幅度闸门：产出骤降说明源缺失或上游格式变了，宁可让 nightly 失败保留上一版名单，
     # 也不能推送被掏空的 gfw.list（订阅者会成片的站点直连失败）。
-    prev_count = len(read_entries(RESULTANT_DIR / 'gfw.list'))
+    prev_path = RESULTANT_DIR / 'gfw.list'
+    # 首次构建或该文件被删时没有历史基准：此时不能无条件读取（read_entries 会
+    # 抛 FileNotFoundError 直接崩掉构建），无基准即跳过闸门。
+    prev_count = len(read_entries(prev_path)) if prev_path.is_file() else 0
     if prev_count and len(rules) < prev_count * _GFW_SHRINK_FLOOR:
         raise RuntimeError(
             f'gfw 规则数 {len(rules)} 较上次 {prev_count} 骤降逾 '

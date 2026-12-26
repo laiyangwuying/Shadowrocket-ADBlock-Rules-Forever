@@ -11,6 +11,7 @@ from __future__ import annotations
 import re
 import time
 from dataclasses import dataclass, field
+from fnmatch import fnmatch
 from pathlib import Path
 from typing import Set
 
@@ -147,17 +148,47 @@ def dns_outputs_covers(
     return host_wildcard_covers(h, wildcards)
 
 
+_WILDCARD_RX_CACHE: dict[str, re.Pattern] = {}
+
+
+def _wildcard_regex(pat: str) -> re.Pattern:
+    """把 DOMAIN-WILDCARD 模式编成正则。
+
+    `*` 只在单个标签内匹配（`[^.]*`），不跨点：这样对 ad.rule-set 里
+    `163487*.qmgmw.com`、`*-ad-sign.byteimg.com`、`*ads*` 这类中间通配符
+    给出的覆盖判定偏保守——宁可少认覆盖（多留一条 rewrite），
+    也不要因为高估覆盖而丢掉实际生效的拦截规则。
+    """
+    rx = _WILDCARD_RX_CACHE.get(pat)
+    if rx is None:
+        body = ''.join(
+            '[^.]*' if ch == '*' else '[^.]' if ch == '?' else re.escape(ch)
+            for ch in pat
+        )
+        rx = re.compile('^' + body + '$')
+        _WILDCARD_RX_CACHE[pat] = rx
+    return rx
+
+
 def host_wildcard_covers(host: str, patterns: set[str]) -> bool:
     h = host.lower().strip('.')
-    if not h:
+    if not h or not patterns:
         return False
     for pat in patterns:
-        if not pat.startswith('*.'):
+        if not pat:
             continue
-        suffix = pat[2:]
-        if h == suffix:
+        if pat.startswith('*.'):
+            # `*.suffix` 只覆盖子域，不含 suffix 本身
+            suffix = pat[2:].rstrip('.*')
+            if h == suffix:
+                continue
+            if h.endswith('.' + suffix) or _wildcard_regex(pat).match(h):
+                return True
             continue
-        if h.endswith('.' + suffix):
+        if '*' in pat or '?' in pat:
+            if _wildcard_regex(pat).match(h):
+                return True
+        elif h == pat or h.endswith('.' + pat):
             return True
     return False
 
@@ -215,6 +246,19 @@ def _strip_host(body: str) -> str:
     body = body.rstrip('^')
     body = re.sub(r':\d{2,5}$', '', body)
     return body
+
+
+def _ignored_by_pattern(body: str, ignore: set[str]) -> bool:
+    """ad_ignore 与通配规则互为 glob 包含时视为命中忽略。
+
+    忽略表里写的是 `*.12306media.com`，dns.txt 可能给成 `*12306media.com`，
+    字面相等比对不到，因此两个方向的 fnmatch 都试。
+    """
+    if not ignore or not body:
+        return False
+    if body in ignore:
+        return True
+    return any(fnmatch(body, ign) or fnmatch(ign, body) for ign in ignore)
 
 
 def _bump(stats: dict[str, int] | None, key: str, n: int = 1) -> None:
@@ -314,6 +358,10 @@ def _parse_pipe_row(
     if '*' in body:
         if body.endswith('.*'):
             return 0
+        # 通配形式此前完全绕过 ad_ignore：上游把 ||.12306media.com^ 写成
+        # ||*12306media.com^ 时白名单静默失效，被排除的域名会重新进拦截表。
+        if _ignored_by_pattern(body, ignore):
+            return 0
         if not _HOST_UNSAFE_RE.search(body.replace('*', '')):
             if subtract:
                 outputs.host_patterns.discard(body)
@@ -322,7 +370,9 @@ def _parse_pipe_row(
                 _bump(outputs.stats, 'wildcard_hosts')
         return 0
 
-    if _HOST_UNSAFE_RE.search(body):
+    # IPv6 字面量含 ':'，会被"不安全字符"判成带路径而静默丢弃（dns.txt 里
+    # 形如 ||2001:db8::1^）。对合法 IP 放行，交给后面的 is_ip_host 分支生成 IP-CIDR。
+    if _HOST_UNSAFE_RE.search(body) and not is_ip_host(body):
         return 0
     if _is_ignored(body, ignore):
         return 0

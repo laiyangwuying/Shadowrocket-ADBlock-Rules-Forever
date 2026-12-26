@@ -57,7 +57,14 @@ jobs:
             exit 0
           fi
           git commit -m "Nightly build"
-          git pull --rebase origin build || true
+          # 原先写成 `git pull --rebase origin build || true`：rebase 冲突被吞掉后，
+          # 仓库停在 rebase 中间态，真正的失败原因变成一句 non-fast-forward，
+          # 看不出是冲突。这里显式中止并报出根因。
+          if ! git pull --rebase origin build; then
+            git rebase --abort || true
+            echo 'ERROR: 与 origin/build 冲突，本次 nightly 未推送（需人工处理）' >&2
+            exit 1
+          fi
           git push
 
   # 显式派发 Release。三条触发路径都要覆盖：

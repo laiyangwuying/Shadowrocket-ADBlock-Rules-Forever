@@ -16,28 +16,6 @@ def _dedicated_index():
     return default_module_index()
 
 
-def _normalize_rewrite_for_match(line: str) -> str:
-    """Shadowrocket Rewrite 中域名常为 youtube\\.com 形式。"""
-    return line.replace(r'\.', '.').replace(r'\/', '/').lower()
-
-
-def _rewrite_pattern_only(line: str) -> str:
-    pat = line.strip()
-    for suffix in (' reject', ' reject-200', ' - reject', ' - reject-200'):
-        if pat.lower().endswith(suffix):
-            return pat[: -len(suffix)].strip()
-    if ' $' in pat:
-        return pat.split(' $', 1)[0].strip()
-    if ' _ ' in pat:
-        return pat.split(' _ ', 1)[0].strip()
-    return pat
-
-
-def is_dedicated_module_host(host: str) -> bool:
-    """host 是否由 module/ 专用模块负责（构建 AdBlock 时须剔除）。"""
-    return _dedicated_index().is_protected_host(host)
-
-
 def is_dedicated_module_rewrite(line: str) -> bool:
     """Rewrite 是否与 module/ 专用模块策略重复或冲突。"""
     return _dedicated_index().is_dedicated_rewrite(line)
@@ -70,31 +48,6 @@ def strip_dedicated_module_rewrite_body(text: str) -> str:
             continue
         kept.append(line)
     return '\n'.join(_compact_rewrite_spacing(kept))
-
-
-def finalize_adblock_rewrite_lines(lines: list[str]) -> tuple[list[str], int]:
-    """AdBlock.module 最终 Pass：剔除专用模块已覆盖的 Rewrite。"""
-    kept: list[str] = []
-    removed = 0
-    index = _dedicated_index()
-    for raw in lines:
-        line = raw.rstrip()
-        stripped = line.strip()
-        if not stripped:
-            if kept and kept[-1] != '':
-                kept.append('')
-            continue
-        if stripped.startswith('#'):
-            if index.comment_mentions_dedicated_domain(stripped):
-                removed += 1
-                continue
-            kept.append(line)
-            continue
-        if is_dedicated_module_rewrite(line):
-            removed += 1
-            continue
-        kept.append(line)
-    return _compact_rewrite_spacing(kept), removed
 
 
 def count_dedicated_module_rewrite_leaks(text: str) -> int:
@@ -186,23 +139,6 @@ def normalize_rewrite_body(text: str) -> str:
             continue
         kept.append(line)
     return '\n'.join(_compact_rewrite_spacing(kept))
-
-
-def extract_rewrite_body_from_module(text: str) -> str:
-    """从 .module 文本截取 [URL Rewrite] 与 [MITM] 之间的规则体（不含段标记）。"""
-    lines = clean_text_newlines(text).splitlines()
-    start = end = None
-    for i, line in enumerate(lines):
-        tag = line.strip()
-        if tag == '[URL Rewrite]' and start is None:
-            start = i + 1
-        elif tag == '[MITM]' and start is not None:
-            end = i
-            break
-    if start is None:
-        return normalize_rewrite_body(text)
-    chunk = '\n'.join(lines[start:end if end is not None else len(lines)])
-    return normalize_rewrite_body(chunk)
 
 
 def parse_mitm_hostname_value(line: str) -> str:
