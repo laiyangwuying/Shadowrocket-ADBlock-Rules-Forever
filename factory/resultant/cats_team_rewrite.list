@@ -1,6 +1,6 @@
-# Cats-Team AdRules @ 2026-12-27 01:42:14
+# Cats-Team AdRules @ 2026-12-27 13:49:35
 # source: https://raw.githubusercontent.com/Cats-Team/AdRules/main/adblock.txt
-# 剔除 DNS 级 ad.rule-set 已覆盖 74097 条、# 剔除需解密却不在 MITM 名单的路径规则 9969 条
+# 剔除 DNS 级 ad.rule-set 已覆盖 74113 条、# 剔除需解密却不在 MITM 名单的路径规则 9970 条
 ^https?:\/\/([\w-]+\.)*0404\.co\.il reject
 ^https?:\/\/([\w-]+\.)*0512s\.com reject
 ^https?:\/\/([\w-]+\.)*0755rc\.com reject
@@ -100,6 +100,7 @@
 ^https?:\/\/([\w-]+\.)*adnet\.lt reject
 ^https?:\/\/([\w-]+\.)*adnimation\.com reject
 ^https?:\/\/([\w-]+\.)*adnitro\.pro reject
+^https?:\/\/([\w-]+\.)*adnium\.com reject
 ^https?:\/\/([\w-]+\.)*adnmore\.co\.kr reject
 ^https?:\/\/([\w-]+\.)*adoto\.net reject
 ^https?:\/\/([\w-]+\.)*adpeepshosted\.com reject
@@ -296,7 +297,6 @@
 ^https?:\/\/([\w-]+\.)*headerbidding\.services reject
 ^https?:\/\/([\w-]+\.)*henghost\.com reject
 ^https?:\/\/([\w-]+\.)*heroagigo\.com reject
-^https?:\/\/([\w-]+\.)*hiiltrack\.online reject
 ^https?:\/\/([\w-]+\.)*hlstlyy\.com reject
 ^https?:\/\/([\w-]+\.)*hmtoday\.com reject
 ^https?:\/\/([\w-]+\.)*hnyishidengbao\.com reject
@@ -371,7 +371,6 @@
 ^https?:\/\/([\w-]+\.)*mantisadnetwork\.com reject
 ^https?:\/\/([\w-]+\.)*matomeantena\.com reject
 ^https?:\/\/([\w-]+\.)*matt\.mercadolibre\. reject
-^https?:\/\/([\w-]+\.)*mbn-1\.com reject
 ^https?:\/\/([\w-]+\.)*medal\.tv reject
 ^https?:\/\/([\w-]+\.)*mediatradecraft\.com reject
 ^https?:\/\/([\w-]+\.)*meishiba\.com\.cn reject

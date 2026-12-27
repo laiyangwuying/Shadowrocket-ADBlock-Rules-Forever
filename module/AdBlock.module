@@ -3,7 +3,7 @@
 #!homepage=https://github.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever
 #!author= Tartarus2014 + build
 #!icon= https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Advertising.png
-#!date= 2026-12-27 01:42:14
+#!date= 2026-12-27 13:49:35
 
 [URL Rewrite]
 # Block Ads Start
@@ -1334,6 +1334,7 @@
 ^https?:\/\/([\w-]+\.)*adnet\.lt reject
 ^https?:\/\/([\w-]+\.)*adnimation\.com reject
 ^https?:\/\/([\w-]+\.)*adnitro\.pro reject
+^https?:\/\/([\w-]+\.)*adnium\.com reject
 ^https?:\/\/([\w-]+\.)*adnmore\.co\.kr reject
 ^https?:\/\/([\w-]+\.)*adoto\.net reject
 ^https?:\/\/([\w-]+\.)*adpeepshosted\.com reject
@@ -1530,7 +1531,6 @@
 ^https?:\/\/([\w-]+\.)*headerbidding\.services reject
 ^https?:\/\/([\w-]+\.)*henghost\.com reject
 ^https?:\/\/([\w-]+\.)*heroagigo\.com reject
-^https?:\/\/([\w-]+\.)*hiiltrack\.online reject
 ^https?:\/\/([\w-]+\.)*hlstlyy\.com reject
 ^https?:\/\/([\w-]+\.)*hmtoday\.com reject
 ^https?:\/\/([\w-]+\.)*hnyishidengbao\.com reject
@@ -1605,7 +1605,6 @@
 ^https?:\/\/([\w-]+\.)*mantisadnetwork\.com reject
 ^https?:\/\/([\w-]+\.)*matomeantena\.com reject
 ^https?:\/\/([\w-]+\.)*matt\.mercadolibre\. reject
-^https?:\/\/([\w-]+\.)*mbn-1\.com reject
 ^https?:\/\/([\w-]+\.)*medal\.tv reject
 ^https?:\/\/([\w-]+\.)*mediatradecraft\.com reject
 ^https?:\/\/([\w-]+\.)*meishiba\.com\.cn reject
