@@ -8,6 +8,7 @@ FULL:adblogger.vk.com:@ads
 FULL:adblogger.vk.ru:@ads
 FULL:adeventtracker.spotify.com:@ads
 FULL:adfstat.yandex.ru:@ads
+FULL:ads-api.twitter.com:@ads
 FULL:ads-gate.wildberries.ru:@ads
 FULL:ads-img.mozilla.org:@ads
 FULL:ads-integration.rustore.ru:@ads
@@ -79,7 +80,6 @@ FULL:clck.yango.com:@ads
 FULL:click.rustore.ru:@ads
 FULL:copilot-telemetry-service.githubusercontent.com:@telemetry
 FULL:copilot-telemetry.githubusercontent.com:@telemetry
-FULL:dc.applicationinsights.azure.com:@telemetry
 FULL:dc.services.visualstudio.com:@telemetry
 FULL:disney.my.sentry.io:@ads,@telemetry
 FULL:firebaselogging-pa.googleapis.com:@telemetry
@@ -89,7 +89,6 @@ FULL:http-intake.logs.us5.datadoghq.com:@telemetry
 FULL:incoming-telemetry.thunderbird.net:@telemetry
 FULL:incoming.telemetry.mozilla.org:@telemetry
 FULL:informer.yandex.ru:@ads
-FULL:live.applicationinsights.azure.com:@telemetry
 FULL:log.strm.yandex.ru:@ads,@telemetry
 FULL:loyalnost-adv.ozon.ru:@ads
 FULL:marketing-info.wildberries.ru:@ads
@@ -144,6 +143,8 @@ FULL:stats.dev.telega.info:@ads,@telemetry
 FULL:stats.rustore.ru:@ads,@telemetry
 FULL:stats.telega.info:@ads,@telemetry
 FULL:stats.vk-portal.net:@ads,@telemetry
+FULL:stats.wordpress.com:@telemetry
+FULL:stats.wp.com:@telemetry
 FULL:t.mail.ru:@ads
 FULL:target.vk.com:@ads
 FULL:top-staging.mail.ru:@ads
