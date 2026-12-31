@@ -3,7 +3,7 @@
 #!homepage=https://github.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever
 #!author= Tartarus2014 + build
 #!icon= https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Advertising.png
-#!date= 2026-12-31 03:35:23
+#!date= 2026-12-31 14:27:13
 
 [URL Rewrite]
 # Block Ads Start
@@ -1317,6 +1317,7 @@
 ^https?:\/\/([\w-]+\.)*adfinity\.pro reject
 ^https?:\/\/([\w-]+\.)*adfinix\.com reject
 ^https?:\/\/([\w-]+\.)*adforge\.io reject
+^https?:\/\/([\w-]+\.)*adgebra\.in reject
 ^https?:\/\/([\w-]+\.)*adgentek\.ai reject
 ^https?:\/\/([\w-]+\.)*adgrid\.io reject
 ^https?:\/\/([\w-]+\.)*adhouse\.pro reject
@@ -1529,6 +1530,7 @@
 ^https?:\/\/([\w-]+\.)*hbzjht\.com reject
 ^https?:\/\/([\w-]+\.)*hd\.kinopoisk\.ru reject
 ^https?:\/\/([\w-]+\.)*headerbidding\.services reject
+^https?:\/\/([\w-]+\.)*hechaocheng\.cn reject
 ^https?:\/\/([\w-]+\.)*henghost\.com reject
 ^https?:\/\/([\w-]+\.)*heroagigo\.com reject
 ^https?:\/\/([\w-]+\.)*hlstlyy\.com reject
