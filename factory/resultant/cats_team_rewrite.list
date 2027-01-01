@@ -1,6 +1,6 @@
-# Cats-Team AdRules @ 2027-01-01 14:59:26
+# Cats-Team AdRules @ 2027-01-02 03:54:05
 # source: https://raw.githubusercontent.com/Cats-Team/AdRules/main/adblock.txt
-# 剔除 DNS 级 ad.rule-set 已覆盖 75438 条、# 剔除需解密却不在 MITM 名单的路径规则 10019 条
+# 剔除 DNS 级 ad.rule-set 已覆盖 75550 条、# 剔除需解密却不在 MITM 名单的路径规则 10018 条
 ^https?:\/\/([\w-]+\.)*0404\.co\.il reject
 ^https?:\/\/([\w-]+\.)*0512s\.com reject
 ^https?:\/\/([\w-]+\.)*0755rc\.com reject
@@ -73,6 +73,7 @@
 ^https?:\/\/([\w-]+\.)*ad-tech\.ru reject
 ^https?:\/\/([\w-]+\.)*ad4989\.co\.kr reject
 ^https?:\/\/([\w-]+\.)*ad[\w-]+\.on\.cc reject
+^https?:\/\/([\w-]+\.)*ad\.appcounter\.net reject
 ^https?:\/\/([\w-]+\.)*adalliance\.io reject
 ^https?:\/\/([\w-]+\.)*adamatic\.co reject
 ^https?:\/\/([\w-]+\.)*adapex\.io reject
