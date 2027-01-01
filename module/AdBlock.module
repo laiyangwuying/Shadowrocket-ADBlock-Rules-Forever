@@ -3,7 +3,7 @@
 #!homepage=https://github.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever
 #!author= Tartarus2014 + build
 #!icon= https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Advertising.png
-#!date= 2027-01-01 03:52:58
+#!date= 2027-01-01 14:59:26
 
 [URL Rewrite]
 # Block Ads Start
@@ -1342,6 +1342,7 @@
 ^https?:\/\/([\w-]+\.)*adpnut\.com reject
 ^https?:\/\/([\w-]+\.)*adport\.io reject
 ^https?:\/\/([\w-]+\.)*adport\.net reject
+^https?:\/\/([\w-]+\.)*adsbookie\.com reject
 ^https?:\/\/([\w-]+\.)*adservice\.google\. reject
 ^https?:\/\/([\w-]+\.)*adshnk\.com reject
 ^https?:\/\/([\w-]+\.)*adsinteractive\.com reject
