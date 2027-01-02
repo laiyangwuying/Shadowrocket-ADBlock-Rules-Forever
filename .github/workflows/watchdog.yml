@@ -1,0 +1,69 @@
+name: Build Watchdog
+
+# 定时构建的兜底：GitHub 的 schedule 实测会漏跑（2026-06→12 缺 22%），
+# 并在 2026-10-15→11-13 连续 30 天完全停用。这里每 6 小时检查一次
+# build 分支的 last_build_utc.txt，超期就显式派发 Build。
+
+on:
+  schedule:
+    # 避开整点，减少排队延迟：UTC 00:23 / 06:23 / 12:23 / 18:23
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: build-watchdog
+  cancel-in-progress: false
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dispatch Build if stale
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          api="https://api.github.com/repos/${GITHUB_REPOSITORY}"
+          auth="Authorization: Bearer $GH_TOKEN"
+
+          # 已有 Build 在队列/运行中就什么都不做，避免和定时任务撞车
+          active=$(curl -fsS -H "$auth" "$api/actions/workflows/main.yml/runs?per_page=20" \
+            | jq '[.workflow_runs[] | select(.status == "queued" or .status == "in_progress" or .status == "waiting")] | length')
+          if [ "$active" -gt 0 ]; then
+            echo "已有 $active 个 Build 在队列/运行中，跳过"
+            exit 0
+          fi
+
+          # 读 build 分支上的构建标记（带时间戳参数绕过 raw 缓存）
+          stamp=$(curl -fsS --retry 3 \
+            "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/refs/heads/build/factory/resultant/last_build_utc.txt?cb=$(date +%s)" \
+            | head -1 | tr -d '[:space:]')
+          echo "last_build_utc.txt = ${stamp:-<空>}"
+
+          stale=0
+          if [ -z "$stamp" ] || ! date -u -d "$stamp" +%s >/dev/null 2>&1; then
+            echo "::warning::标记文件缺失或格式异常，直接派发构建"
+            stale=1
+          else
+            age=$(( $(date -u +%s) - $(date -u -d "$stamp" +%s) ))
+            echo "距上次构建 $((age/3600)) 小时"
+            # 定时构建每天两次（间隔约 12h），超过 14h 视为漏跑
+            if [ "$age" -gt $((14*3600)) ]; then stale=1; fi
+          fi
+
+          if [ "$stale" -ne 1 ]; then
+            echo "构建新鲜，无需处理"
+            exit 0
+          fi
+
+          echo "::warning::定时构建超期未跑，派发 Build workflow"
+          curl -fsS -X POST -H "$auth" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "$api/actions/workflows/main.yml/dispatches" \
+            -d '{"ref":"build"}'
+          echo "已派发"
