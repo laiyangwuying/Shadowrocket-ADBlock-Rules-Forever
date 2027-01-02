@@ -1,6 +1,6 @@
-# Cats-Team AdRules @ 2027-01-02 03:54:05
+# Cats-Team AdRules @ 2027-01-02 14:24:29
 # source: https://raw.githubusercontent.com/Cats-Team/AdRules/main/adblock.txt
-# 剔除 DNS 级 ad.rule-set 已覆盖 75550 条、# 剔除需解密却不在 MITM 名单的路径规则 10018 条
+# 剔除 DNS 级 ad.rule-set 已覆盖 75661 条、# 剔除需解密却不在 MITM 名单的路径规则 10023 条
 ^https?:\/\/([\w-]+\.)*0404\.co\.il reject
 ^https?:\/\/([\w-]+\.)*0512s\.com reject
 ^https?:\/\/([\w-]+\.)*0755rc\.com reject
@@ -136,6 +136,7 @@
 ^https?:\/\/([\w-]+\.)*affiliate-cdn\.raptive\.com reject
 ^https?:\/\/([\w-]+\.)*affiliate\.klook\.com reject
 ^https?:\/\/([\w-]+\.)*affilimateapis\.com reject
+^https?:\/\/([\w-]+\.)*affilimatejs\.com reject
 ^https?:\/\/([\w-]+\.)*affxc\.com reject
 ^https?:\/\/([\w-]+\.)*afishamedia\.net reject
 ^https?:\/\/([\w-]+\.)*agentio\.com reject
@@ -310,7 +311,6 @@
 ^https?:\/\/([\w-]+\.)*hrjg\.com\.cn reject
 ^https?:\/\/([\w-]+\.)*hrzn-nxt\.com reject
 ^https?:\/\/([\w-]+\.)*hsvtdj\.top reject
-^https?:\/\/([\w-]+\.)*hubrus\.com reject
 ^https?:\/\/([\w-]+\.)*huffson-delivery\.com reject
 ^https?:\/\/([\w-]+\.)*hyros\.com reject
 ^https?:\/\/([\w-]+\.)*i3z\.cn reject
@@ -510,7 +510,6 @@
 ^https?:\/\/([\w-]+\.)*sexy-more\.com reject
 ^https?:\/\/([\w-]+\.)*seznam\.cz reject
 ^https?:\/\/([\w-]+\.)*sharemedia\.rs reject
-^https?:\/\/([\w-]+\.)*sheeme\.com reject
 ^https?:\/\/([\w-]+\.)*shilian168\.cn reject
 ^https?:\/\/([\w-]+\.)*showmeyouradsnow\.com reject
 ^https?:\/\/([\w-]+\.)*shrinkearn\.com reject

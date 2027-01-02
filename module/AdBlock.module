@@ -3,7 +3,7 @@
 #!homepage=https://github.com/laiyangwuying/Shadowrocket-ADBlock-Rules-Forever
 #!author= Tartarus2014 + build
 #!icon= https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Advertising.png
-#!date= 2027-01-02 03:54:05
+#!date= 2027-01-02 14:24:29
 
 [URL Rewrite]
 # Block Ads Start
@@ -1370,6 +1370,7 @@
 ^https?:\/\/([\w-]+\.)*affiliate-cdn\.raptive\.com reject
 ^https?:\/\/([\w-]+\.)*affiliate\.klook\.com reject
 ^https?:\/\/([\w-]+\.)*affilimateapis\.com reject
+^https?:\/\/([\w-]+\.)*affilimatejs\.com reject
 ^https?:\/\/([\w-]+\.)*affxc\.com reject
 ^https?:\/\/([\w-]+\.)*afishamedia\.net reject
 ^https?:\/\/([\w-]+\.)*agentio\.com reject
@@ -1544,7 +1545,6 @@
 ^https?:\/\/([\w-]+\.)*hrjg\.com\.cn reject
 ^https?:\/\/([\w-]+\.)*hrzn-nxt\.com reject
 ^https?:\/\/([\w-]+\.)*hsvtdj\.top reject
-^https?:\/\/([\w-]+\.)*hubrus\.com reject
 ^https?:\/\/([\w-]+\.)*huffson-delivery\.com reject
 ^https?:\/\/([\w-]+\.)*hyros\.com reject
 ^https?:\/\/([\w-]+\.)*i3z\.cn reject
@@ -1744,7 +1744,6 @@
 ^https?:\/\/([\w-]+\.)*sexy-more\.com reject
 ^https?:\/\/([\w-]+\.)*seznam\.cz reject
 ^https?:\/\/([\w-]+\.)*sharemedia\.rs reject
-^https?:\/\/([\w-]+\.)*sheeme\.com reject
 ^https?:\/\/([\w-]+\.)*shilian168\.cn reject
 ^https?:\/\/([\w-]+\.)*showmeyouradsnow\.com reject
 ^https?:\/\/([\w-]+\.)*shrinkearn\.com reject
